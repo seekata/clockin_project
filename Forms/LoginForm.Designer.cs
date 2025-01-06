@@ -1,4 +1,4 @@
-﻿namespace clockin_project
+﻿namespace ClockInProject.Forms
 {
     partial class LoginForm
     {
@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
-            button1 = new Button();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
+            btnLogin = new Button();
+            tbPassword = new TextBox();
+            tbUsername = new TextBox();
             label1 = new Label();
             label2 = new Label();
             pictureBox1 = new PictureBox();
@@ -39,30 +39,31 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
-            // button1
+            // btnLogin
             // 
-            button1.Location = new Point(160, 392);
-            button1.Name = "button1";
-            button1.Size = new Size(92, 29);
-            button1.TabIndex = 0;
-            button1.Text = "Login";
-            button1.UseVisualStyleBackColor = true;
+            btnLogin.Location = new Point(160, 392);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(92, 29);
+            btnLogin.TabIndex = 0;
+            btnLogin.Text = "Login";
+            btnLogin.UseVisualStyleBackColor = true;
+            btnLogin.Click += BtnLogin_Click;
             // 
-            // textBox1
+            // tbPassword
             // 
-            textBox1.BorderStyle = BorderStyle.None;
-            textBox1.Location = new Point(122, 344);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(181, 20);
-            textBox1.TabIndex = 1;
+            tbPassword.BorderStyle = BorderStyle.None;
+            tbPassword.Location = new Point(122, 344);
+            tbPassword.Name = "tbPassword";
+            tbPassword.Size = new Size(181, 20);
+            tbPassword.TabIndex = 1;
             // 
-            // textBox2
+            // tbUsername
             // 
-            textBox2.BorderStyle = BorderStyle.None;
-            textBox2.Location = new Point(120, 294);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(183, 20);
-            textBox2.TabIndex = 2;
+            tbUsername.BorderStyle = BorderStyle.None;
+            tbUsername.Location = new Point(120, 294);
+            tbUsername.Name = "tbUsername";
+            tbUsername.Size = new Size(183, 20);
+            tbUsername.TabIndex = 2;
             // 
             // label1
             // 
@@ -112,13 +113,13 @@
             Controls.Add(showPassword);
             Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
-            Controls.Add(button1);
+            Controls.Add(tbUsername);
+            Controls.Add(tbPassword);
+            Controls.Add(btnLogin);
             Controls.Add(pictureBox1);
             Name = "LoginForm";
             Text = "ClockIn";
-            Load += Form1_Load;
+            Load += LoginForm_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -126,9 +127,9 @@
 
         #endregion
 
-        private Button button1;
-        private TextBox textBox1;
-        private TextBox textBox2;
+        private Button btnLogin;
+        private TextBox tbPassword;
+        private TextBox tbUsername;
         private Label label1;
         private Label label2;
         private PictureBox pictureBox1;
