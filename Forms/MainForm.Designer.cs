@@ -38,6 +38,7 @@
             ClientSize = new Size(800, 450);
             Name = "MainForm";
             Text = "ClockIn";
+            FormClosing += MainForm_FormClosing;
             ResumeLayout(false);
         }
 

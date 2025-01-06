@@ -44,7 +44,7 @@
             btnLogin.Location = new Point(160, 392);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(92, 29);
-            btnLogin.TabIndex = 0;
+            btnLogin.TabIndex = 4;
             btnLogin.Text = "Login";
             btnLogin.UseVisualStyleBackColor = true;
             btnLogin.Click += BtnLogin_Click;
@@ -54,8 +54,9 @@
             tbPassword.BorderStyle = BorderStyle.None;
             tbPassword.Location = new Point(122, 344);
             tbPassword.Name = "tbPassword";
+            tbPassword.PasswordChar = '*';
             tbPassword.Size = new Size(181, 20);
-            tbPassword.TabIndex = 1;
+            tbPassword.TabIndex = 2;
             // 
             // tbUsername
             // 
@@ -63,7 +64,7 @@
             tbUsername.Location = new Point(120, 294);
             tbUsername.Name = "tbUsername";
             tbUsername.Size = new Size(183, 20);
-            tbUsername.TabIndex = 2;
+            tbUsername.TabIndex = 1;
             // 
             // label1
             // 
@@ -100,7 +101,7 @@
             showPassword.Location = new Point(242, 365);
             showPassword.Name = "showPassword";
             showPassword.Size = new Size(61, 21);
-            showPassword.TabIndex = 6;
+            showPassword.TabIndex = 3;
             showPassword.Text = "Show";
             showPassword.UseVisualStyleBackColor = true;
             // 
@@ -117,8 +118,11 @@
             Controls.Add(tbPassword);
             Controls.Add(btnLogin);
             Controls.Add(pictureBox1);
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "LoginForm";
             Text = "ClockIn";
+            FormClosing += LoginForm_FormClosing;
             Load += LoginForm_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);

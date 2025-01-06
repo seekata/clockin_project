@@ -1,4 +1,7 @@
-﻿using System;
+﻿using ClockInProject;
+using ClockInProject.Models;
+using Microsoft.Extensions.Logging;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +15,26 @@ namespace ClockinProject.Forms
 {
     public partial class MainForm : Form
     {
-        public MainForm()
+        private readonly LocalDbService _dbService;
+        private readonly ILogger<MainForm> _logger;
+        private User _user;
+
+
+        public MainForm(LocalDbService dbService, ILogger<MainForm> logger)
         {
             InitializeComponent();
+            _dbService = dbService;
+            _logger = logger;
+        }
+
+        public void SetUser(User user)
+        {
+            _user = user;
+        }
+
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

@@ -1,3 +1,4 @@
+using ClockinProject.Forms;
 using ClockInProject.Forms;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -6,6 +7,8 @@ namespace ClockInProject
 {
     internal static class Program
     {
+        public static IServiceProvider ServiceProvider { get; private set; }
+
         /// <summary>
         ///  The main entry point for the application.
         /// </summary>
@@ -21,8 +24,10 @@ namespace ClockInProject
             ConfigureServices(serviceCollection);
 
             // Build the service provider and run the application
-            var serviceProvider = serviceCollection.BuildServiceProvider();
-            Application.Run(serviceProvider.GetRequiredService<LoginForm>());
+            ServiceProvider = serviceCollection.BuildServiceProvider();
+            ServiceProvider.GetRequiredService<LoginForm>().Show();
+            
+            Application.Run();
         }
 
         private static void ConfigureServices(IServiceCollection services)
@@ -38,8 +43,9 @@ namespace ClockInProject
             // Register LocalDbService as a singleton
             services.AddSingleton<LocalDbService>();
 
-            // Register LoginForm
+            // Register forms
             services.AddTransient<LoginForm>();
+            services.AddTransient<MainForm>();
         }
     }
 }
