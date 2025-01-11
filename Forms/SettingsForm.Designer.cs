@@ -99,6 +99,7 @@
             lvFocusRoute.TabIndex = 27;
             lvFocusRoute.UseCompatibleStateImageBehavior = false;
             lvFocusRoute.View = View.List;
+            lvFocusRoute.DoubleClick += lvFocusRoute_DoubleClick;
             // 
             // listBox1
             // 
@@ -125,6 +126,7 @@
             tbFocusRoute.Name = "tbFocusRoute";
             tbFocusRoute.Size = new Size(120, 22);
             tbFocusRoute.TabIndex = 24;
+            tbFocusRoute.KeyDown += tbFocusRoute_KeyPress;
             // 
             // lbFocusRoutes
             // 

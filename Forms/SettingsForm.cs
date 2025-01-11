@@ -27,6 +27,15 @@ namespace ClockinProject.Forms
             LoadFocusRoutes();
         }
 
+        private void tbFocusRoute_KeyPress(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Return)
+            {
+                e.SuppressKeyPress = true; // Prevents the sound played at enter press
+                btnAddFocusRoute_Click(sender, e);
+            }
+        }
+
         private async void LoadFocusRoutes()
         {
             try
@@ -56,33 +65,62 @@ namespace ClockinProject.Forms
 
         }
 
+        private FocusRoute _selectedRoute;
+
+        private void lvFocusRoute_DoubleClick(object sender, EventArgs e)
+        {
+            if (lvFocusRoute.SelectedItems.Count > 0)
+            {
+                _selectedRoute = (FocusRoute)lvFocusRoute.SelectedItems[0].Tag;
+                tbFocusRoute.Text = _selectedRoute.Name;
+            }
+        }
+
         private async void btnAddFocusRoute_Click(object sender, EventArgs e)
         {
             string routeName = tbFocusRoute.Text.Trim();
             if (string.IsNullOrEmpty(routeName))
             {
-                MessageBox.Show("Please enter a route name.");
                 return;
             }
             var dateTime = DateTime.Now;
 
-            FocusRoute newRoute = new FocusRoute
+            if (_selectedRoute != null)
             {
-                Name = routeName,
-                InsertedAt = dateTime,
-                ModifiedAt = dateTime
-            };
+                _selectedRoute.Name = routeName;
+                _selectedRoute.ModifiedAt = dateTime;
 
-            try
-            {
-                await _DbService.CreateFocusRoute(newRoute);
-                tbFocusRoute.Text = "";
-                LoadFocusRoutes(); // Refresh the list
+                try
+                {
+                    await _DbService.UpdateFocusRoute(_selectedRoute);
+                    _selectedRoute = null;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error updating focus route: {ex.Message}");
+                }
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show($"Error adding focus route: {ex.Message}");
+                FocusRoute newRoute = new FocusRoute
+                {
+                    Name = routeName,
+                    InsertedAt = dateTime,
+                    ModifiedAt = dateTime
+                };
+
+                try
+                {
+                    await _DbService.CreateFocusRoute(newRoute);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error adding focus route: {ex.Message}");
+                }
             }
+
+            tbFocusRoute.Text = "";
+            LoadFocusRoutes(); // Refresh the list
         }
     }
 }
