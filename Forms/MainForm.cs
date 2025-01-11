@@ -1,9 +1,12 @@
 ﻿using ClockInProject;
+using ClockInProject.Forms;
 using ClockInProject.Models;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Drawing;
 using System.Linq;
@@ -18,6 +21,7 @@ namespace ClockinProject.Forms
         private readonly LocalDbService _dbService;
         private readonly ILogger<MainForm> _logger;
         private User _user;
+        private System.Windows.Forms.Timer timer;
 
         public MainForm(LocalDbService dbService, ILogger<MainForm> logger)
         {
@@ -51,6 +55,13 @@ namespace ClockinProject.Forms
                     btnStartStop.Text = "RESET";
                     timer.Stop();
                     System.Media.SystemSounds.Exclamation.Play();
+
+                    if (TimeSpan.TryParseExact(breakTime.Text, @"mm\:ss", null, out TimeSpan breakDuration))
+                    {
+                        lbTimer.Text = breakDuration.ToString(@"mm\:ss");
+                        btnStartStop.Text = "STOP";
+                        timer.Start();
+                    }
                 }
             }
             else
@@ -71,6 +82,38 @@ namespace ClockinProject.Forms
                 btnStartStop.Text = "STOP";
                 timer.Start();
             }
+        }
+
+        private void repeatButton_Click(object sender, EventArgs e)
+        {
+            lbTimer.Text = "25:00"; // Reset to original TimeSpan
+            btnStartStop.Text = "START";
+            timer.Stop();
+        }
+
+
+        private void btnTimeAdd_Click(object sender, EventArgs e)
+        {
+            if (TimeSpan.TryParseExact(lbTimer.Text, @"mm\:ss", null, out TimeSpan currentTime))
+            {
+                currentTime = currentTime.Add(TimeSpan.FromMinutes(5));
+                lbTimer.Text = currentTime.ToString(@"mm\:ss");
+            }
+            else
+            {
+                lbTimer.Text = "05:00";
+            }
+        }
+
+
+        private void lbTimer_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void btnSettings_Click(object sender, EventArgs e)
+        {
+            Program.ServiceProvider.GetRequiredService<SettingsForm>().Show();
         }
     }
 }

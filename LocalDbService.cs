@@ -1,13 +1,5 @@
 ﻿using ClockInProject.Models;
 using SQLite;
-using SQLitePCL;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace ClockInProject
 {
@@ -22,8 +14,10 @@ namespace ClockInProject
 
             _connection = new SQLiteAsyncConnection(db);
             _connection.CreateTableAsync<User>(); //.Wait();
+            _connection.CreateTableAsync<FocusRoute>(); //.Wait();
         }
 
+        // User
         public async Task<User> GetUserById(int id)
         {
             return await _connection.Table<User>().Where(u => u.Id == id).FirstOrDefaultAsync();
@@ -47,6 +41,31 @@ namespace ClockInProject
         public async Task DeleteUser(User user)
         {
             await _connection.DeleteAsync(user);
+        }
+
+        // FocusRoute
+        public async Task<FocusRoute> GetFocusRouteById(int id)
+        {
+            return await _connection.Table<FocusRoute>().Where(f => f.Id == id).FirstOrDefaultAsync();
+        }
+
+        public async Task CreateFocusRoute(FocusRoute focusRoute)
+        {
+            await _connection.InsertAsync(focusRoute);
+        }
+
+        public async Task UpdateFocusRoute(FocusRoute focusRoute)
+        {
+            await _connection.UpdateAsync(focusRoute);
+        }
+
+        public async Task DeleteFocusRoute(FocusRoute focusRoute)
+        {
+            await _connection.DeleteAsync(focusRoute);
+        }
+        public async Task<List<FocusRoute>> GetAllFocusRoutes()
+        {
+            return await _connection.Table<FocusRoute>().ToListAsync();
         }
     }
 }

@@ -26,6 +26,8 @@ namespace ClockInProject
             // Build the service provider and run the application
             ServiceProvider = serviceCollection.BuildServiceProvider();
             ServiceProvider.GetRequiredService<LoginForm>().Show();
+            //ServiceProvider.GetRequiredService<SettingsForm>().Show();
+            // ServiceProvider.GetRequiredService<MainForm>().Show();
             
             Application.Run();
         }
@@ -46,6 +48,7 @@ namespace ClockInProject
             // Register forms
             services.AddTransient<LoginForm>();
             services.AddTransient<MainForm>();
+            services.AddTransient<SettingsForm>();
         }
     }
 }

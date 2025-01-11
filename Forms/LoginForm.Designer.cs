@@ -33,15 +33,14 @@
             tbPassword = new TextBox();
             tbUsername = new TextBox();
             label1 = new Label();
-            label2 = new Label();
             pictureBox1 = new PictureBox();
-            showPassword = new CheckBox();
+            label2 = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // btnLogin
             // 
-            btnLogin.Location = new Point(160, 392);
+            btnLogin.Location = new Point(162, 397);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(92, 29);
             btnLogin.TabIndex = 4;
@@ -52,7 +51,7 @@
             // tbPassword
             // 
             tbPassword.BorderStyle = BorderStyle.None;
-            tbPassword.Location = new Point(122, 344);
+            tbPassword.Location = new Point(120, 356);
             tbPassword.Name = "tbPassword";
             tbPassword.PasswordChar = '*';
             tbPassword.Size = new Size(181, 20);
@@ -61,7 +60,7 @@
             // tbUsername
             // 
             tbUsername.BorderStyle = BorderStyle.None;
-            tbUsername.Location = new Point(120, 294);
+            tbUsername.Location = new Point(118, 313);
             tbUsername.Name = "tbUsername";
             tbUsername.Size = new Size(183, 20);
             tbUsername.TabIndex = 1;
@@ -69,41 +68,30 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(122, 271);
+            label1.Location = new Point(115, 290);
             label1.Name = "label1";
             label1.Size = new Size(75, 20);
             label1.TabIndex = 3;
             label1.Text = "Username";
             // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(122, 324);
-            label2.Name = "label2";
-            label2.Size = new Size(70, 20);
-            label2.TabIndex = 4;
-            label2.Text = "Password";
-            // 
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(60, -14);
+            pictureBox1.Location = new Point(88, 25);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(305, 305);
+            pictureBox1.Size = new Size(249, 255);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 5;
             pictureBox1.TabStop = false;
             // 
-            // showPassword
+            // label2
             // 
-            showPassword.AutoSize = true;
-            showPassword.Font = new Font("Segoe UI", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 238);
-            showPassword.Location = new Point(242, 365);
-            showPassword.Name = "showPassword";
-            showPassword.Size = new Size(61, 21);
-            showPassword.TabIndex = 3;
-            showPassword.Text = "Show";
-            showPassword.UseVisualStyleBackColor = true;
+            label2.AutoSize = true;
+            label2.Location = new Point(115, 336);
+            label2.Name = "label2";
+            label2.Size = new Size(70, 20);
+            label2.TabIndex = 4;
+            label2.Text = "Password";
             // 
             // LoginForm
             // 
@@ -111,7 +99,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Tan;
             ClientSize = new Size(430, 450);
-            Controls.Add(showPassword);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(tbUsername);
@@ -135,8 +122,7 @@
         private TextBox tbPassword;
         private TextBox tbUsername;
         private Label label1;
-        private Label label2;
         private PictureBox pictureBox1;
-        private CheckBox showPassword;
+        private Label label2;
     }
 }

@@ -38,7 +38,7 @@ namespace ClockInProject.Forms
             var mainForm = Program.ServiceProvider.GetRequiredService<MainForm>();
             mainForm.SetUser(user);
             mainForm.Show();
-            
+
             _exitOnClosing = false;
             Close();
 
@@ -49,7 +49,7 @@ namespace ClockInProject.Forms
             if (_exitOnClosing)
             {
                 Application.Exit();
-            }            
+            }
         }
     }
 }
