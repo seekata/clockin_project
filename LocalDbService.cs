@@ -42,6 +42,10 @@ namespace ClockInProject
         {
             await _connection.DeleteAsync(user);
         }
+        public async Task<User> GetFirstUser()
+        {
+            return await _connection.Table<User>().FirstOrDefaultAsync();
+        }
 
         // FocusRoute
         public async Task<FocusRoute> GetFocusRouteById(int id)
@@ -67,5 +71,6 @@ namespace ClockInProject
         {
             return await _connection.Table<FocusRoute>().ToListAsync();
         }
+
     }
 }

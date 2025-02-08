@@ -29,30 +29,42 @@
         private void InitializeComponent()
         {
             bxSettings = new GroupBox();
+            gbCharacterSettings = new GroupBox();
+            radioButton4 = new RadioButton();
+            radioButton3 = new RadioButton();
+            radioButton2 = new RadioButton();
+            lbShirt = new Label();
+            rbBrownHair = new RadioButton();
+            rbRedHair = new RadioButton();
+            lbHair = new Label();
+            rbBlondHair = new RadioButton();
+            tbChrctrName = new TextBox();
+            rbBlackHair = new RadioButton();
+            lbCharName = new Label();
             bxFocusSettings = new GroupBox();
             lvFocusRoute = new ListView();
-            listBox1 = new ListBox();
             lbNewRoute = new Label();
             tbFocusRoute = new TextBox();
-            lbFocusRoutes = new Label();
             btnAddFocusRoute = new Button();
             groupBox1 = new GroupBox();
-            comboBox1 = new ComboBox();
-            lbName = new Label();
+            rbTanBackground = new RadioButton();
+            rbPinkBackground = new RadioButton();
+            rbBlueBackground = new RadioButton();
+            lbPomoEndSound = new Label();
             label1 = new Label();
-            radioButton1 = new RadioButton();
             label5 = new Label();
             lbRepeat = new Label();
-            lbPomodoro = new Label();
             bxTimer = new GroupBox();
+            radioButton1 = new RadioButton();
             tbxLongBreakSet = new MaskedTextBox();
+            lbPomodoro = new Label();
             tbxPomodoroSet = new MaskedTextBox();
             tbxShortBreakSet = new MaskedTextBox();
-            button1 = new Button();
             lbInterval = new Label();
             lbLBreak = new Label();
             lbSBreak = new Label();
             bxSettings.SuspendLayout();
+            gbCharacterSettings.SuspendLayout();
             bxFocusSettings.SuspendLayout();
             groupBox1.SuspendLayout();
             bxTimer.SuspendLayout();
@@ -61,59 +73,178 @@
             // bxSettings
             // 
             bxSettings.BackColor = Color.Tan;
+            bxSettings.Controls.Add(gbCharacterSettings);
             bxSettings.Controls.Add(bxFocusSettings);
             bxSettings.Controls.Add(groupBox1);
-            bxSettings.Controls.Add(radioButton1);
             bxSettings.Controls.Add(label5);
             bxSettings.Controls.Add(lbRepeat);
-            bxSettings.Controls.Add(lbPomodoro);
             bxSettings.Controls.Add(bxTimer);
             bxSettings.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             bxSettings.Location = new Point(0, 0);
             bxSettings.Name = "bxSettings";
-            bxSettings.Size = new Size(425, 604);
+            bxSettings.Size = new Size(425, 620);
             bxSettings.TabIndex = 20;
             bxSettings.TabStop = false;
             bxSettings.Text = "Settings";
             // 
+            // gbCharacterSettings
+            // 
+            gbCharacterSettings.Controls.Add(radioButton4);
+            gbCharacterSettings.Controls.Add(radioButton3);
+            gbCharacterSettings.Controls.Add(radioButton2);
+            gbCharacterSettings.Controls.Add(lbShirt);
+            gbCharacterSettings.Controls.Add(rbBrownHair);
+            gbCharacterSettings.Controls.Add(rbRedHair);
+            gbCharacterSettings.Controls.Add(lbHair);
+            gbCharacterSettings.Controls.Add(rbBlondHair);
+            gbCharacterSettings.Controls.Add(tbChrctrName);
+            gbCharacterSettings.Controls.Add(rbBlackHair);
+            gbCharacterSettings.Controls.Add(lbCharName);
+            gbCharacterSettings.Location = new Point(6, 376);
+            gbCharacterSettings.Name = "gbCharacterSettings";
+            gbCharacterSettings.Size = new Size(413, 142);
+            gbCharacterSettings.TabIndex = 40;
+            gbCharacterSettings.TabStop = false;
+            gbCharacterSettings.Text = "character";
+            // 
+            // radioButton4
+            // 
+            radioButton4.AutoSize = true;
+            radioButton4.BackColor = Color.Tan;
+            radioButton4.Location = new Point(238, 111);
+            radioButton4.Name = "radioButton4";
+            radioButton4.Size = new Size(81, 17);
+            radioButton4.TabIndex = 47;
+            radioButton4.Text = "green";
+            radioButton4.UseVisualStyleBackColor = false;
+            // 
+            // radioButton3
+            // 
+            radioButton3.AutoSize = true;
+            radioButton3.BackColor = Color.Tan;
+            radioButton3.Location = new Point(325, 111);
+            radioButton3.Name = "radioButton3";
+            radioButton3.Size = new Size(68, 17);
+            radioButton3.TabIndex = 46;
+            radioButton3.Text = "blue";
+            radioButton3.UseVisualStyleBackColor = false;
+            // 
+            // radioButton2
+            // 
+            radioButton2.AutoSize = true;
+            radioButton2.BackColor = Color.Tan;
+            radioButton2.Location = new Point(162, 111);
+            radioButton2.Name = "radioButton2";
+            radioButton2.Size = new Size(59, 17);
+            radioButton2.TabIndex = 45;
+            radioButton2.Text = "red";
+            radioButton2.UseVisualStyleBackColor = false;
+            // 
+            // lbShirt
+            // 
+            lbShirt.AutoSize = true;
+            lbShirt.Location = new Point(30, 113);
+            lbShirt.Name = "lbShirt";
+            lbShirt.Size = new Size(54, 13);
+            lbShirt.TabIndex = 44;
+            lbShirt.Text = "shirt";
+            // 
+            // rbBrownHair
+            // 
+            rbBrownHair.AutoSize = true;
+            rbBrownHair.Location = new Point(162, 54);
+            rbBrownHair.Name = "rbBrownHair";
+            rbBrownHair.Size = new Size(87, 17);
+            rbBrownHair.TabIndex = 43;
+            rbBrownHair.Text = "brown";
+            rbBrownHair.UseVisualStyleBackColor = true;
+            // 
+            // rbRedHair
+            // 
+            rbRedHair.AutoSize = true;
+            rbRedHair.Location = new Point(279, 77);
+            rbRedHair.Name = "rbRedHair";
+            rbRedHair.Size = new Size(59, 17);
+            rbRedHair.TabIndex = 42;
+            rbRedHair.Text = "red";
+            rbRedHair.UseVisualStyleBackColor = true;
+            // 
+            // lbHair
+            // 
+            lbHair.AutoSize = true;
+            lbHair.Location = new Point(31, 56);
+            lbHair.Name = "lbHair";
+            lbHair.Size = new Size(45, 13);
+            lbHair.TabIndex = 37;
+            lbHair.Text = "hair";
+            // 
+            // rbBlondHair
+            // 
+            rbBlondHair.AutoSize = true;
+            rbBlondHair.BackColor = Color.Tan;
+            rbBlondHair.Location = new Point(279, 54);
+            rbBlondHair.Name = "rbBlondHair";
+            rbBlondHair.Size = new Size(83, 17);
+            rbBlondHair.TabIndex = 41;
+            rbBlondHair.Text = "Blond";
+            rbBlondHair.UseVisualStyleBackColor = false;
+            // 
+            // tbChrctrName
+            // 
+            tbChrctrName.Location = new Point(162, 21);
+            tbChrctrName.Name = "tbChrctrName";
+            tbChrctrName.Size = new Size(120, 22);
+            tbChrctrName.TabIndex = 36;
+            tbChrctrName.TextChanged += tbChrctrName_TextChanged;
+            // 
+            // rbBlackHair
+            // 
+            rbBlackHair.AutoSize = true;
+            rbBlackHair.BackColor = Color.Tan;
+            rbBlackHair.Location = new Point(162, 77);
+            rbBlackHair.Name = "rbBlackHair";
+            rbBlackHair.Size = new Size(81, 17);
+            rbBlackHair.TabIndex = 40;
+            rbBlackHair.Text = "black";
+            rbBlackHair.UseVisualStyleBackColor = false;
+            // 
+            // lbCharName
+            // 
+            lbCharName.AutoSize = true;
+            lbCharName.Location = new Point(31, 24);
+            lbCharName.Name = "lbCharName";
+            lbCharName.Size = new Size(53, 13);
+            lbCharName.TabIndex = 35;
+            lbCharName.Text = "name";
+            // 
             // bxFocusSettings
             // 
+            bxFocusSettings.BackColor = Color.Tan;
             bxFocusSettings.Controls.Add(lvFocusRoute);
-            bxFocusSettings.Controls.Add(listBox1);
             bxFocusSettings.Controls.Add(lbNewRoute);
             bxFocusSettings.Controls.Add(tbFocusRoute);
-            bxFocusSettings.Controls.Add(lbFocusRoutes);
             bxFocusSettings.Controls.Add(btnAddFocusRoute);
-            bxFocusSettings.Location = new Point(6, 284);
+            bxFocusSettings.Location = new Point(6, 197);
             bxFocusSettings.Name = "bxFocusSettings";
-            bxFocusSettings.Size = new Size(413, 214);
+            bxFocusSettings.Size = new Size(413, 173);
             bxFocusSettings.TabIndex = 21;
             bxFocusSettings.TabStop = false;
-            bxFocusSettings.Text = "Focus";
+            bxFocusSettings.Text = "Focus routes";
             // 
             // lvFocusRoute
             // 
-            lvFocusRoute.Location = new Point(15, 93);
+            lvFocusRoute.Location = new Point(15, 53);
             lvFocusRoute.Name = "lvFocusRoute";
-            lvFocusRoute.Size = new Size(389, 98);
+            lvFocusRoute.Size = new Size(378, 98);
             lvFocusRoute.TabIndex = 27;
             lvFocusRoute.UseCompatibleStateImageBehavior = false;
             lvFocusRoute.View = View.List;
             lvFocusRoute.DoubleClick += lvFocusRoute_DoubleClick;
             // 
-            // listBox1
-            // 
-            listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 13;
-            listBox1.Location = new Point(177, 27);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(120, 17);
-            listBox1.TabIndex = 26;
-            // 
             // lbNewRoute
             // 
             lbNewRoute.AutoSize = true;
-            lbNewRoute.Location = new Point(15, 66);
+            lbNewRoute.Location = new Point(15, 28);
             lbNewRoute.Name = "lbNewRoute";
             lbNewRoute.Size = new Size(100, 13);
             lbNewRoute.TabIndex = 25;
@@ -122,24 +253,15 @@
             // 
             // tbFocusRoute
             // 
-            tbFocusRoute.Location = new Point(177, 63);
+            tbFocusRoute.Location = new Point(177, 25);
             tbFocusRoute.Name = "tbFocusRoute";
             tbFocusRoute.Size = new Size(120, 22);
             tbFocusRoute.TabIndex = 24;
             tbFocusRoute.KeyDown += tbFocusRoute_KeyPress;
             // 
-            // lbFocusRoutes
-            // 
-            lbFocusRoutes.AutoSize = true;
-            lbFocusRoutes.Location = new Point(15, 34);
-            lbFocusRoutes.Name = "lbFocusRoutes";
-            lbFocusRoutes.Size = new Size(129, 13);
-            lbFocusRoutes.TabIndex = 23;
-            lbFocusRoutes.Text = "Focus routes";
-            // 
             // btnAddFocusRoute
             // 
-            btnAddFocusRoute.Location = new Point(303, 63);
+            btnAddFocusRoute.Location = new Point(303, 25);
             btnAddFocusRoute.Name = "btnAddFocusRoute";
             btnAddFocusRoute.Size = new Size(78, 22);
             btnAddFocusRoute.TabIndex = 21;
@@ -149,52 +271,70 @@
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(comboBox1);
-            groupBox1.Controls.Add(lbName);
+            groupBox1.Controls.Add(rbTanBackground);
+            groupBox1.Controls.Add(rbPinkBackground);
+            groupBox1.Controls.Add(rbBlueBackground);
+            groupBox1.Controls.Add(lbPomoEndSound);
             groupBox1.Controls.Add(label1);
-            groupBox1.Location = new Point(6, 504);
+            groupBox1.Location = new Point(6, 524);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(413, 94);
+            groupBox1.Size = new Size(413, 84);
             groupBox1.TabIndex = 33;
             groupBox1.TabStop = false;
-            groupBox1.Text = "look";
+            groupBox1.Text = "costumize";
             // 
-            // comboBox1
+            // rbTanBackground
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(187, 23);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(151, 21);
-            comboBox1.TabIndex = 27;
+            rbTanBackground.AutoSize = true;
+            rbTanBackground.Location = new Point(325, 27);
+            rbTanBackground.Name = "rbTanBackground";
+            rbTanBackground.Size = new Size(61, 17);
+            rbTanBackground.TabIndex = 39;
+            rbTanBackground.TabStop = true;
+            rbTanBackground.Text = "Tan";
+            rbTanBackground.UseVisualStyleBackColor = true;
             // 
-            // lbName
+            // rbPinkBackground
             // 
-            lbName.AutoSize = true;
-            lbName.Location = new Point(26, 53);
-            lbName.Name = "lbName";
-            lbName.Size = new Size(53, 13);
-            lbName.TabIndex = 35;
-            lbName.Text = "name";
+            rbPinkBackground.AutoSize = true;
+            rbPinkBackground.BackColor = Color.Tan;
+            rbPinkBackground.Location = new Point(162, 27);
+            rbPinkBackground.Name = "rbPinkBackground";
+            rbPinkBackground.Size = new Size(68, 17);
+            rbPinkBackground.TabIndex = 38;
+            rbPinkBackground.TabStop = true;
+            rbPinkBackground.Text = "pink";
+            rbPinkBackground.UseVisualStyleBackColor = false;
+            // 
+            // rbBlueBackground
+            // 
+            rbBlueBackground.AutoSize = true;
+            rbBlueBackground.BackColor = Color.Tan;
+            rbBlueBackground.Location = new Point(238, 27);
+            rbBlueBackground.Name = "rbBlueBackground";
+            rbBlueBackground.Size = new Size(68, 17);
+            rbBlueBackground.TabIndex = 37;
+            rbBlueBackground.TabStop = true;
+            rbBlueBackground.Text = "blue";
+            rbBlueBackground.UseVisualStyleBackColor = false;
+            // 
+            // lbPomoEndSound
+            // 
+            lbPomoEndSound.AutoSize = true;
+            lbPomoEndSound.Location = new Point(31, 56);
+            lbPomoEndSound.Name = "lbPomoEndSound";
+            lbPomoEndSound.Size = new Size(64, 13);
+            lbPomoEndSound.TabIndex = 36;
+            lbPomoEndSound.Text = "sound";
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(26, 31);
+            label1.Location = new Point(31, 27);
             label1.Name = "label1";
-            label1.Size = new Size(67, 13);
+            label1.Size = new Size(119, 13);
             label1.TabIndex = 34;
-            label1.Text = "color ";
-            // 
-            // radioButton1
-            // 
-            radioButton1.AutoSize = true;
-            radioButton1.Location = new Point(43, 181);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new Size(152, 17);
-            radioButton1.TabIndex = 30;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "Repeat pomos";
-            radioButton1.UseVisualStyleBackColor = true;
+            label1.Text = "background";
             // 
             // label5
             // 
@@ -212,46 +352,60 @@
             lbRepeat.Size = new Size(0, 13);
             lbRepeat.TabIndex = 23;
             // 
-            // lbPomodoro
-            // 
-            lbPomodoro.AutoSize = true;
-            lbPomodoro.Location = new Point(32, 81);
-            lbPomodoro.Name = "lbPomodoro";
-            lbPomodoro.Size = new Size(97, 13);
-            lbPomodoro.TabIndex = 21;
-            lbPomodoro.Text = "Pomodoro";
-            // 
             // bxTimer
             // 
+            bxTimer.Controls.Add(radioButton1);
             bxTimer.Controls.Add(tbxLongBreakSet);
+            bxTimer.Controls.Add(lbPomodoro);
             bxTimer.Controls.Add(tbxPomodoroSet);
             bxTimer.Controls.Add(tbxShortBreakSet);
-            bxTimer.Controls.Add(button1);
             bxTimer.Controls.Add(lbInterval);
             bxTimer.Controls.Add(lbLBreak);
             bxTimer.Controls.Add(lbSBreak);
             bxTimer.Location = new Point(6, 21);
             bxTimer.Name = "bxTimer";
-            bxTimer.Size = new Size(413, 248);
+            bxTimer.Size = new Size(413, 170);
             bxTimer.TabIndex = 31;
             bxTimer.TabStop = false;
             bxTimer.Text = "Timer";
             // 
+            // radioButton1
+            // 
+            radioButton1.AutoSize = true;
+            radioButton1.CheckAlign = ContentAlignment.MiddleRight;
+            radioButton1.Location = new Point(31, 109);
+            radioButton1.Name = "radioButton1";
+            radioButton1.Size = new Size(152, 17);
+            radioButton1.TabIndex = 30;
+            radioButton1.TabStop = true;
+            radioButton1.Text = "Repeat pomos";
+            radioButton1.UseVisualStyleBackColor = true;
+            // 
             // tbxLongBreakSet
             // 
             tbxLongBreakSet.Font = new Font("Silkscreen", 10.8F);
-            tbxLongBreakSet.Location = new Point(295, 76);
+            tbxLongBreakSet.Location = new Point(289, 43);
             tbxLongBreakSet.Mask = "00:00";
             tbxLongBreakSet.Name = "tbxLongBreakSet";
             tbxLongBreakSet.Size = new Size(63, 25);
             tbxLongBreakSet.TabIndex = 38;
             tbxLongBreakSet.Text = "1500";
             tbxLongBreakSet.ValidatingType = typeof(DateTime);
+            tbxLongBreakSet.TextChanged += tbxLongBreakSet_TextChanged;
+            // 
+            // lbPomodoro
+            // 
+            lbPomodoro.AutoSize = true;
+            lbPomodoro.Location = new Point(22, 27);
+            lbPomodoro.Name = "lbPomodoro";
+            lbPomodoro.Size = new Size(97, 13);
+            lbPomodoro.TabIndex = 21;
+            lbPomodoro.Text = "Pomodoro";
             // 
             // tbxPomodoroSet
             // 
             tbxPomodoroSet.Font = new Font("Silkscreen", 10.8F);
-            tbxPomodoroSet.Location = new Point(37, 76);
+            tbxPomodoroSet.Location = new Point(31, 43);
             tbxPomodoroSet.Mask = "00:00";
             tbxPomodoroSet.Name = "tbxPomodoroSet";
             tbxPomodoroSet.Size = new Size(63, 25);
@@ -259,31 +413,24 @@
             tbxPomodoroSet.Text = "2500";
             tbxPomodoroSet.ValidatingType = typeof(DateTime);
             tbxPomodoroSet.MaskInputRejected += tbxPomodoroSet_MaskInputRejected;
+            tbxPomodoroSet.TextChanged += tbxPomodoroSet_TextChanged;
             // 
             // tbxShortBreakSet
             // 
             tbxShortBreakSet.Font = new Font("Silkscreen", 10.8F);
-            tbxShortBreakSet.Location = new Point(168, 76);
+            tbxShortBreakSet.Location = new Point(162, 43);
             tbxShortBreakSet.Mask = "00:00";
             tbxShortBreakSet.Name = "tbxShortBreakSet";
             tbxShortBreakSet.Size = new Size(63, 25);
             tbxShortBreakSet.TabIndex = 37;
             tbxShortBreakSet.Text = "0500";
             tbxShortBreakSet.ValidatingType = typeof(DateTime);
-            // 
-            // button1
-            // 
-            button1.Location = new Point(142, 125);
-            button1.Name = "button1";
-            button1.Size = new Size(145, 29);
-            button1.TabIndex = 29;
-            button1.Text = "Set new pomo";
-            button1.UseVisualStyleBackColor = true;
+            tbxShortBreakSet.TextChanged += tbxShortBreakSet_TextChanged;
             // 
             // lbInterval
             // 
             lbInterval.AutoSize = true;
-            lbInterval.Location = new Point(63, 186);
+            lbInterval.Location = new Point(31, 137);
             lbInterval.Name = "lbInterval";
             lbInterval.Size = new Size(198, 13);
             lbInterval.TabIndex = 32;
@@ -292,7 +439,7 @@
             // lbLBreak
             // 
             lbLBreak.AutoSize = true;
-            lbLBreak.Location = new Point(272, 60);
+            lbLBreak.Location = new Point(266, 27);
             lbLBreak.Name = "lbLBreak";
             lbLBreak.Size = new Size(111, 13);
             lbLBreak.TabIndex = 0;
@@ -301,7 +448,7 @@
             // lbSBreak
             // 
             lbSBreak.AutoSize = true;
-            lbSBreak.Location = new Point(141, 60);
+            lbSBreak.Location = new Point(135, 27);
             lbSBreak.Name = "lbSBreak";
             lbSBreak.Size = new Size(120, 13);
             lbSBreak.TabIndex = 22;
@@ -311,12 +458,15 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(422, 601);
+            ClientSize = new Size(422, 609);
             Controls.Add(bxSettings);
             Name = "SettingsForm";
             Text = "SettingsForm";
+            FormClosing += SettingsForm_FormClosing;
             bxSettings.ResumeLayout(false);
             bxSettings.PerformLayout();
+            gbCharacterSettings.ResumeLayout(false);
+            gbCharacterSettings.PerformLayout();
             bxFocusSettings.ResumeLayout(false);
             bxFocusSettings.PerformLayout();
             groupBox1.ResumeLayout(false);
@@ -333,23 +483,34 @@
         private Label lbLBreak;
         private Label label5;
         private Label lbRepeat;
-        private Button button1;
         private RadioButton radioButton1;
         private GroupBox bxTimer;
         private GroupBox groupBox1;
         private Label label1;
         private Label lbInterval;
-        private Label lbName;
-        private MaskedTextBox tbxPomodoroSet;
-        private MaskedTextBox tbxLongBreakSet;
-        private MaskedTextBox tbxShortBreakSet;
         private GroupBox bxFocusSettings;
         private Button btnAddFocusRoute;
-        private Label lbFocusRoutes;
         private Label lbNewRoute;
         private TextBox tbFocusRoute;
-        private ListBox listBox1;
-        private ComboBox comboBox1;
         private ListView lvFocusRoute;
+        private Label lbPomoEndSound;
+        private RadioButton rbTanBackground;
+        private RadioButton rbPinkBackground;
+        private RadioButton rbBlueBackground;
+        private GroupBox gbCharacterSettings;
+        private Label lbCharName;
+        private RadioButton rbRedHair;
+        private Label lbHair;
+        private RadioButton rbBlondHair;
+        private TextBox tbChrctrName;
+        private RadioButton rbBlackHair;
+        private RadioButton rbBrownHair;
+        private RadioButton radioButton4;
+        private RadioButton radioButton3;
+        private RadioButton radioButton2;
+        private Label lbShirt;
+        public MaskedTextBox tbxPomodoroSet;
+        public MaskedTextBox tbxLongBreakSet;
+        public MaskedTextBox tbxShortBreakSet;
     }
 }

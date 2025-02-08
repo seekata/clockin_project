@@ -1,28 +1,21 @@
 ﻿using ClockInProject;
 using ClockInProject.Models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace ClockinProject.Forms
 {
     public partial class SettingsForm : Form
     {
         private readonly LocalDbService _DbService;
+        private readonly ILogger<SettingsForm> _logger;
+        private User _user;
 
-        public SettingsForm(LocalDbService dbService)
+        public SettingsForm(LocalDbService dbService, ILogger<SettingsForm> logger)
         {
             InitializeComponent();
             _DbService = dbService;
-
-            //string[] focusRoutes = { "Route1", "Route2", "Route3" };
-            //lvFocusRoute.Items.AddRange(focusRoutes.Select(route => new ListViewItem(route)).ToArray());
+            _logger = logger;
 
             LoadFocusRoutes();
         }
@@ -121,6 +114,45 @@ namespace ClockinProject.Forms
 
             tbFocusRoute.Text = "";
             LoadFocusRoutes(); // Refresh the list
+        }
+
+        public void SetUser(User user)
+        {
+            _user = user;
+            tbxPomodoroSet.Text = _user.PomodoroTime;
+            tbxShortBreakSet.Text = _user.ShortBreakTime;
+            tbxLongBreakSet.Text = _user.LongBreakTime;
+            tbChrctrName.Text = _user.Username;
+        }
+
+        private void tbChrctrName_TextChanged(object sender, EventArgs e)
+        {
+            _user.Username = tbChrctrName.Text;
+        }
+
+        //private void tbChrctrName_KeyUp(object sender, KeyEventArgs e)
+        //{
+        //    _user.Username = tbChrctrName.Text;
+        //}
+
+        private async void SettingsForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            await _DbService.UpdateUser(_user);
+        }
+
+        private void tbxPomodoroSet_TextChanged(object sender, EventArgs e)
+        {
+            _user.PomodoroTime = tbxPomodoroSet.Text;
+        }
+
+        private void tbxShortBreakSet_TextChanged(object sender, EventArgs e)
+        {
+            _user.ShortBreakTime = tbxShortBreakSet.Text;
+        }
+
+        private void tbxLongBreakSet_TextChanged(object sender, EventArgs e)
+        {
+            _user.LongBreakTime = tbxLongBreakSet.Text;
         }
     }
 }

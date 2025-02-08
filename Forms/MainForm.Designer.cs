@@ -38,21 +38,26 @@
             xpProgressBar = new ProgressBar();
             startButton = new Button();
             reportBox = new GroupBox();
+            label5 = new Label();
+            label4 = new Label();
+            label3 = new Label();
             lbTimer = new Label();
             lbStudyBreak = new Label();
             breakTime = new Label();
             btnRestart = new Button();
             timeToBox = new GroupBox();
+            lbLap = new Label();
+            cbxFocusRoute = new ComboBox();
             label1 = new Label();
             btnTimeAdd = new Button();
             btnSettings = new Button();
             btnStartStop = new Button();
-            myPomosGroup = new GroupBox();
             groupBox4 = new GroupBox();
+            lbChrctrName = new Label();
             lbName = new Label();
-            cbxFocusRoute = new ComboBox();
             character = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)character).BeginInit();
+            reportBox.SuspendLayout();
             timeToBox.SuspendLayout();
             groupBox4.SuspendLayout();
             SuspendLayout();
@@ -78,7 +83,7 @@
             xpLabel.Size = new Size(37, 31);
             xpLabel.TabIndex = 1;
             xpLabel.Text = "xp";
-            xpLabel.Visible = false;
+            xpLabel.Click += xpLabel_Click;
             // 
             // hpLabel
             // 
@@ -90,7 +95,6 @@
             hpLabel.Size = new Size(38, 31);
             hpLabel.TabIndex = 2;
             hpLabel.Text = "hp";
-            hpLabel.Visible = false;
             // 
             // lvlLabel
             // 
@@ -101,7 +105,6 @@
             lvlLabel.Size = new Size(30, 31);
             lvlLabel.TabIndex = 3;
             lvlLabel.Text = "lvl";
-            lvlLabel.Visible = false;
             // 
             // lvlProgressBar
             // 
@@ -110,7 +113,6 @@
             lvlProgressBar.Name = "lvlProgressBar";
             lvlProgressBar.Size = new Size(220, 10);
             lvlProgressBar.TabIndex = 9;
-            lvlProgressBar.Visible = false;
             // 
             // hpProgressBar
             // 
@@ -119,7 +121,6 @@
             hpProgressBar.Name = "hpProgressBar";
             hpProgressBar.Size = new Size(220, 10);
             hpProgressBar.TabIndex = 8;
-            hpProgressBar.Visible = false;
             // 
             // xpProgressBar
             // 
@@ -128,7 +129,6 @@
             xpProgressBar.Name = "xpProgressBar";
             xpProgressBar.Size = new Size(220, 10);
             xpProgressBar.TabIndex = 7;
-            xpProgressBar.Visible = false;
             // 
             // startButton
             // 
@@ -145,6 +145,9 @@
             // reportBox
             // 
             reportBox.BackColor = Color.BlanchedAlmond;
+            reportBox.Controls.Add(label5);
+            reportBox.Controls.Add(label4);
+            reportBox.Controls.Add(label3);
             reportBox.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
             reportBox.Location = new Point(857, 25);
             reportBox.Name = "reportBox";
@@ -153,22 +156,49 @@
             reportBox.TabStop = false;
             reportBox.Text = "Progress Report";
             // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(16, 240);
+            label5.Name = "label5";
+            label5.Size = new Size(67, 13);
+            label5.TabIndex = 36;
+            label5.Text = "today";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(6, 24);
+            label4.Name = "label4";
+            label4.Size = new Size(103, 13);
+            label4.TabIndex = 35;
+            label4.Text = "this weak";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(16, 491);
+            label3.Name = "label3";
+            label3.Size = new Size(80, 13);
+            label3.TabIndex = 34;
+            label3.Text = "streak:";
+            // 
             // lbTimer
             // 
             lbTimer.AutoSize = true;
             lbTimer.Font = new Font("Silkscreen", 72F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbTimer.Location = new Point(51, 97);
+            lbTimer.Location = new Point(45, 220);
             lbTimer.Name = "lbTimer";
             lbTimer.Size = new Size(418, 105);
             lbTimer.TabIndex = 17;
             lbTimer.Text = "00:05";
-            lbTimer.Click += lbTimer_Click;
+            lbTimer.Click += btnSettings_Click;
             // 
             // lbStudyBreak
             // 
             lbStudyBreak.AutoSize = true;
             lbStudyBreak.Font = new Font("Silkscreen", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbStudyBreak.Location = new Point(121, 231);
+            lbStudyBreak.Location = new Point(138, 349);
             lbStudyBreak.Name = "lbStudyBreak";
             lbStudyBreak.Size = new Size(69, 15);
             lbStudyBreak.TabIndex = 18;
@@ -178,7 +208,7 @@
             // 
             breakTime.AutoSize = true;
             breakTime.Font = new Font("Silkscreen", 25.8000011F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            breakTime.Location = new Point(186, 231);
+            breakTime.Location = new Point(188, 364);
             breakTime.Name = "breakTime";
             breakTime.Size = new Size(120, 39);
             breakTime.TabIndex = 19;
@@ -187,7 +217,7 @@
             // btnRestart
             // 
             btnRestart.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnRestart.Location = new Point(159, 303);
+            btnRestart.Location = new Point(98, 452);
             btnRestart.Name = "btnRestart";
             btnRestart.Size = new Size(38, 29);
             btnRestart.TabIndex = 20;
@@ -197,6 +227,7 @@
             // 
             // timeToBox
             // 
+            timeToBox.Controls.Add(lbLap);
             timeToBox.Controls.Add(cbxFocusRoute);
             timeToBox.Controls.Add(label1);
             timeToBox.Controls.Add(btnTimeAdd);
@@ -210,16 +241,34 @@
             timeToBox.Font = new Font("Silkscreen", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             timeToBox.Location = new Point(321, 12);
             timeToBox.Name = "timeToBox";
-            timeToBox.Size = new Size(510, 403);
+            timeToBox.Size = new Size(510, 580);
             timeToBox.TabIndex = 21;
             timeToBox.TabStop = false;
             timeToBox.Text = "Time to Lock In";
+            // 
+            // lbLap
+            // 
+            lbLap.AutoSize = true;
+            lbLap.Font = new Font("Silkscreen", 9F);
+            lbLap.Location = new Point(138, 410);
+            lbLap.Name = "lbLap";
+            lbLap.Size = new Size(38, 13);
+            lbLap.TabIndex = 33;
+            lbLap.Text = "lap";
+            // 
+            // cbxFocusRoute
+            // 
+            cbxFocusRoute.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxFocusRoute.Location = new Point(188, 79);
+            cbxFocusRoute.Name = "cbxFocusRoute";
+            cbxFocusRoute.Size = new Size(151, 21);
+            cbxFocusRoute.TabIndex = 31;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Silkscreen", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(35, 46);
+            label1.Location = new Point(32, 80);
             label1.Name = "label1";
             label1.Size = new Size(133, 15);
             label1.TabIndex = 28;
@@ -228,7 +277,7 @@
             // btnTimeAdd
             // 
             btnTimeAdd.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnTimeAdd.Location = new Point(303, 303);
+            btnTimeAdd.Location = new Point(360, 452);
             btnTimeAdd.Name = "btnTimeAdd";
             btnTimeAdd.Size = new Size(41, 29);
             btnTimeAdd.TabIndex = 27;
@@ -250,7 +299,7 @@
             // btnStartStop
             // 
             btnStartStop.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnStartStop.Location = new Point(203, 303);
+            btnStartStop.Location = new Point(202, 452);
             btnStartStop.Name = "btnStartStop";
             btnStartStop.Size = new Size(94, 29);
             btnStartStop.TabIndex = 21;
@@ -258,19 +307,10 @@
             btnStartStop.UseVisualStyleBackColor = true;
             btnStartStop.Click += btnStartStop_Click;
             // 
-            // myPomosGroup
-            // 
-            myPomosGroup.Font = new Font("Silkscreen", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            myPomosGroup.Location = new Point(321, 434);
-            myPomosGroup.Name = "myPomosGroup";
-            myPomosGroup.Size = new Size(510, 158);
-            myPomosGroup.TabIndex = 24;
-            myPomosGroup.TabStop = false;
-            myPomosGroup.Text = "Previous Pomos";
-            // 
             // groupBox4
             // 
             groupBox4.BackColor = Color.BlanchedAlmond;
+            groupBox4.Controls.Add(lbChrctrName);
             groupBox4.Controls.Add(lbName);
             groupBox4.Controls.Add(lvlProgressBar);
             groupBox4.Controls.Add(hpProgressBar);
@@ -286,6 +326,14 @@
             groupBox4.TabStop = false;
             groupBox4.Text = "stats";
             // 
+            // lbChrctrName
+            // 
+            lbChrctrName.AutoSize = true;
+            lbChrctrName.Location = new Point(74, 27);
+            lbChrctrName.Name = "lbChrctrName";
+            lbChrctrName.Size = new Size(0, 13);
+            lbChrctrName.TabIndex = 32;
+            // 
             // lbName
             // 
             lbName.AutoSize = true;
@@ -295,14 +343,6 @@
             lbName.TabIndex = 26;
             lbName.Text = "name:";
             // 
-            // cbxFocusRoute
-            // 
-            cbxFocusRoute.FormattingEnabled = true;
-            cbxFocusRoute.Location = new Point(174, 45);
-            cbxFocusRoute.Name = "cbxFocusRoute";
-            cbxFocusRoute.Size = new Size(151, 21);
-            cbxFocusRoute.TabIndex = 31;
-            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -310,15 +350,17 @@
             BackColor = Color.Tan;
             ClientSize = new Size(1154, 613);
             Controls.Add(groupBox4);
-            Controls.Add(myPomosGroup);
             Controls.Add(reportBox);
             Controls.Add(character);
             Controls.Add(timeToBox);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "CLockIn";
+            Activated += MainForm_Activated;
             FormClosing += MainForm_FormClosing;
             ((System.ComponentModel.ISupportInitialize)character).EndInit();
+            reportBox.ResumeLayout(false);
+            reportBox.PerformLayout();
             timeToBox.ResumeLayout(false);
             timeToBox.PerformLayout();
             groupBox4.ResumeLayout(false);
@@ -346,14 +388,17 @@
         private GroupBox groupBox3;
         private Button startButton;
         private GroupBox reportBox;
-        private Label lbTimer;
         private Button btnRestart;
         private GroupBox timeToBox;
-        private GroupBox myPomosGroup;
         private Button btnSettings;
         private GroupBox groupBox4;
         private Label label1;
         private Label lbName;
         private ComboBox cbxFocusRoute;
+        public Label lbTimer;
+        public Label lbChrctrName;
+        private Label lbLap;
+        private Label label4;
+        private Label label3;
     }
 }

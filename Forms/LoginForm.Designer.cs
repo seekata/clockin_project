@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
             btnLogin = new Button();
-            tbPassword = new TextBox();
             tbUsername = new TextBox();
             label1 = new Label();
             pictureBox1 = new PictureBox();
@@ -40,7 +39,7 @@
             // 
             // btnLogin
             // 
-            btnLogin.Location = new Point(162, 397);
+            btnLogin.Location = new Point(202, 479);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(92, 29);
             btnLogin.TabIndex = 4;
@@ -48,38 +47,31 @@
             btnLogin.UseVisualStyleBackColor = true;
             btnLogin.Click += BtnLogin_Click;
             // 
-            // tbPassword
-            // 
-            tbPassword.BorderStyle = BorderStyle.None;
-            tbPassword.Location = new Point(120, 356);
-            tbPassword.Name = "tbPassword";
-            tbPassword.PasswordChar = '*';
-            tbPassword.Size = new Size(181, 20);
-            tbPassword.TabIndex = 2;
-            // 
             // tbUsername
             // 
             tbUsername.BorderStyle = BorderStyle.None;
-            tbUsername.Location = new Point(118, 313);
+            tbUsername.Location = new Point(162, 443);
             tbUsername.Name = "tbUsername";
             tbUsername.Size = new Size(183, 20);
             tbUsername.TabIndex = 1;
+            tbUsername.TextChanged += tbUsername_TextChanged;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(115, 290);
+            label1.Font = new Font("Silkscreen", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Location = new Point(123, 409);
             label1.Name = "label1";
-            label1.Size = new Size(75, 20);
+            label1.Size = new Size(272, 21);
             label1.TabIndex = 3;
-            label1.Text = "Username";
+            label1.Text = "What's your name?";
             // 
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(88, 25);
+            pictureBox1.Location = new Point(110, 58);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(249, 255);
+            pictureBox1.Size = new Size(294, 293);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 5;
             pictureBox1.TabStop = false;
@@ -87,22 +79,22 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(115, 336);
+            label2.Font = new Font("Silkscreen", 19.8000011F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Location = new Point(162, 370);
             label2.Name = "label2";
-            label2.Size = new Size(70, 20);
-            label2.TabIndex = 4;
-            label2.Text = "Password";
+            label2.Size = new Size(189, 30);
+            label2.TabIndex = 6;
+            label2.Text = "Welcome!";
             // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Tan;
-            ClientSize = new Size(430, 450);
+            ClientSize = new Size(514, 559);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(tbUsername);
-            Controls.Add(tbPassword);
             Controls.Add(btnLogin);
             Controls.Add(pictureBox1);
             MaximizeBox = false;
@@ -119,7 +111,6 @@
         #endregion
 
         private Button btnLogin;
-        private TextBox tbPassword;
         private TextBox tbUsername;
         private Label label1;
         private PictureBox pictureBox1;

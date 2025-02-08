@@ -25,10 +25,21 @@ namespace ClockInProject
 
             // Build the service provider and run the application
             ServiceProvider = serviceCollection.BuildServiceProvider();
-            ServiceProvider.GetRequiredService<LoginForm>().Show();
-            //ServiceProvider.GetRequiredService<SettingsForm>().Show();
-            // ServiceProvider.GetRequiredService<MainForm>().Show();
-            
+
+            var dbService = ServiceProvider.GetRequiredService<LocalDbService>();
+            var user = dbService.GetFirstUser().Result;
+
+            if (user == null)
+            {
+                ServiceProvider.GetRequiredService<LoginForm>().Show();
+            }
+            else
+            {
+                var mainForm = ServiceProvider.GetRequiredService<MainForm>();
+                mainForm.SetUser(user);
+                mainForm.Show();
+            }
+
             Application.Run();
         }
 

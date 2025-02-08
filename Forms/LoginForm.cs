@@ -27,7 +27,6 @@ namespace ClockInProject.Forms
             var user = new User
             {
                 Username = tbUsername.Text,
-                Password = tbPassword.Text,
                 InsertedAt = DateTime.Now,
                 ModifiedAt = DateTime.Now,
                 LastLoggedInAt = DateTime.Now
@@ -50,6 +49,11 @@ namespace ClockInProject.Forms
             {
                 Application.Exit();
             }
+        }
+
+        private void tbUsername_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

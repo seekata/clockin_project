@@ -35,6 +35,7 @@ namespace ClockinProject.Forms
 
         public void SetUser(User user)
         {
+            lbChrctrName.Text = user.Username;
             _user = user;
         }
 
@@ -105,15 +106,61 @@ namespace ClockinProject.Forms
             }
         }
 
-
-        private void lbTimer_Click(object sender, EventArgs e)
-        {
-            
-        }
-
         private void btnSettings_Click(object sender, EventArgs e)
         {
-            Program.ServiceProvider.GetRequiredService<SettingsForm>().Show();
+            var settingsForm = Program.ServiceProvider.GetRequiredService<SettingsForm>();
+            settingsForm.SetUser(_user);
+
+            settingsForm.StartPosition = FormStartPosition.CenterScreen; // Set the start position to center of the screen
+            settingsForm.ShowDialog(); // Change from Show() to ShowDialog() to open as a modal
+        }
+
+
+        private async void MainForm_Activated(object sender, EventArgs e)
+        {
+            try
+            {
+                var user = await _dbService.GetUserById(_user.Id);
+                if (user != null)
+                {
+                    _user = user;
+                    SetUser(_user);
+                    // UpdateFormData();
+                }
+
+                LoadFocusRoutes();
+
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading user");
+            }
+        }
+
+        private void UpdateFormData()
+        {
+            lbChrctrName.Text = _user.Username;
+            lbTimer.Text = _user.PomodoroTime;
+            // Update other form fields as needed
+        }
+        private async void LoadFocusRoutes()
+        {
+            try
+            {
+                var focusRoutes = await _dbService.GetAllFocusRoutes();
+                cbxFocusRoute.DataSource = focusRoutes;
+                cbxFocusRoute.DisplayMember = "Name";
+                cbxFocusRoute.ValueMember = "Id";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading focus routes");
+            }
+        }
+
+        private void xpLabel_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
