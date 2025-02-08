@@ -83,7 +83,7 @@
             xpLabel.Size = new Size(37, 31);
             xpLabel.TabIndex = 1;
             xpLabel.Text = "xp";
-            xpLabel.Click += xpLabel_Click;
+            xpLabel.Click += xpLabel_DoubleClick;
             // 
             // hpLabel
             // 
@@ -95,6 +95,7 @@
             hpLabel.Size = new Size(38, 31);
             hpLabel.TabIndex = 2;
             hpLabel.Text = "hp";
+            hpLabel.DoubleClick += hpLabel_DoubleClick;
             // 
             // lvlLabel
             // 
@@ -105,6 +106,7 @@
             lvlLabel.Size = new Size(30, 31);
             lvlLabel.TabIndex = 3;
             lvlLabel.Text = "lvl";
+            lvlLabel.DoubleClick += lvlLabel_DoubleClick;
             // 
             // lvlProgressBar
             // 
@@ -126,6 +128,7 @@
             // 
             xpProgressBar.ForeColor = Color.Green;
             xpProgressBar.Location = new Point(40, 52);
+            xpProgressBar.Maximum = 1000;
             xpProgressBar.Name = "xpProgressBar";
             xpProgressBar.Size = new Size(220, 10);
             xpProgressBar.TabIndex = 7;

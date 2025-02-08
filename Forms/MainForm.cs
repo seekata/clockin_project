@@ -36,8 +36,12 @@ namespace ClockinProject.Forms
         public void SetUser(User user)
         {
             lbChrctrName.Text = user.Username;
+            xpProgressBar.Value = Math.Max(xpProgressBar.Minimum, Math.Min(user.XP, xpProgressBar.Maximum));
+            lvlProgressBar.Value = Math.Max(lvlProgressBar.Minimum, Math.Min(user.Lvl, lvlProgressBar.Maximum));
+            hpProgressBar.Value = Math.Max(hpProgressBar.Minimum, Math.Min(user.HP, hpProgressBar.Maximum));
             _user = user;
         }
+
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -158,9 +162,31 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void xpLabel_Click(object sender, EventArgs e)
+        private async void xpLabel_DoubleClick(object sender, EventArgs e)
         {
+            Random random = new Random();
+            _user.XP = random.Next(xpProgressBar.Minimum, xpProgressBar.Maximum); // Set XP value randomly between 0 and 1000
+            await _dbService.UpdateUser(_user);
 
+            SetUser(_user);
+        }
+
+        private async void hpLabel_DoubleClick(object sender, EventArgs e)
+        {
+            Random random = new Random();
+            _user.HP = random.Next(hpProgressBar.Minimum, hpProgressBar.Maximum); // Set HP value randomly between 0 and 1000
+            await _dbService.UpdateUser(_user);
+
+            SetUser(_user);
+        }
+
+        private async void lvlLabel_DoubleClick(object sender, EventArgs e)
+        {
+            Random random = new Random();
+            _user.Lvl = random.Next(lvlProgressBar.Minimum, lvlProgressBar.Maximum); // Set lvl value randomly between 0 and 1000
+            await _dbService.UpdateUser(_user);
+
+            SetUser(_user);
         }
     }
 }
