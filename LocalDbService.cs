@@ -15,6 +15,8 @@ namespace ClockInProject
             _connection = new SQLiteAsyncConnection(db);
             _connection.CreateTableAsync<User>(); //.Wait();
             _connection.CreateTableAsync<FocusRoute>(); //.Wait();
+            _connection.CreateTableAsync<Pomodoro>(); //.Wait();
+            _connection.CreateTableAsync<Models.Timer>(); //.Wait();
         }
 
         // User
@@ -72,5 +74,56 @@ namespace ClockInProject
             return await _connection.Table<FocusRoute>().ToListAsync();
         }
 
+        // Pomodoro
+
+        public async Task<Pomodoro> GetPomodoroById(int id)
+        {
+            return await _connection.Table<Pomodoro>().Where(f => f.Id == id).FirstOrDefaultAsync();
+        }
+
+        public async Task CreatePomodoro(Pomodoro pomodoro)
+        {
+            await _connection.InsertAsync(pomodoro);
+        }
+
+        public async Task UpdatePomodoro(Pomodoro pomodoro)
+        {
+            await _connection.UpdateAsync(pomodoro);
+        }
+
+        public async Task DeletePomodoro(Pomodoro pomodoro)
+        {
+            await _connection.DeleteAsync(pomodoro);
+        }
+        public async Task<List<Pomodoro>> GetAllPomodoros()
+        {
+            return await _connection.Table<Pomodoro>().ToListAsync();
+        }
+
+        // Timer
+
+        public async Task<Models.Timer> GetTimerById(int id)
+        {
+            return await _connection.Table<Models.Timer>().Where(f => f.Id == id).FirstOrDefaultAsync();
+        }
+
+        public async Task CreateTimer(Models.Timer timer)
+        {
+            await _connection.InsertAsync(timer);
+        }
+
+        public async Task UpdateTimer(Models.Timer timer)
+        {
+            await _connection.UpdateAsync(timer);
+        }
+
+        public async Task DeleteTimer(Models.Timer timer)
+        {
+            await _connection.DeleteAsync(timer);
+        }
+        public async Task<List<Models.Timer>> GetAllTimers()
+        {
+            return await _connection.Table<Models.Timer>().ToListAsync();
+        }
     }
 }

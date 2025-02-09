@@ -8,20 +8,47 @@ namespace ClockInProject.Models
         [PrimaryKey, AutoIncrement, Column("id")]
         public int Id { get; set; }
 
-        [Column("pomodoro_time")]
-        public String PomodoroTime { get; set; }
+        [Column("pomodoro_id")]
+        public int PomodoroId { get; set; }
 
-        [Column("short_break_time")]
-        public String ShortBreakTime { get; set; }
+        [Column("lap")]
+        public int Lap { get; set; }
 
-        [Column("long_break_time")]
-        public String LongBreakTime { get; set; }
-    
-    public Timer()
+        [Column("seconds")]
+        public int Seconds { get; set; }
+
+        [Column("extra_seconds")]
+        public int ExtraSeconds { get; set; }
+
+        // [pomodoro, short_break, long_break]
+        [Column("type")]
+        public String Type { get; set; }
+
+        // [started, paused, cancelled, finished]
+        [Column("state")]
+        public String State { get; set; }
+
+        [Column("started_at")]
+        public DateTime StartedAt { get; set; }
+
+        [Column("finished_at")]
+        public DateTime FinishedAt { get; set; }
+
+        [Column("inserted_at")]
+        public DateTime InsertedAt { get; set; }
+
+        [Column("modified_at")]
+        public DateTime ModifiedAt { get; set; }
+
+        public Timer()
         {
-            PomodoroTime = "00:25:00";
-            ShortBreakTime = "00:05:00";
-            LongBreakTime = "00:15:00";
+            Lap = 1;
+            State = "started";
+            Type = "pomodoro";
+            ExtraSeconds = 0;
+
+            InsertedAt = DateTime.Now;
+            ModifiedAt = InsertedAt;
         }
     }
 }

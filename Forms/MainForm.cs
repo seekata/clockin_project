@@ -1,18 +1,8 @@
 ﻿using ClockInProject;
-using ClockInProject.Forms;
 using ClockInProject.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using System.Linq.Expressions;
 
 namespace ClockinProject.Forms
 {
@@ -22,6 +12,9 @@ namespace ClockinProject.Forms
         private readonly ILogger<MainForm> _logger;
         private User _user;
         private System.Windows.Forms.Timer timer;
+        private String _timerType = "pomodoro";
+        private int _lap = 1;
+        private bool _pomodoroFinished = false;
 
         public MainForm(LocalDbService dbService, ILogger<MainForm> logger)
         {
@@ -36,6 +29,9 @@ namespace ClockinProject.Forms
         public void SetUser(User user)
         {
             lbChrctrName.Text = user.Username;
+            lbTimer.Text = user.PomodoroTime;
+            breakTime.Text = user.ShortBreakTime;
+
             xpProgressBar.Value = Math.Max(xpProgressBar.Minimum, Math.Min(user.XP, xpProgressBar.Maximum));
             lvlProgressBar.Value = Math.Max(lvlProgressBar.Minimum, Math.Min(user.Lvl, lvlProgressBar.Maximum));
             hpProgressBar.Value = Math.Max(hpProgressBar.Minimum, Math.Min(user.HP, hpProgressBar.Maximum));
@@ -57,15 +53,43 @@ namespace ClockinProject.Forms
 
                 if (currentTime.TotalSeconds == 0)
                 {
-                    btnStartStop.Text = "RESET";
                     timer.Stop();
                     System.Media.SystemSounds.Exclamation.Play();
+                    bool needLongBreak = _lap % 4 == 0;
 
-                    if (TimeSpan.TryParseExact(breakTime.Text, @"mm\:ss", null, out TimeSpan breakDuration))
+                    if (_timerType == "pomodoro")
                     {
-                        lbTimer.Text = breakDuration.ToString(@"mm\:ss");
+                        if (needLongBreak)
+                        {
+                            _timerType = "long_break";
+                            lbTimer.Text = _user.LongBreakTime;
+                        }
+                        else
+                        {
+                            _timerType = "short_break";
+                            lbTimer.Text = _user.ShortBreakTime;
+                        }
+                        
                         btnStartStop.Text = "STOP";
                         timer.Start();
+                    }
+                    else if (_timerType == "short_break")
+                    {
+                        _lap++;
+                        lbLapCounter.Text = _lap.ToString();
+
+                        _timerType = "pomodoro";
+                        lbTimer.Text = _user.PomodoroTime;
+
+                        btnStartStop.Text = "STOP";
+                        timer.Start();
+                    }
+                    else if (_timerType == "long_break")
+                    {
+                        _timerType = "pomodoro";
+                        lbTimer.Text = _user.PomodoroTime;
+                        btnStartStop.Text = "START";
+                        _pomodoroFinished = true;
                     }
                 }
             }
@@ -77,6 +101,13 @@ namespace ClockinProject.Forms
 
         private void btnStartStop_Click(object sender, EventArgs e)
         {
+            if (_pomodoroFinished)
+            {
+                _pomodoroFinished = false;
+                _lap = 1;
+                lbLapCounter.Text = _lap.ToString();
+            }
+
             if (timer.Enabled)
             {
                 btnStartStop.Text = "START";
@@ -91,7 +122,8 @@ namespace ClockinProject.Forms
 
         private void repeatButton_Click(object sender, EventArgs e)
         {
-            lbTimer.Text = "25:00"; // Reset to original TimeSpan
+            lbTimer.Text = _user.PomodoroTime;
+            breakTime.Text = _user.ShortBreakTime;
             btnStartStop.Text = "START";
             timer.Stop();
         }
@@ -141,12 +173,6 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void UpdateFormData()
-        {
-            lbChrctrName.Text = _user.Username;
-            lbTimer.Text = _user.PomodoroTime;
-            // Update other form fields as needed
-        }
         private async void LoadFocusRoutes()
         {
             try

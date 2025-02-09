@@ -55,6 +55,7 @@
             groupBox4 = new GroupBox();
             lbChrctrName = new Label();
             lbName = new Label();
+            lbLapCounter = new Label();
             character = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)character).BeginInit();
             reportBox.SuspendLayout();
@@ -137,7 +138,7 @@
             // 
             startButton.BackColor = Color.Transparent;
             startButton.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            startButton.Location = new Point(121, 259);
+            startButton.Location = new Point(122, 200);
             startButton.Name = "startButton";
             startButton.Size = new Size(0, 0);
             startButton.TabIndex = 10;
@@ -190,7 +191,7 @@
             // 
             lbTimer.AutoSize = true;
             lbTimer.Font = new Font("Silkscreen", 72F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbTimer.Location = new Point(45, 220);
+            lbTimer.Location = new Point(46, 161);
             lbTimer.Name = "lbTimer";
             lbTimer.Size = new Size(418, 105);
             lbTimer.TabIndex = 17;
@@ -201,7 +202,7 @@
             // 
             lbStudyBreak.AutoSize = true;
             lbStudyBreak.Font = new Font("Silkscreen", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbStudyBreak.Location = new Point(138, 349);
+            lbStudyBreak.Location = new Point(139, 290);
             lbStudyBreak.Name = "lbStudyBreak";
             lbStudyBreak.Size = new Size(69, 15);
             lbStudyBreak.TabIndex = 18;
@@ -211,7 +212,7 @@
             // 
             breakTime.AutoSize = true;
             breakTime.Font = new Font("Silkscreen", 25.8000011F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            breakTime.Location = new Point(188, 364);
+            breakTime.Location = new Point(189, 305);
             breakTime.Name = "breakTime";
             breakTime.Size = new Size(120, 39);
             breakTime.TabIndex = 19;
@@ -230,6 +231,7 @@
             // 
             // timeToBox
             // 
+            timeToBox.Controls.Add(lbLapCounter);
             timeToBox.Controls.Add(lbLap);
             timeToBox.Controls.Add(cbxFocusRoute);
             timeToBox.Controls.Add(label1);
@@ -253,11 +255,11 @@
             // 
             lbLap.AutoSize = true;
             lbLap.Font = new Font("Silkscreen", 9F);
-            lbLap.Location = new Point(138, 410);
+            lbLap.Location = new Point(139, 351);
             lbLap.Name = "lbLap";
-            lbLap.Size = new Size(38, 13);
+            lbLap.Size = new Size(42, 13);
             lbLap.TabIndex = 33;
-            lbLap.Text = "lap";
+            lbLap.Text = "lap:";
             // 
             // cbxFocusRoute
             // 
@@ -346,6 +348,16 @@
             lbName.TabIndex = 26;
             lbName.Text = "name:";
             // 
+            // lbLapCounter
+            // 
+            lbLapCounter.AutoSize = true;
+            lbLapCounter.Font = new Font("Silkscreen", 25.8000011F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lbLapCounter.Location = new Point(189, 364);
+            lbLapCounter.Name = "lbLapCounter";
+            lbLapCounter.Size = new Size(43, 39);
+            lbLapCounter.TabIndex = 34;
+            lbLapCounter.Text = "1";
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -403,5 +415,6 @@
         private Label lbLap;
         private Label label4;
         private Label label3;
+        private Label lbLapCounter;
     }
 }
