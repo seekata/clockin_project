@@ -30,7 +30,7 @@ namespace ClockinProject.Forms
         {
             lbChrctrName.Text = user.Username;
             lbTimer.Text = user.PomodoroTime;
-            breakTime.Text = user.ShortBreakTime;
+            lbNextCounterValue.Text = user.ShortBreakTime;
 
             xpProgressBar.Value = Math.Max(xpProgressBar.Minimum, Math.Min(user.XP, xpProgressBar.Maximum));
             lvlProgressBar.Value = Math.Max(lvlProgressBar.Minimum, Math.Min(user.Lvl, lvlProgressBar.Maximum));
@@ -54,48 +54,108 @@ namespace ClockinProject.Forms
                 if (currentTime.TotalSeconds == 0)
                 {
                     timer.Stop();
-                    System.Media.SystemSounds.Exclamation.Play();
-                    bool needLongBreak = _lap % 4 == 0;
 
-                    if (_timerType == "pomodoro")
-                    {
-                        if (needLongBreak)
-                        {
-                            _timerType = "long_break";
-                            lbTimer.Text = _user.LongBreakTime;
-                        }
-                        else
-                        {
-                            _timerType = "short_break";
-                            lbTimer.Text = _user.ShortBreakTime;
-                        }
-                        
-                        btnStartStop.Text = "STOP";
-                        timer.Start();
-                    }
-                    else if (_timerType == "short_break")
-                    {
-                        _lap++;
-                        lbLapCounter.Text = _lap.ToString();
-
-                        _timerType = "pomodoro";
-                        lbTimer.Text = _user.PomodoroTime;
-
-                        btnStartStop.Text = "STOP";
-                        timer.Start();
-                    }
-                    else if (_timerType == "long_break")
-                    {
-                        _timerType = "pomodoro";
-                        lbTimer.Text = _user.PomodoroTime;
-                        btnStartStop.Text = "START";
-                        _pomodoroFinished = true;
-                    }
+                    setAndStartTimerByLastType();
+                    setNextCounterNameAndValue();
                 }
             }
             else
             {
                 lbTimer.Text = "00:00";
+            }
+        }
+
+        private void setAndStartTimerByLastType()
+        {
+            bool shouldTakeLongBreak = _lap % 4 == 0;
+
+            if (_timerType == "pomodoro")
+            {
+                if (shouldTakeLongBreak)
+                {
+                    _timerType = "long_break";
+                    lbTimer.Text = _user.LongBreakTime;
+                }
+                else
+                {
+                    _timerType = "short_break";
+                    lbTimer.Text = _user.ShortBreakTime;
+                }
+
+                btnStartStop.Text = "STOP";
+                timerStart();
+            }
+            else if (_timerType == "short_break")
+            {
+                System.Media.SystemSounds.Exclamation.Play();
+
+                _lap++;
+                lbLapCounter.Text = _lap.ToString();
+
+                _timerType = "pomodoro";
+                lbTimer.Text = _user.PomodoroTime;
+
+                btnStartStop.Text = "STOP";
+                timerStart();
+            }
+            else if (_timerType == "long_break")
+            {
+                _lap++;
+                _timerType = "pomodoro";
+                lbTimer.Text = _user.PomodoroTime;
+                btnStartStop.Text = "START";
+                _pomodoroFinished = true;
+                System.Media.SystemSounds.Exclamation.Play();
+            }
+        }
+
+        private void setNextCounterNameAndValue()
+        {
+            // set next counter name and value
+
+            bool nextBreakWillBeLongBreak = _lap % 4 == 0;
+
+            if (_timerType == "pomodoro")
+            {
+                if (nextBreakWillBeLongBreak)
+                {
+                    lbNextCounterName.Text = "long break:";
+                    lbNextCounterValue.Text = _user.LongBreakTime;
+                }
+                else
+                {
+                    lbNextCounterName.Text = "short break:";
+                    lbNextCounterValue.Text = _user.ShortBreakTime;
+                }
+            }
+            else if (_timerType == "short_break")
+            {
+                lbNextCounterName.Text = "pomodoro:";
+                lbNextCounterValue.Text = _user.PomodoroTime;
+            }
+            else if (_timerType == "long_break")
+            {
+                lbNextCounterName.Text = "nothing:";
+                lbNextCounterValue.Text = "-:-";
+            }
+        }
+
+        private void timerStart()
+        {
+            timer.Start();
+
+            if (_timerType == "pomodoro")
+            {
+                //System.Media.SystemSounds.Asterisk.Play();
+                System.Media.SystemSounds.Hand.Play();
+            }
+            else if (_timerType == "short_break")
+            {
+                System.Media.SystemSounds.Exclamation.Play();
+            }
+            else if (_timerType == "long_break")
+            {
+                System.Media.SystemSounds.Exclamation.Play();
             }
         }
 
@@ -116,18 +176,17 @@ namespace ClockinProject.Forms
             else
             {
                 btnStartStop.Text = "STOP";
-                timer.Start();
+                timerStart();
             }
         }
 
         private void repeatButton_Click(object sender, EventArgs e)
         {
             lbTimer.Text = _user.PomodoroTime;
-            breakTime.Text = _user.ShortBreakTime;
+            lbNextCounterValue.Text = _user.ShortBreakTime;
             btnStartStop.Text = "START";
             timer.Stop();
         }
-
 
         private void btnTimeAdd_Click(object sender, EventArgs e)
         {
@@ -177,7 +236,7 @@ namespace ClockinProject.Forms
         {
             try
             {
-                var focusRoutes = await _dbService.GetAllFocusRoutes();
+                var focusRoutes = await _dbService.GetAllFocusRoutesOrderByName();
                 cbxFocusRoute.DataSource = focusRoutes;
                 cbxFocusRoute.DisplayMember = "Name";
                 cbxFocusRoute.ValueMember = "Id";

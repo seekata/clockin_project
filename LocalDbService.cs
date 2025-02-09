@@ -74,6 +74,11 @@ namespace ClockInProject
             return await _connection.Table<FocusRoute>().ToListAsync();
         }
 
+        public async Task<List<FocusRoute>> GetAllFocusRoutesOrderByName()
+        {
+            return await _connection.Table<FocusRoute>().OrderBy(f => f.Name).ToListAsync();
+        }
+
         // Pomodoro
 
         public async Task<Pomodoro> GetPomodoroById(int id)
@@ -125,5 +130,6 @@ namespace ClockInProject
         {
             return await _connection.Table<Models.Timer>().ToListAsync();
         }
+        
     }
 }
