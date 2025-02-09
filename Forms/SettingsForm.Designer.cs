@@ -400,7 +400,7 @@
             lbPomodoro.Name = "lbPomodoro";
             lbPomodoro.Size = new Size(97, 13);
             lbPomodoro.TabIndex = 21;
-            lbPomodoro.Text = "Pomodoro";
+            lbPomodoro.Text = "PomodoroSet";
             // 
             // tbxPomodoroSet
             // 

@@ -2,8 +2,8 @@
 
 namespace ClockInProject.Models
 {
-    [Table("pomodoros")]
-    public class Pomodoro
+    [Table("pomodoro_sets")]
+    public class PomodoroSet
     {
         [PrimaryKey, AutoIncrement, Column("id")]
         public int Id { get; set; }
@@ -38,7 +38,7 @@ namespace ClockInProject.Models
         [Column("modified_at")]
         public DateTime ModifiedAt { get; set; }
 
-        public Pomodoro()
+        public PomodoroSet()
         {
             InsertedAt = DateTime.Now;
             ModifiedAt = InsertedAt;

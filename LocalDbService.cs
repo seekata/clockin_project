@@ -15,7 +15,7 @@ namespace ClockInProject
             _connection = new SQLiteAsyncConnection(db);
             _connection.CreateTableAsync<User>(); //.Wait();
             _connection.CreateTableAsync<FocusRoute>(); //.Wait();
-            _connection.CreateTableAsync<Pomodoro>(); //.Wait();
+            _connection.CreateTableAsync<PomodoroSet>(); //.Wait();
             _connection.CreateTableAsync<Models.Timer>(); //.Wait();
         }
 
@@ -79,30 +79,30 @@ namespace ClockInProject
             return await _connection.Table<FocusRoute>().OrderBy(f => f.Name).ToListAsync();
         }
 
-        // Pomodoro
+        // PomodoroSet
 
-        public async Task<Pomodoro> GetPomodoroById(int id)
+        public async Task<PomodoroSet> GetPomodoroSetById(int id)
         {
-            return await _connection.Table<Pomodoro>().Where(f => f.Id == id).FirstOrDefaultAsync();
+            return await _connection.Table<PomodoroSet>().Where(f => f.Id == id).FirstOrDefaultAsync();
         }
 
-        public async Task CreatePomodoro(Pomodoro pomodoro)
+        public async Task CreatePomodoroSet(PomodoroSet pomodoro)
         {
             await _connection.InsertAsync(pomodoro);
         }
 
-        public async Task UpdatePomodoro(Pomodoro pomodoro)
+        public async Task UpdatePomodoroSet(PomodoroSet pomodoro)
         {
             await _connection.UpdateAsync(pomodoro);
         }
 
-        public async Task DeletePomodoro(Pomodoro pomodoro)
+        public async Task DeletePomodoroSet(PomodoroSet pomodoro)
         {
             await _connection.DeleteAsync(pomodoro);
         }
-        public async Task<List<Pomodoro>> GetAllPomodoros()
+        public async Task<List<PomodoroSet>> GetAllPomodoroSets()
         {
-            return await _connection.Table<Pomodoro>().ToListAsync();
+            return await _connection.Table<PomodoroSet>().ToListAsync();
         }
 
         // Timer

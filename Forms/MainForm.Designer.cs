@@ -85,7 +85,7 @@
             xpLabel.Size = new Size(37, 31);
             xpLabel.TabIndex = 1;
             xpLabel.Text = "xp";
-            xpLabel.Click += xpLabel_DoubleClick;
+            xpLabel.Click += XpLabel_DoubleClick;
             // 
             // hpLabel
             // 
@@ -97,7 +97,7 @@
             hpLabel.Size = new Size(38, 31);
             hpLabel.TabIndex = 2;
             hpLabel.Text = "hp";
-            hpLabel.DoubleClick += hpLabel_DoubleClick;
+            hpLabel.DoubleClick += HpLabel_DoubleClick;
             // 
             // lvlLabel
             // 
@@ -108,7 +108,7 @@
             lvlLabel.Size = new Size(30, 31);
             lvlLabel.TabIndex = 3;
             lvlLabel.Text = "lvl";
-            lvlLabel.DoubleClick += lvlLabel_DoubleClick;
+            lvlLabel.DoubleClick += LvlLabel_DoubleClick;
             // 
             // lvlProgressBar
             // 
@@ -197,7 +197,7 @@
             lbTimer.Size = new Size(418, 105);
             lbTimer.TabIndex = 17;
             lbTimer.Text = "00:05";
-            lbTimer.Click += btnSettings_Click;
+            lbTimer.Click += BtnSettings_Click;
             // 
             // lbNextCounterName
             // 
@@ -228,7 +228,7 @@
             btnRestart.TabIndex = 20;
             btnRestart.Text = "re";
             btnRestart.UseVisualStyleBackColor = true;
-            btnRestart.Click += repeatButton_Click;
+            btnRestart.Click += RepeatButton_Click;
             // 
             // timeToBox
             // 
@@ -300,7 +300,7 @@
             btnTimeAdd.TabIndex = 27;
             btnTimeAdd.Text = "+";
             btnTimeAdd.UseVisualStyleBackColor = true;
-            btnTimeAdd.Click += btnTimeAdd_Click;
+            btnTimeAdd.Click += BtnTimeAdd_Click;
             // 
             // btnSettings
             // 
@@ -311,7 +311,7 @@
             btnSettings.TabIndex = 26;
             btnSettings.Text = "set";
             btnSettings.UseVisualStyleBackColor = true;
-            btnSettings.Click += btnSettings_Click;
+            btnSettings.Click += BtnSettings_Click;
             // 
             // btnStartStop
             // 
@@ -322,7 +322,7 @@
             btnStartStop.TabIndex = 21;
             btnStartStop.Text = "START";
             btnStartStop.UseVisualStyleBackColor = true;
-            btnStartStop.Click += btnStartStop_Click;
+            btnStartStop.Click += BtnStartStop_Click;
             // 
             // groupBox4
             // 

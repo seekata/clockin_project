@@ -14,7 +14,8 @@ namespace ClockinProject.Forms
         private System.Windows.Forms.Timer timer;
         private String _timerType = "pomodoro";
         private int _lap = 1;
-        private bool _pomodoroFinished = false;
+        private bool _pomodoroFinished = true;
+        private PomodoroSet _currentPomodoroSet;
 
         public MainForm(LocalDbService dbService, ILogger<MainForm> logger)
         {
@@ -55,8 +56,8 @@ namespace ClockinProject.Forms
                 {
                     timer.Stop();
 
-                    setAndStartTimerByLastType();
-                    setNextCounterNameAndValue();
+                    SetAndStartTimerByLastType();
+                    SetNextCounterNameAndValue();
                 }
             }
             else
@@ -65,7 +66,7 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void setAndStartTimerByLastType()
+        private void SetAndStartTimerByLastType()
         {
             bool shouldTakeLongBreak = _lap % 4 == 0;
 
@@ -83,7 +84,7 @@ namespace ClockinProject.Forms
                 }
 
                 btnStartStop.Text = "STOP";
-                timerStart();
+                TimerStart();
             }
             else if (_timerType == "short_break")
             {
@@ -96,7 +97,7 @@ namespace ClockinProject.Forms
                 lbTimer.Text = _user.PomodoroTime;
 
                 btnStartStop.Text = "STOP";
-                timerStart();
+                TimerStart();
             }
             else if (_timerType == "long_break")
             {
@@ -109,7 +110,7 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void setNextCounterNameAndValue()
+        private void SetNextCounterNameAndValue()
         {
             // set next counter name and value
 
@@ -140,7 +141,7 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void timerStart()
+        private void TimerStart()
         {
             timer.Start();
 
@@ -159,15 +160,8 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void btnStartStop_Click(object sender, EventArgs e)
+        private async void BtnStartStop_Click(object sender, EventArgs e)
         {
-            if (_pomodoroFinished)
-            {
-                _pomodoroFinished = false;
-                _lap = 1;
-                lbLapCounter.Text = _lap.ToString();
-            }
-
             if (timer.Enabled)
             {
                 btnStartStop.Text = "START";
@@ -176,11 +170,20 @@ namespace ClockinProject.Forms
             else
             {
                 btnStartStop.Text = "STOP";
-                timerStart();
+                TimerStart();
+
+                if (_pomodoroFinished)
+                {
+                    // start a new pomodoro
+                    _pomodoroFinished = false;
+                    _lap = 1;
+                    lbLapCounter.Text = _lap.ToString();
+                    await CreatePomodoroSet();
+                }
             }
         }
 
-        private void repeatButton_Click(object sender, EventArgs e)
+        private void RepeatButton_Click(object sender, EventArgs e)
         {
             lbTimer.Text = _user.PomodoroTime;
             lbNextCounterValue.Text = _user.ShortBreakTime;
@@ -188,7 +191,7 @@ namespace ClockinProject.Forms
             timer.Stop();
         }
 
-        private void btnTimeAdd_Click(object sender, EventArgs e)
+        private void BtnTimeAdd_Click(object sender, EventArgs e)
         {
             if (TimeSpan.TryParseExact(lbTimer.Text, @"mm\:ss", null, out TimeSpan currentTime))
             {
@@ -201,7 +204,7 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void btnSettings_Click(object sender, EventArgs e)
+        private void BtnSettings_Click(object sender, EventArgs e)
         {
             var settingsForm = Program.ServiceProvider.GetRequiredService<SettingsForm>();
             settingsForm.SetUser(_user);
@@ -209,7 +212,6 @@ namespace ClockinProject.Forms
             settingsForm.StartPosition = FormStartPosition.CenterScreen; // Set the start position to center of the screen
             settingsForm.ShowDialog(); // Change from Show() to ShowDialog() to open as a modal
         }
-
 
         private async void MainForm_Activated(object sender, EventArgs e)
         {
@@ -247,7 +249,7 @@ namespace ClockinProject.Forms
             }
         }
 
-        private async void xpLabel_DoubleClick(object sender, EventArgs e)
+        private async void XpLabel_DoubleClick(object sender, EventArgs e)
         {
             Random random = new Random();
             _user.XP = random.Next(xpProgressBar.Minimum, xpProgressBar.Maximum); // Set XP value randomly between 0 and 1000
@@ -256,7 +258,7 @@ namespace ClockinProject.Forms
             SetUser(_user);
         }
 
-        private async void hpLabel_DoubleClick(object sender, EventArgs e)
+        private async void HpLabel_DoubleClick(object sender, EventArgs e)
         {
             Random random = new Random();
             _user.HP = random.Next(hpProgressBar.Minimum, hpProgressBar.Maximum); // Set HP value randomly between 0 and 1000
@@ -265,13 +267,43 @@ namespace ClockinProject.Forms
             SetUser(_user);
         }
 
-        private async void lvlLabel_DoubleClick(object sender, EventArgs e)
+        private async void LvlLabel_DoubleClick(object sender, EventArgs e)
         {
             Random random = new Random();
             _user.Lvl = random.Next(lvlProgressBar.Minimum, lvlProgressBar.Maximum); // Set lvl value randomly between 0 and 1000
             await _dbService.UpdateUser(_user);
 
             SetUser(_user);
+        }
+
+        private async Task CreatePomodoroSet()
+        {
+            try
+            {
+                var selectedFocusRoute = (FocusRoute)cbxFocusRoute.SelectedItem;
+                if (selectedFocusRoute == null)
+                {
+                    _logger.LogWarning("No focus route selected.");
+                    return;
+                }
+
+                var pomodoro = new PomodoroSet
+                {
+                    UserId = _user.Id,
+                    FocusRootId = selectedFocusRoute.Id,
+                    PomodoroTime = _user.PomodoroTime,
+                    ShortBreakTime = _user.ShortBreakTime,
+                    LongBreakTime = _user.LongBreakTime,
+                    XP = _user.XP
+                };
+
+                await _dbService.CreatePomodoroSet(pomodoro);
+                _currentPomodoroSet = pomodoro;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error creating pomodoro record");
+            }
         }
     }
 }
