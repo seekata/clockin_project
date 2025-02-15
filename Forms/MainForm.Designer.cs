@@ -38,6 +38,7 @@
             xpProgressBar = new ProgressBar();
             startButton = new Button();
             reportBox = new GroupBox();
+            lbTodayTimers = new ListBox();
             label5 = new Label();
             label4 = new Label();
             label3 = new Label();
@@ -57,7 +58,6 @@
             groupBox4 = new GroupBox();
             lbChrctrName = new Label();
             lbName = new Label();
-            lbTodayTimers = new ListBox();
             character = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)character).BeginInit();
             reportBox.SuspendLayout();
@@ -69,9 +69,9 @@
             // 
             character.BackColor = Color.BlanchedAlmond;
             character.Image = (Image)resources.GetObject("character.Image");
-            character.Location = new Point(22, 25);
+            character.Location = new Point(20, 18);
             character.Name = "character";
-            character.Size = new Size(276, 390);
+            character.Size = new Size(276, 406);
             character.SizeMode = PictureBoxSizeMode.CenterImage;
             character.TabIndex = 0;
             character.TabStop = false;
@@ -155,13 +155,23 @@
             reportBox.Controls.Add(label5);
             reportBox.Controls.Add(label4);
             reportBox.Controls.Add(label3);
+            reportBox.FlatStyle = FlatStyle.Flat;
             reportBox.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
-            reportBox.Location = new Point(857, 25);
+            reportBox.Location = new Point(857, 18);
             reportBox.Name = "reportBox";
-            reportBox.Size = new Size(276, 567);
+            reportBox.Size = new Size(276, 574);
             reportBox.TabIndex = 15;
             reportBox.TabStop = false;
             reportBox.Text = "Progress Report";
+            // 
+            // lbTodayTimers
+            // 
+            lbTodayTimers.FormattingEnabled = true;
+            lbTodayTimers.ItemHeight = 13;
+            lbTodayTimers.Location = new Point(16, 266);
+            lbTodayTimers.Name = "lbTodayTimers";
+            lbTodayTimers.Size = new Size(243, 199);
+            lbTodayTimers.TabIndex = 37;
             // 
             // label5
             // 
@@ -371,15 +381,6 @@
             lbName.Size = new Size(62, 13);
             lbName.TabIndex = 26;
             lbName.Text = "name:";
-            // 
-            // lbTodayTimers
-            // 
-            lbTodayTimers.FormattingEnabled = true;
-            lbTodayTimers.ItemHeight = 13;
-            lbTodayTimers.Location = new Point(16, 266);
-            lbTodayTimers.Name = "lbTodayTimers";
-            lbTodayTimers.Size = new Size(243, 199);
-            lbTodayTimers.TabIndex = 37;
             // 
             // MainForm
             // 

@@ -14,7 +14,7 @@ namespace ClockinProject.Forms
         private readonly ILogger<MainForm> _logger;
         private User _user;
         private System.Windows.Forms.Timer timer;
-        private String _timerType = "pomodoro";
+        private string _timerType = "pomodoro";
         private int _lap = 1;
         private bool _pomodoroFinished = true;
         private PomodoroSet _currentPomodoroSet;
