@@ -3,6 +3,8 @@ using ClockInProject.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System.Linq.Expressions;
+using System.Reflection;
+using static System.Windows.Forms.AxHost;
 
 namespace ClockinProject.Forms
 {
@@ -16,6 +18,7 @@ namespace ClockinProject.Forms
         private int _lap = 1;
         private bool _pomodoroFinished = true;
         private PomodoroSet _currentPomodoroSet;
+        private ClockInProject.Models.Timer _currentTimer;
 
         public MainForm(LocalDbService dbService, ILogger<MainForm> logger)
         {
@@ -45,19 +48,23 @@ namespace ClockinProject.Forms
             Application.Exit();
         }
 
-        private void Timer_Tick(object sender, EventArgs e)
+        private async void Timer_Tick(object sender, EventArgs e)
         {
             if (TimeSpan.TryParseExact(lbTimer.Text, @"mm\:ss", null, out TimeSpan currentTime))
             {
                 currentTime = currentTime.Subtract(TimeSpan.FromSeconds(1));
-                lbTimer.Text = currentTime.ToString(@"mm\:ss");
 
                 if (currentTime.TotalSeconds == 0)
                 {
                     timer.Stop();
 
+                    await FinishTimerRecord();
                     SetAndStartTimerByLastType();
+                    if (timer.Enabled) await CreateTimerRecord();
                     SetNextCounterNameAndValue();
+                } else
+                {
+                    lbTimer.Text = currentTime.ToString(@"mm\:ss");
                 }
             }
             else
@@ -299,11 +306,48 @@ namespace ClockinProject.Forms
 
                 await _dbService.CreatePomodoroSet(pomodoro);
                 _currentPomodoroSet = pomodoro;
+
+
+                // Replace the original block with a call to the new method
+                await CreateTimerRecord();
+                var timer = new ClockInProject.Models.Timer
+                {
+                    PomodoroSetId = _currentPomodoroSet.Id,
+                    Type = _timerType,
+                    State = "started",
+                    StartedAt = DateTime.Now
+                };
+                
+                await _dbService.CreateTimer(timer);
+                _currentTimer = timer;
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error creating pomodoro record");
             }
+        }
+        private async Task CreateTimerRecord()
+        {
+            var timer = new ClockInProject.Models.Timer
+            {
+                PomodoroSetId = _currentPomodoroSet.Id,
+                Type = _timerType,
+                State = "started",
+                Lap = _lap,
+                StartedAt = DateTime.Now
+            };
+
+            await _dbService.CreateTimer(timer);
+            _currentTimer = timer;
+        }
+
+        private async Task FinishTimerRecord()
+        {
+            _currentTimer.FinishedAt = DateTime.Now;
+            _currentTimer.State = "finished";
+
+            await _dbService.UpdateTimer(_currentTimer);
+
         }
     }
 }

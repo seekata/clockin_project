@@ -8,8 +8,8 @@ namespace ClockInProject.Models
         [PrimaryKey, AutoIncrement, Column("id")]
         public int Id { get; set; }
 
-        [Column("pomodoro_id")]
-        public int PomodoroId { get; set; }
+        [Column("pomodoro_set_id")]
+        public int PomodoroSetId { get; set; }
 
         [Column("lap")]
         public int Lap { get; set; }
