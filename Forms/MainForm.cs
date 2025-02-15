@@ -310,9 +310,9 @@ namespace ClockinProject.Forms
                 {
                     UserId = _user.Id,
                     FocusRouteId = selectedFocusRoute.Id,
-                    PomodoroTime = _user.PomodoroTime,
-                    ShortBreakTime = _user.ShortBreakTime,
-                    LongBreakTime = _user.LongBreakTime,
+                    PomodoroTimeSeconds = _user.PomodoroTimeSeconds,
+                    ShortBreakTimeSeconds = _user.ShortBreakTimeSeconds,
+                    LongBreakTimeSeconds = _user.LongBreakTimeSeconds,
                     XP = _user.XP,
                     FocusRoute = selectedFocusRoute
                 };

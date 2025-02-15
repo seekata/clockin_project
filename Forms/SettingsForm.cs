@@ -17,6 +17,9 @@ namespace ClockinProject.Forms
             _DbService = dbService;
             _logger = logger;
 
+            this.KeyPreview = true;
+            this.KeyDown += SettingsForm_KeyDown;
+
             LoadFocusRoutes();
         }
 
@@ -153,6 +156,14 @@ namespace ClockinProject.Forms
         private void tbxLongBreakSet_TextChanged(object sender, EventArgs e)
         {
             _user.LongBreakTime = tbxLongBreakSet.Text;
+        }
+
+        private void SettingsForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                this.Close();
+            }
         }
     }
 }

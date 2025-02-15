@@ -16,13 +16,13 @@ namespace ClockInProject.Models
         public int FocusRouteId { get; set; }
 
         [Column("pomodoro_time")]
-        public String PomodoroTime { get; set; }
+        public int PomodoroTimeSeconds { get; set; }
 
         [Column("short_break_time")]
-        public String ShortBreakTime { get; set; }
+        public int ShortBreakTimeSeconds { get; set; }
 
         [Column("long_break_time")]
-        public String LongBreakTime { get; set; }
+        public int LongBreakTimeSeconds { get; set; }
 
         [Column("xp")]
         public int XP { get; set; }
@@ -48,13 +48,34 @@ namespace ClockInProject.Models
         [Ignore]
         public string WeeklyDisplayValue => $"{InsertedAt.ToString("MM/dd ddd", System.Globalization.CultureInfo.InvariantCulture)} - {FocusRoute?.Name ?? "Unknown Route"}";
 
+        [Ignore]
+        public string PomodoroTime
+        {
+            get => TimeSpan.FromSeconds(PomodoroTimeSeconds).ToString(@"mm\:ss");
+            set => PomodoroTimeSeconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
+        }
+
+        [Ignore]
+        public string ShortBreakTime
+        {
+            get => TimeSpan.FromSeconds(ShortBreakTimeSeconds).ToString(@"mm\:ss");
+            set => ShortBreakTimeSeconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
+        }
+
+        [Ignore]
+        public string LongBreakTime
+        {
+            get => TimeSpan.FromSeconds(LongBreakTimeSeconds).ToString(@"mm\:ss");
+            set => LongBreakTimeSeconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
+        }
+
         public PomodoroSet()
         {
             InsertedAt = DateTime.Now;
             ModifiedAt = InsertedAt;
-            PomodoroTime = "00:25:00";
-            ShortBreakTime = "00:05:00";
-            LongBreakTime = "00:15:00";
+            PomodoroTimeSeconds = 1500; // 25 minutes
+            ShortBreakTimeSeconds = 300; // 5 minutes
+            LongBreakTimeSeconds = 900; // 15 minutes
         }
     }
 }
