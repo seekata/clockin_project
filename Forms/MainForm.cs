@@ -211,12 +211,11 @@ namespace ClockinProject.Forms
                 {
                     _user = user;
                     SetUser(_user);
-                    // UpdateFormData();
                 }
 
                 LoadFocusRoutes();
                 LoadTodaysTimers();
-
+                LoadTodaysPomodoroSets();
             }
             catch (Exception ex)
             {
@@ -280,17 +279,19 @@ namespace ClockinProject.Forms
                 var pomodoro = new PomodoroSet
                 {
                     UserId = _user.Id,
-                    FocusRootId = selectedFocusRoute.Id,
+                    FocusRouteId = selectedFocusRoute.Id,
                     PomodoroTime = _user.PomodoroTime,
                     ShortBreakTime = _user.ShortBreakTime,
                     LongBreakTime = _user.LongBreakTime,
-                    XP = _user.XP
+                    XP = _user.XP,
+                    FocusRoute = selectedFocusRoute
                 };
 
                 await _dbService.CreatePomodoroSet(pomodoro);
                 _currentPomodoroSet = pomodoro;
 
                 await CreateTimerRecord();
+                LoadTodaysPomodoroSets();
             }
             catch (Exception ex)
             {
@@ -336,6 +337,21 @@ namespace ClockinProject.Forms
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading today's timers");
+            }
+        }
+
+        private async void LoadTodaysPomodoroSets()
+        {
+            try
+            {
+                var todaysPomodoroSets = await _dbService.GetTodaysPomodoroSets();
+                lbPomodoroSets.DataSource = todaysPomodoroSets;
+                lbPomodoroSets.DisplayMember = "DisplayValue";
+                lbPomodoroSets.ValueMember = "Id";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading today's pomodoro sets");
             }
         }
 

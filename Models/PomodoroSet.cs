@@ -11,8 +11,8 @@ namespace ClockInProject.Models
         [Column("user_id")]
         public int UserId { get; set; }
 
-        [Column("focus_root_id")]
-        public int FocusRootId { get; set; }
+        [Column("focus_route_id")]
+        public int FocusRouteId { get; set; }
 
         [Column("pomodoro_time")]
         public String PomodoroTime { get; set; }
@@ -37,6 +37,12 @@ namespace ClockInProject.Models
 
         [Column("modified_at")]
         public DateTime ModifiedAt { get; set; }
+
+        [Ignore]
+        public FocusRoute FocusRoute { get; set; }
+
+        [Ignore]
+        public string DisplayValue => $"{InsertedAt.ToString("HH:mm:ss")} - {FocusRoute?.Name ?? "Unknown Route"}";
 
         public PomodoroSet()
         {

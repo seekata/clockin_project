@@ -105,6 +105,28 @@ namespace ClockInProject
             return await _connection.Table<PomodoroSet>().ToListAsync();
         }
 
+        public async Task<List<PomodoroSet>> GetTodaysPomodoroSets()
+        {
+            var today = DateTime.Today;
+            var tomorrow = today.AddDays(1);
+            
+            var pomodoroSets = await _connection.Table<PomodoroSet>()
+                            .Where(p => p.InsertedAt >= today && p.InsertedAt < tomorrow)
+                            .OrderByDescending(p => p.InsertedAt)
+                            .ToListAsync();
+
+            // Load focus routes for each pomodoro set
+            foreach (var set in pomodoroSets)
+            {
+                set.FocusRoute = await GetFocusRouteById(set.FocusRouteId);
+                // set.FocusRoute = await _connection.Table<FocusRoute>()
+                //             .Where(f => f.Id == set.FocusRouteId)
+                //             .FirstOrDefaultAsync();
+            }
+            
+            return pomodoroSets;
+        }
+
         // Timer
 
         public async Task<Models.Timer> GetTimerById(int id)

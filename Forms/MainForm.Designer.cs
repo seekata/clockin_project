@@ -38,6 +38,9 @@
             xpProgressBar = new ProgressBar();
             startButton = new Button();
             reportBox = new GroupBox();
+            tcToday = new TabControl();
+            Sets = new TabPage();
+            Timers = new TabPage();
             lbTodayTimers = new ListBox();
             label5 = new Label();
             label4 = new Label();
@@ -58,9 +61,13 @@
             groupBox4 = new GroupBox();
             lbChrctrName = new Label();
             lbName = new Label();
+            lbPomodoroSets = new ListBox();
             character = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)character).BeginInit();
             reportBox.SuspendLayout();
+            tcToday.SuspendLayout();
+            Sets.SuspendLayout();
+            Timers.SuspendLayout();
             timeToBox.SuspendLayout();
             groupBox4.SuspendLayout();
             SuspendLayout();
@@ -151,7 +158,7 @@
             // reportBox
             // 
             reportBox.BackColor = Color.BlanchedAlmond;
-            reportBox.Controls.Add(lbTodayTimers);
+            reportBox.Controls.Add(tcToday);
             reportBox.Controls.Add(label5);
             reportBox.Controls.Add(label4);
             reportBox.Controls.Add(label3);
@@ -164,13 +171,45 @@
             reportBox.TabStop = false;
             reportBox.Text = "Progress Report";
             // 
+            // tcToday
+            // 
+            tcToday.Controls.Add(Sets);
+            tcToday.Controls.Add(Timers);
+            tcToday.Location = new Point(6, 256);
+            tcToday.Name = "tcToday";
+            tcToday.SelectedIndex = 0;
+            tcToday.Size = new Size(264, 232);
+            tcToday.TabIndex = 38;
+            // 
+            // Sets
+            // 
+            Sets.Controls.Add(lbPomodoroSets);
+            Sets.Location = new Point(4, 22);
+            Sets.Name = "Sets";
+            Sets.Padding = new Padding(3);
+            Sets.Size = new Size(256, 206);
+            Sets.TabIndex = 0;
+            Sets.Text = "Sets";
+            Sets.UseVisualStyleBackColor = true;
+            // 
+            // Timers
+            // 
+            Timers.Controls.Add(lbTodayTimers);
+            Timers.Location = new Point(4, 22);
+            Timers.Name = "Timers";
+            Timers.Padding = new Padding(3);
+            Timers.Size = new Size(256, 206);
+            Timers.TabIndex = 1;
+            Timers.Text = "Timers";
+            Timers.UseVisualStyleBackColor = true;
+            // 
             // lbTodayTimers
             // 
             lbTodayTimers.FormattingEnabled = true;
             lbTodayTimers.ItemHeight = 13;
-            lbTodayTimers.Location = new Point(16, 266);
+            lbTodayTimers.Location = new Point(1, 3);
             lbTodayTimers.Name = "lbTodayTimers";
-            lbTodayTimers.Size = new Size(243, 199);
+            lbTodayTimers.Size = new Size(247, 199);
             lbTodayTimers.TabIndex = 37;
             // 
             // label5
@@ -382,6 +421,15 @@
             lbName.TabIndex = 26;
             lbName.Text = "name:";
             // 
+            // lbPomodoroSets
+            // 
+            lbPomodoroSets.FormattingEnabled = true;
+            lbPomodoroSets.ItemHeight = 13;
+            lbPomodoroSets.Location = new Point(0, 0);
+            lbPomodoroSets.Name = "lbPomodoroSets";
+            lbPomodoroSets.Size = new Size(253, 199);
+            lbPomodoroSets.TabIndex = 0;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -400,6 +448,9 @@
             ((System.ComponentModel.ISupportInitialize)character).EndInit();
             reportBox.ResumeLayout(false);
             reportBox.PerformLayout();
+            tcToday.ResumeLayout(false);
+            Sets.ResumeLayout(false);
+            Timers.ResumeLayout(false);
             timeToBox.ResumeLayout(false);
             timeToBox.PerformLayout();
             groupBox4.ResumeLayout(false);
@@ -442,5 +493,9 @@
         private Label lbLapCounter;
         private Label label2;
         private ListBox lbTodayTimers;
+        private TabControl tcToday;
+        private TabPage Sets;
+        private TabPage Timers;
+        private ListBox lbPomodoroSets;
     }
 }

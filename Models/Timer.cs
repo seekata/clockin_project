@@ -52,6 +52,13 @@ namespace ClockInProject.Models
         }
 
         [Ignore]
-        public string DisplayValue => $"Lap {Lap}, {Type}: {Seconds}";
+        public string DisplayValue => $"L{Lap} {Type} {TimeString}";
+
+        [Ignore]
+        public string TimeString
+        {
+            get => TimeSpan.FromSeconds(Seconds).ToString(@"mm\:ss");
+            set => Seconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
+        }
     }
 }
