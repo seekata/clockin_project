@@ -19,6 +19,7 @@ namespace ClockinProject.Forms
         private bool _pomodoroFinished = true;
         private PomodoroSet _currentPomodoroSet;
         private ClockInProject.Models.Timer _currentTimer;
+        private TimeSpan _currentTimeSpan;
 
         public MainForm(LocalDbService dbService, ILogger<MainForm> logger)
         {
@@ -49,26 +50,19 @@ namespace ClockinProject.Forms
 
         private async void Timer_Tick(object sender, EventArgs e)
         {
-            if (TimeSpan.TryParseExact(lbTimer.Text, @"mm\:ss", null, out TimeSpan currentTime))
+            _currentTimeSpan = _currentTimeSpan.Subtract(TimeSpan.FromSeconds(1));
+
+            if (_currentTimeSpan.TotalSeconds <= 0)
             {
-                currentTime = currentTime.Subtract(TimeSpan.FromSeconds(1));
-
-                if (currentTime.TotalSeconds == 0)
-                {
-                    timer.Stop();
-
-                    await FinishTimerRecord();
-                    SetAndStartTimerByLastType();
-                    if (timer.Enabled) await CreateTimerRecord();
-                    SetNextCounterNameAndValue();
-                } else
-                {
-                    lbTimer.Text = currentTime.ToString(@"mm\:ss");
-                }
+                timer.Stop();
+                await FinishTimerRecord();
+                SetAndStartTimerByLastType();
+                if (timer.Enabled) await CreateTimerRecord();
+                SetNextCounterNameAndValue();
             }
             else
             {
-                lbTimer.Text = "00:00";
+                lbTimer.Text = _currentTimeSpan.ToString(@"mm\:ss");
             }
         }
 
@@ -149,18 +143,14 @@ namespace ClockinProject.Forms
 
         private void TimerStart()
         {
+            _currentTimeSpan = TimeSpan.ParseExact(lbTimer.Text, @"mm\:ss", null);
             timer.Start();
 
             if (_timerType == "pomodoro")
             {
-                //System.Media.SystemSounds.Asterisk.Play();
                 System.Media.SystemSounds.Hand.Play();
             }
-            else if (_timerType == "short_break")
-            {
-                System.Media.SystemSounds.Exclamation.Play();
-            }
-            else if (_timerType == "long_break")
+            else if (_timerType == "short_break" || _timerType == "long_break")
             {
                 System.Media.SystemSounds.Exclamation.Play();
             }
@@ -199,15 +189,8 @@ namespace ClockinProject.Forms
 
         private void BtnTimeAdd_Click(object sender, EventArgs e)
         {
-            if (TimeSpan.TryParseExact(lbTimer.Text, @"mm\:ss", null, out TimeSpan currentTime))
-            {
-                currentTime = currentTime.Add(TimeSpan.FromMinutes(5));
-                lbTimer.Text = currentTime.ToString(@"mm\:ss");
-            }
-            else
-            {
-                lbTimer.Text = "05:00";
-            }
+            _currentTimeSpan = _currentTimeSpan.Add(TimeSpan.FromMinutes(5));
+            lbTimer.Text = _currentTimeSpan.ToString(@"mm\:ss");
         }
 
         private void BtnSettings_Click(object sender, EventArgs e)
