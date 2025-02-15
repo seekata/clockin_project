@@ -1,5 +1,6 @@
 ﻿using ClockInProject.Models;
 using SQLite;
+using SQLiteNetExtensionsAsync.Extensions;
 
 namespace ClockInProject
 {
@@ -110,21 +111,12 @@ namespace ClockInProject
             var today = DateTime.Today;
             var tomorrow = today.AddDays(1);
             
-            var pomodoroSets = await _connection.Table<PomodoroSet>()
-                            .Where(p => p.InsertedAt >= today && p.InsertedAt < tomorrow)
-                            .OrderByDescending(p => p.InsertedAt)
-                            .ToListAsync();
+            var pomodoroSets = await _connection.GetAllWithChildrenAsync<PomodoroSet>(
+                p => p.InsertedAt >= today && p.InsertedAt < tomorrow,
+                recursive: true);
+            pomodoroSets = pomodoroSets.OrderByDescending(p => p.InsertedAt).ToList();
 
-            // Load focus routes for each pomodoro set
-            foreach (var set in pomodoroSets)
-            {
-                set.FocusRoute = await GetFocusRouteById(set.FocusRouteId);
-                // set.FocusRoute = await _connection.Table<FocusRoute>()
-                //             .Where(f => f.Id == set.FocusRouteId)
-                //             .FirstOrDefaultAsync();
-            }
-            
-            return pomodoroSets;
+            return pomodoroSets.OrderByDescending(p => p.InsertedAt).ToList();
         }
 
         // Timer

@@ -1,4 +1,5 @@
 ﻿using SQLite;
+using SQLiteNetExtensions.Attributes;
 
 namespace ClockInProject.Models
 {
@@ -23,5 +24,7 @@ namespace ClockInProject.Models
             ModifiedAt = InsertedAt;
         }
 
+        [OneToMany(CascadeOperations = CascadeOperation.All)]      // One to many relationship with Valuation
+        public List<PomodoroSet> PomodoroSets { get; set; }
     }
 }

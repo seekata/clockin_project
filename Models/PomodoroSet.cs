@@ -1,4 +1,5 @@
 ﻿using SQLite;
+using SQLiteNetExtensions.Attributes;
 
 namespace ClockInProject.Models
 {
@@ -11,7 +12,7 @@ namespace ClockInProject.Models
         [Column("user_id")]
         public int UserId { get; set; }
 
-        [Column("focus_route_id")]
+        [Column("focus_route_id"), ForeignKey(typeof(FocusRoute)), Indexed]
         public int FocusRouteId { get; set; }
 
         [Column("pomodoro_time")]
@@ -38,7 +39,7 @@ namespace ClockInProject.Models
         [Column("modified_at")]
         public DateTime ModifiedAt { get; set; }
 
-        [Ignore]
+        [ManyToOne]
         public FocusRoute FocusRoute { get; set; }
 
         [Ignore]

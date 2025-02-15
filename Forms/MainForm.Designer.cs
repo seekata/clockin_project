@@ -40,6 +40,7 @@
             reportBox = new GroupBox();
             tcToday = new TabControl();
             Sets = new TabPage();
+            lbPomodoroSets = new ListBox();
             Timers = new TabPage();
             lbTodayTimers = new ListBox();
             label5 = new Label();
@@ -61,7 +62,6 @@
             groupBox4 = new GroupBox();
             lbChrctrName = new Label();
             lbName = new Label();
-            lbPomodoroSets = new ListBox();
             character = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)character).BeginInit();
             reportBox.SuspendLayout();
@@ -192,6 +192,15 @@
             Sets.Text = "Sets";
             Sets.UseVisualStyleBackColor = true;
             // 
+            // lbPomodoroSets
+            // 
+            lbPomodoroSets.FormattingEnabled = true;
+            lbPomodoroSets.ItemHeight = 13;
+            lbPomodoroSets.Location = new Point(1, 3);
+            lbPomodoroSets.Name = "lbPomodoroSets";
+            lbPomodoroSets.Size = new Size(252, 199);
+            lbPomodoroSets.TabIndex = 0;
+            // 
             // Timers
             // 
             Timers.Controls.Add(lbTodayTimers);
@@ -209,7 +218,7 @@
             lbTodayTimers.ItemHeight = 13;
             lbTodayTimers.Location = new Point(1, 3);
             lbTodayTimers.Name = "lbTodayTimers";
-            lbTodayTimers.Size = new Size(247, 199);
+            lbTodayTimers.Size = new Size(252, 199);
             lbTodayTimers.TabIndex = 37;
             // 
             // label5
@@ -420,15 +429,6 @@
             lbName.Size = new Size(62, 13);
             lbName.TabIndex = 26;
             lbName.Text = "name:";
-            // 
-            // lbPomodoroSets
-            // 
-            lbPomodoroSets.FormattingEnabled = true;
-            lbPomodoroSets.ItemHeight = 13;
-            lbPomodoroSets.Location = new Point(0, 0);
-            lbPomodoroSets.Name = "lbPomodoroSets";
-            lbPomodoroSets.Size = new Size(253, 199);
-            lbPomodoroSets.TabIndex = 0;
             // 
             // MainForm
             // 
