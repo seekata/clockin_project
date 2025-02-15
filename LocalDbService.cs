@@ -141,6 +141,5 @@ namespace ClockInProject
                                     .OrderByDescending(t => t.StartedAt)
                                     .ToListAsync();
         }
-
     }
 }

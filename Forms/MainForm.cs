@@ -30,7 +30,6 @@ namespace ClockinProject.Forms
             timer.Tick += Timer_Tick;
         }
 
-
         public void SetUser(User user)
         {
             lbChrctrName.Text = user.Username;
@@ -42,7 +41,6 @@ namespace ClockinProject.Forms
             hpProgressBar.Value = Math.Max(hpProgressBar.Minimum, Math.Min(user.HP, hpProgressBar.Maximum));
             _user = user;
         }
-
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -309,19 +307,7 @@ namespace ClockinProject.Forms
                 await _dbService.CreatePomodoroSet(pomodoro);
                 _currentPomodoroSet = pomodoro;
 
-
-                // Replace the original block with a call to the new method
                 await CreateTimerRecord();
-                var timer = new ClockInProject.Models.Timer
-                {
-                    PomodoroSetId = _currentPomodoroSet.Id,
-                    Type = _timerType,
-                    State = "started",
-                    StartedAt = DateTime.Now
-                };
-                
-                await _dbService.CreateTimer(timer);
-                _currentTimer = timer;
             }
             catch (Exception ex)
             {
@@ -330,13 +316,15 @@ namespace ClockinProject.Forms
         }
         private async Task CreateTimerRecord()
         {
+            TimeSpan.TryParseExact(GetTimerLengthByType(_timerType), @"mm\:ss", null, out TimeSpan currentTime);
             var timer = new ClockInProject.Models.Timer
             {
                 PomodoroSetId = _currentPomodoroSet.Id,
                 Type = _timerType,
                 State = "started",
                 Lap = _lap,
-                StartedAt = DateTime.Now
+                StartedAt = DateTime.Now,
+                Seconds = (int)currentTime.TotalSeconds
             };
 
             await _dbService.CreateTimer(timer);
@@ -366,6 +354,17 @@ namespace ClockinProject.Forms
             {
                 _logger.LogError(ex, "Error loading today's timers");
             }
+        }
+
+        private string GetTimerLengthByType(string timerType)
+        {
+            return timerType switch
+            {
+                "pomodoro" => _user.PomodoroTime,
+                "short_break" => _user.ShortBreakTime,
+                "long_break" => _user.LongBreakTime,
+                _ => "25:00" // default fallback value
+            };
         }
     }
 }
