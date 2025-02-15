@@ -50,5 +50,8 @@ namespace ClockInProject.Models
             InsertedAt = DateTime.Now;
             ModifiedAt = InsertedAt;
         }
+
+        [Ignore]
+        public string DisplayValue => $"Lap {Lap}, {Type}: {Seconds}";
     }
 }

@@ -46,6 +46,7 @@
             lbNextCounterValue = new Label();
             btnRestart = new Button();
             timeToBox = new GroupBox();
+            label2 = new Label();
             lbLapCounter = new Label();
             lbLap = new Label();
             cbxFocusRoute = new ComboBox();
@@ -56,7 +57,7 @@
             groupBox4 = new GroupBox();
             lbChrctrName = new Label();
             lbName = new Label();
-            label2 = new Label();
+            lbTodayTimers = new ListBox();
             character = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)character).BeginInit();
             reportBox.SuspendLayout();
@@ -150,6 +151,7 @@
             // reportBox
             // 
             reportBox.BackColor = Color.BlanchedAlmond;
+            reportBox.Controls.Add(lbTodayTimers);
             reportBox.Controls.Add(label5);
             reportBox.Controls.Add(label4);
             reportBox.Controls.Add(label3);
@@ -164,7 +166,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(16, 240);
+            label5.Location = new Point(6, 240);
             label5.Name = "label5";
             label5.Size = new Size(67, 13);
             label5.TabIndex = 36;
@@ -252,6 +254,16 @@
             timeToBox.TabIndex = 21;
             timeToBox.TabStop = false;
             timeToBox.Text = "Time to Lock In";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Silkscreen", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Location = new Point(138, 290);
+            label2.Name = "label2";
+            label2.Size = new Size(133, 15);
+            label2.TabIndex = 35;
+            label2.Text = "Next will be";
             // 
             // lbLapCounter
             // 
@@ -360,15 +372,14 @@
             lbName.TabIndex = 26;
             lbName.Text = "name:";
             // 
-            // label2
+            // lbTodayTimers
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Silkscreen", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(138, 290);
-            label2.Name = "label2";
-            label2.Size = new Size(133, 15);
-            label2.TabIndex = 35;
-            label2.Text = "Next will be";
+            lbTodayTimers.FormattingEnabled = true;
+            lbTodayTimers.ItemHeight = 13;
+            lbTodayTimers.Location = new Point(16, 266);
+            lbTodayTimers.Name = "lbTodayTimers";
+            lbTodayTimers.Size = new Size(243, 199);
+            lbTodayTimers.TabIndex = 37;
             // 
             // MainForm
             // 
@@ -429,5 +440,6 @@
         private Label label3;
         private Label lbLapCounter;
         private Label label2;
+        private ListBox lbTodayTimers;
     }
 }

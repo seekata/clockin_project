@@ -130,6 +130,17 @@ namespace ClockInProject
         {
             return await _connection.Table<Models.Timer>().ToListAsync();
         }
-        
+
+        public async Task<List<Models.Timer>> GetTodaysTimers()
+        {
+            var today = DateTime.Today;
+            var tomorrow = today.AddDays(1);
+            
+            return await _connection.Table<Models.Timer>()
+                                    .Where(t => t.StartedAt >= today && t.StartedAt < tomorrow)
+                                    .OrderByDescending(t => t.StartedAt)
+                                    .ToListAsync();
+        }
+
     }
 }

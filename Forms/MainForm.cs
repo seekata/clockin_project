@@ -30,6 +30,7 @@ namespace ClockinProject.Forms
             timer.Tick += Timer_Tick;
         }
 
+
         public void SetUser(User user)
         {
             lbChrctrName.Text = user.Username;
@@ -233,6 +234,7 @@ namespace ClockinProject.Forms
                 }
 
                 LoadFocusRoutes();
+                LoadTodaysTimers();
 
             }
             catch (Exception ex)
@@ -347,7 +349,23 @@ namespace ClockinProject.Forms
             _currentTimer.State = "finished";
 
             await _dbService.UpdateTimer(_currentTimer);
+            LoadTodaysTimers();
 
+        }
+        private async void LoadTodaysTimers()
+        {
+            try
+            {
+                var todaysTimers = await _dbService.GetTodaysTimers();
+
+                lbTodayTimers.DataSource = todaysTimers;
+                lbTodayTimers.DisplayMember = "DisplayValue";
+                lbTodayTimers.ValueMember = "Id";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading today's timers");
+            }
         }
     }
 }
