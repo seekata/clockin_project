@@ -38,6 +38,11 @@
             xpProgressBar = new ProgressBar();
             startButton = new Button();
             reportBox = new GroupBox();
+            tabControl1 = new TabControl();
+            tpWeeklySets = new TabPage();
+            lbWeeklyPomodoroSets = new ListBox();
+            tpWeeklyTimers = new TabPage();
+            lbWeeklyTimers = new ListBox();
             tcToday = new TabControl();
             Sets = new TabPage();
             lbPomodoroSets = new ListBox();
@@ -62,22 +67,18 @@
             groupBox4 = new GroupBox();
             lbChrctrName = new Label();
             lbName = new Label();
-            tabControl1 = new TabControl();
-            tpWeeklySets = new TabPage();
-            lbWeeklyPomodoroSets = new ListBox();
-            tpWeeklyTimers = new TabPage();
-            lbWeeklyTimers = new ListBox();
+            lStreakCounter = new Label();
             character = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)character).BeginInit();
             reportBox.SuspendLayout();
+            tabControl1.SuspendLayout();
+            tpWeeklySets.SuspendLayout();
+            tpWeeklyTimers.SuspendLayout();
             tcToday.SuspendLayout();
             Sets.SuspendLayout();
             Timers.SuspendLayout();
             timeToBox.SuspendLayout();
             groupBox4.SuspendLayout();
-            tabControl1.SuspendLayout();
-            tpWeeklySets.SuspendLayout();
-            tpWeeklyTimers.SuspendLayout();
             SuspendLayout();
             // 
             // character
@@ -166,6 +167,7 @@
             // reportBox
             // 
             reportBox.BackColor = Color.BlanchedAlmond;
+            reportBox.Controls.Add(lStreakCounter);
             reportBox.Controls.Add(tabControl1);
             reportBox.Controls.Add(tcToday);
             reportBox.Controls.Add(label5);
@@ -179,6 +181,56 @@
             reportBox.TabIndex = 15;
             reportBox.TabStop = false;
             reportBox.Text = "Progress Report";
+            // 
+            // tabControl1
+            // 
+            tabControl1.Controls.Add(tpWeeklySets);
+            tabControl1.Controls.Add(tpWeeklyTimers);
+            tabControl1.Location = new Point(6, 40);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.Size = new Size(264, 232);
+            tabControl1.TabIndex = 39;
+            // 
+            // tpWeeklySets
+            // 
+            tpWeeklySets.Controls.Add(lbWeeklyPomodoroSets);
+            tpWeeklySets.Location = new Point(4, 22);
+            tpWeeklySets.Name = "tpWeeklySets";
+            tpWeeklySets.Padding = new Padding(3);
+            tpWeeklySets.Size = new Size(256, 206);
+            tpWeeklySets.TabIndex = 0;
+            tpWeeklySets.Text = "Sets";
+            tpWeeklySets.UseVisualStyleBackColor = true;
+            // 
+            // lbWeeklyPomodoroSets
+            // 
+            lbWeeklyPomodoroSets.FormattingEnabled = true;
+            lbWeeklyPomodoroSets.ItemHeight = 13;
+            lbWeeklyPomodoroSets.Location = new Point(1, 3);
+            lbWeeklyPomodoroSets.Name = "lbWeeklyPomodoroSets";
+            lbWeeklyPomodoroSets.Size = new Size(252, 199);
+            lbWeeklyPomodoroSets.TabIndex = 0;
+            // 
+            // tpWeeklyTimers
+            // 
+            tpWeeklyTimers.Controls.Add(lbWeeklyTimers);
+            tpWeeklyTimers.Location = new Point(4, 22);
+            tpWeeklyTimers.Name = "tpWeeklyTimers";
+            tpWeeklyTimers.Padding = new Padding(3);
+            tpWeeklyTimers.Size = new Size(256, 206);
+            tpWeeklyTimers.TabIndex = 1;
+            tpWeeklyTimers.Text = "Timers";
+            tpWeeklyTimers.UseVisualStyleBackColor = true;
+            // 
+            // lbWeeklyTimers
+            // 
+            lbWeeklyTimers.FormattingEnabled = true;
+            lbWeeklyTimers.ItemHeight = 13;
+            lbWeeklyTimers.Location = new Point(1, 3);
+            lbWeeklyTimers.Name = "lbWeeklyTimers";
+            lbWeeklyTimers.Size = new Size(252, 199);
+            lbWeeklyTimers.TabIndex = 37;
             // 
             // tcToday
             // 
@@ -439,55 +491,14 @@
             lbName.TabIndex = 26;
             lbName.Text = "name:";
             // 
-            // tabControl1
+            // lStreakCounter
             // 
-            tabControl1.Controls.Add(tpWeeklySets);
-            tabControl1.Controls.Add(tpWeeklyTimers);
-            tabControl1.Location = new Point(6, 40);
-            tabControl1.Name = "tabControl1";
-            tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(264, 232);
-            tabControl1.TabIndex = 39;
-            // 
-            // tpWeeklySets
-            // 
-            tpWeeklySets.Controls.Add(lbWeeklyPomodoroSets);
-            tpWeeklySets.Location = new Point(4, 22);
-            tpWeeklySets.Name = "tpWeeklySets";
-            tpWeeklySets.Padding = new Padding(3);
-            tpWeeklySets.Size = new Size(256, 206);
-            tpWeeklySets.TabIndex = 0;
-            tpWeeklySets.Text = "Sets";
-            tpWeeklySets.UseVisualStyleBackColor = true;
-            // 
-            // lbWeeklyPomodoroSets
-            // 
-            lbWeeklyPomodoroSets.FormattingEnabled = true;
-            lbWeeklyPomodoroSets.ItemHeight = 13;
-            lbWeeklyPomodoroSets.Location = new Point(1, 3);
-            lbWeeklyPomodoroSets.Name = "lbWeeklyPomodoroSets";
-            lbWeeklyPomodoroSets.Size = new Size(252, 199);
-            lbWeeklyPomodoroSets.TabIndex = 0;
-            // 
-            // tpWeeklyTimers
-            // 
-            tpWeeklyTimers.Controls.Add(lbWeeklyTimers);
-            tpWeeklyTimers.Location = new Point(4, 22);
-            tpWeeklyTimers.Name = "tpWeeklyTimers";
-            tpWeeklyTimers.Padding = new Padding(3);
-            tpWeeklyTimers.Size = new Size(256, 206);
-            tpWeeklyTimers.TabIndex = 1;
-            tpWeeklyTimers.Text = "Timers";
-            tpWeeklyTimers.UseVisualStyleBackColor = true;
-            // 
-            // lbWeeklyTimers
-            // 
-            lbWeeklyTimers.FormattingEnabled = true;
-            lbWeeklyTimers.ItemHeight = 13;
-            lbWeeklyTimers.Location = new Point(1, 3);
-            lbWeeklyTimers.Name = "lbWeeklyTimers";
-            lbWeeklyTimers.Size = new Size(252, 199);
-            lbWeeklyTimers.TabIndex = 37;
+            lStreakCounter.AutoSize = true;
+            lStreakCounter.Location = new Point(97, 536);
+            lStreakCounter.Name = "lStreakCounter";
+            lStreakCounter.Size = new Size(19, 13);
+            lStreakCounter.TabIndex = 40;
+            lStreakCounter.Text = "0";
             // 
             // MainForm
             // 
@@ -507,6 +518,9 @@
             ((System.ComponentModel.ISupportInitialize)character).EndInit();
             reportBox.ResumeLayout(false);
             reportBox.PerformLayout();
+            tabControl1.ResumeLayout(false);
+            tpWeeklySets.ResumeLayout(false);
+            tpWeeklyTimers.ResumeLayout(false);
             tcToday.ResumeLayout(false);
             Sets.ResumeLayout(false);
             Timers.ResumeLayout(false);
@@ -514,9 +528,6 @@
             timeToBox.PerformLayout();
             groupBox4.ResumeLayout(false);
             groupBox4.PerformLayout();
-            tabControl1.ResumeLayout(false);
-            tpWeeklySets.ResumeLayout(false);
-            tpWeeklyTimers.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -564,5 +575,6 @@
         private ListBox lbWeeklyPomodoroSets;
         private TabPage tpWeeklyTimers;
         private ListBox lbWeeklyTimers;
+        private Label lStreakCounter;
     }
 }

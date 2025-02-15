@@ -68,7 +68,7 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void SetAndStartTimerByLastType()
+        private async void SetAndStartTimerByLastType()
         {
             bool shouldTakeLongBreak = _lap % 4 == 0;
 
@@ -112,6 +112,8 @@ namespace ClockinProject.Forms
                 _pomodoroFinished = true;
                 cbxFocusRoute.Enabled = true;
                 System.Media.SystemSounds.Exclamation.Play();
+                await _dbService.ProcessDailyStreak(_currentPomodoroSet);
+                await LoadAndDisplayStreak();
             }
         }
 
@@ -237,6 +239,7 @@ namespace ClockinProject.Forms
                 LoadTodaysTimers();
                 LoadTodaysPomodoroSets();
                 LoadWeeklyPomodoroSets();
+                await LoadAndDisplayStreak();
             }
             catch (Exception ex)
             {
@@ -323,6 +326,7 @@ namespace ClockinProject.Forms
                 await CreateTimerRecord();
                 LoadTodaysPomodoroSets();
                 LoadWeeklyPomodoroSets();
+                await LoadAndDisplayStreak();
             }
             catch (Exception ex)
             {
@@ -410,6 +414,33 @@ namespace ClockinProject.Forms
                 "long_break" => _user.LongBreakTime,
                 _ => "25:00" // default fallback value
             };
+        }
+
+        private async Task LoadAndDisplayStreak()
+        {
+            try
+            {
+                var todayStreak = await _dbService.GetTodayStreak(_user.Id);
+                if (todayStreak != null)
+                {
+                    lStreakCounter.Text = todayStreak.StreakCount.ToString();
+                    return;
+                }
+
+                var yesterdayStreak = await _dbService.GetYesterdayStreak(_user.Id);
+                if (yesterdayStreak != null)
+                {
+                    lStreakCounter.Text = yesterdayStreak.StreakCount.ToString();
+                    return;
+                }
+
+                lStreakCounter.Text = "0";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading streak count");
+                lStreakCounter.Text = "0";
+            }
         }
     }
 }

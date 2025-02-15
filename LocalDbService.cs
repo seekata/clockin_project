@@ -18,6 +18,7 @@ namespace ClockInProject
             _connection.CreateTableAsync<FocusRoute>(); //.Wait();
             _connection.CreateTableAsync<PomodoroSet>(); //.Wait();
             _connection.CreateTableAsync<Models.Timer>(); //.Wait();
+            _connection.CreateTableAsync<Streak>();
         }
 
         // User
@@ -166,6 +167,73 @@ namespace ClockInProject
                                     .Where(t => t.StartedAt >= today && t.StartedAt < tomorrow)
                                     .OrderByDescending(t => t.StartedAt)
                                     .ToListAsync();
+        }
+
+        public async Task<Streak> GetTodayStreak(int userId)
+        {
+            var today = DateTime.Today;
+            return await _connection.Table<Streak>()
+                .Where(s => s.UserId == userId && s.Date == today)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<Streak> GetYesterdayStreak(int userId)
+        {
+            var yesterday = DateTime.Today.AddDays(-1);
+            return await _connection.Table<Streak>()
+                .Where(s => s.UserId == userId && s.Date == yesterday)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task CreateStreak(Streak streak)
+        {
+            await _connection.InsertAsync(streak);
+        }
+
+        public async Task UpdateStreak(Streak streak)
+        {
+            await _connection.UpdateAsync(streak);
+        }
+
+        public async Task ProcessDailyStreak(PomodoroSet pomodoroSet)
+        {
+            var todayStreak = await GetTodayStreak(pomodoroSet.UserId);
+            if (todayStreak != null)
+            {
+                // todayStreak.PomodoroSetId = pomodoroSet.Id;
+                // todayStreak.ModifiedAt = DateTime.Now;
+                // await UpdateStreak(todayStreak);
+                return;
+            }
+
+            var yesterdayStreak = await GetYesterdayStreak(pomodoroSet.UserId);
+            var newStreak = new Streak
+            {
+                UserId = pomodoroSet.UserId,
+                PomodoroSetId = pomodoroSet.Id
+            };
+
+            if (yesterdayStreak != null)
+            {
+                newStreak.StreakCount = yesterdayStreak.StreakCount + 1;
+                newStreak.XPBonus = CalculateStreakBonus(newStreak.StreakCount);
+            }
+
+            await CreateStreak(newStreak);
+
+            var user = await GetUserById(pomodoroSet.UserId);
+            if (user != null)
+            {
+                user.XP += newStreak.XPBonus;
+                await UpdateUser(user);
+            }
+        }
+
+        private int CalculateStreakBonus(int streakCount)
+        {
+            int baseXP = 10;
+            int multiplier = (int)Math.Min(Math.Pow(2, (streakCount - 1) / 5), 10);
+            return baseXP * multiplier;
         }
     }
 }
