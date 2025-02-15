@@ -119,6 +119,18 @@ namespace ClockInProject
             return pomodoroSets.OrderByDescending(p => p.InsertedAt).ToList();
         }
 
+        public async Task<List<PomodoroSet>> GetLastWeekPomodoroSets()
+        {
+            var weekAgo = DateTime.Today.AddDays(-7);
+            var tomorrow = DateTime.Today.AddDays(1);
+            
+            var pomodoroSets = await _connection.GetAllWithChildrenAsync<PomodoroSet>(
+                p => p.InsertedAt >= weekAgo && p.InsertedAt < tomorrow,
+                recursive: true);
+
+            return pomodoroSets.OrderByDescending(p => p.InsertedAt).ToList();
+        }
+
         // Timer
 
         public async Task<Models.Timer> GetTimerById(int id)

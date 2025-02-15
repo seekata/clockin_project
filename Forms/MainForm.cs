@@ -236,6 +236,7 @@ namespace ClockinProject.Forms
                 LoadFocusRoutes();
                 LoadTodaysTimers();
                 LoadTodaysPomodoroSets();
+                LoadWeeklyPomodoroSets();
             }
             catch (Exception ex)
             {
@@ -321,6 +322,7 @@ namespace ClockinProject.Forms
 
                 await CreateTimerRecord();
                 LoadTodaysPomodoroSets();
+                LoadWeeklyPomodoroSets();
             }
             catch (Exception ex)
             {
@@ -381,6 +383,21 @@ namespace ClockinProject.Forms
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading today's pomodoro sets");
+            }
+        }
+
+        private async void LoadWeeklyPomodoroSets()
+        {
+            try
+            {
+                var weeklyPomodoroSets = await _dbService.GetLastWeekPomodoroSets();
+                lbWeeklyPomodoroSets.DataSource = weeklyPomodoroSets;
+                lbWeeklyPomodoroSets.DisplayMember = "WeeklyDisplayValue";
+                lbWeeklyPomodoroSets.ValueMember = "Id";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading weekly pomodoro sets");
             }
         }
 

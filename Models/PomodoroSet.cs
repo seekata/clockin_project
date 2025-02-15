@@ -45,6 +45,9 @@ namespace ClockInProject.Models
         [Ignore]
         public string DisplayValue => $"{InsertedAt.ToString("HH:mm:ss")} - {FocusRoute?.Name ?? "Unknown Route"}";
 
+        [Ignore]
+        public string WeeklyDisplayValue => $"{InsertedAt.ToString("MM/dd ddd", System.Globalization.CultureInfo.InvariantCulture)} - {FocusRoute?.Name ?? "Unknown Route"}";
+
         public PomodoroSet()
         {
             InsertedAt = DateTime.Now;
