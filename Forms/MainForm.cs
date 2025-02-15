@@ -5,6 +5,8 @@ using Microsoft.Extensions.Logging;
 using System.Linq.Expressions;
 using System.Reflection;
 using static System.Windows.Forms.AxHost;
+using System.Collections.Generic;
+using System.Windows.Forms;
 
 namespace ClockinProject.Forms
 {
@@ -84,6 +86,7 @@ namespace ClockinProject.Forms
                 }
 
                 btnStartStop.Text = "STOP";
+                cbxFocusRoute.Enabled = false;
                 TimerStart();
             }
             else if (_timerType == "short_break")
@@ -97,6 +100,7 @@ namespace ClockinProject.Forms
                 lbTimer.Text = _user.PomodoroTime;
 
                 btnStartStop.Text = "STOP";
+                cbxFocusRoute.Enabled = false;
                 TimerStart();
             }
             else if (_timerType == "long_break")
@@ -106,6 +110,7 @@ namespace ClockinProject.Forms
                 lbTimer.Text = _user.PomodoroTime;
                 btnStartStop.Text = "START";
                 _pomodoroFinished = true;
+                cbxFocusRoute.Enabled = true;
                 System.Media.SystemSounds.Exclamation.Play();
             }
         }
@@ -162,10 +167,24 @@ namespace ClockinProject.Forms
             {
                 btnStartStop.Text = "START";
                 timer.Stop();
+                cbxFocusRoute.Enabled = true;
             }
             else
             {
+                var selectedFocusRoute = (FocusRoute)cbxFocusRoute.SelectedItem;
+                if (selectedFocusRoute == null || selectedFocusRoute.Id == 0)
+                {
+                    MessageBox.Show(
+                        "Please select a focus route before starting the timer.",
+                        "Focus Route Required",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+                    return;
+                }
+
                 btnStartStop.Text = "STOP";
+                cbxFocusRoute.Enabled = false;
                 TimerStart();
 
                 if (_pomodoroFinished)
@@ -185,6 +204,7 @@ namespace ClockinProject.Forms
             lbNextCounterValue.Text = _user.ShortBreakTime;
             btnStartStop.Text = "START";
             timer.Stop();
+            cbxFocusRoute.Enabled = true;
         }
 
         private void BtnTimeAdd_Click(object sender, EventArgs e)
@@ -228,7 +248,11 @@ namespace ClockinProject.Forms
             try
             {
                 var focusRoutes = await _dbService.GetAllFocusRoutesOrderByName();
-                cbxFocusRoute.DataSource = focusRoutes;
+                var routesList = new List<FocusRoute>();
+                routesList.Add(new FocusRoute { Id = 0, Name = "Select One" }); // Add empty item
+                routesList.AddRange(focusRoutes);
+                
+                cbxFocusRoute.DataSource = routesList;
                 cbxFocusRoute.DisplayMember = "Name";
                 cbxFocusRoute.ValueMember = "Id";
             }
@@ -270,9 +294,14 @@ namespace ClockinProject.Forms
             try
             {
                 var selectedFocusRoute = (FocusRoute)cbxFocusRoute.SelectedItem;
-                if (selectedFocusRoute == null)
+                if (selectedFocusRoute == null || selectedFocusRoute.Id == 0)
                 {
-                    _logger.LogWarning("No focus route selected.");
+                    MessageBox.Show(
+                        "Please select a focus route before starting the timer.",
+                        "Focus Route Required",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
                     return;
                 }
 
