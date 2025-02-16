@@ -127,6 +127,15 @@ namespace ClockinProject.Forms
                 _pomodoroFinished = true;
                 cbxFocusRoute.Enabled = true;
                 System.Media.SystemSounds.Exclamation.Play();
+
+                // Increase HP if pomodoro set completed successfully and HP is not at max
+                if (_user.HP < MAX_HP)
+                {
+                    _user.HP++;
+                    await _dbService.UpdateUser(_user);
+                    SetUser(_user);
+                }
+
                 await _dbService.ProcessDailyStreak(_currentPomodoroSet);
                 await LoadAndDisplayStreak();
             }
@@ -186,6 +195,24 @@ namespace ClockinProject.Forms
                 timer.Stop();
                 cbxFocusRoute.Enabled = true;
                 btnSettings.Enabled = true;
+
+                // Decrease HP when stopping timer early
+                if (_user.HP > 0)
+                {
+                    _user.HP--;
+                    await _dbService.UpdateUser(_user);
+                    SetUser(_user);
+                    
+                    if (_user.HP == 0)
+                    {
+                        MessageBox.Show(
+                            "You have been defeated! Take a rest and try again.",
+                            "OOOPS",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning
+                        );
+                    }
+                }
             }
             else
             {
