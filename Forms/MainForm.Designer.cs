@@ -74,6 +74,7 @@
             lbChrctrName = new Label();
             pCharacter = new Panel();
             label6 = new Label();
+            label7 = new Label();
             pbCharacter = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pbCharacter).BeginInit();
             reportBox.SuspendLayout();
@@ -197,7 +198,6 @@
             // 
             // lCharts
             // 
-            lCharts.AutoSize = true;
             lCharts.BackColor = Color.Transparent;
             lCharts.Cursor = Cursors.Hand;
             lCharts.Location = new Point(186, 24);
@@ -581,6 +581,7 @@
             // pCharacter
             // 
             pCharacter.BackColor = Color.BlanchedAlmond;
+            pCharacter.Controls.Add(label7);
             pCharacter.Controls.Add(label6);
             pCharacter.Controls.Add(lbChrctrName);
             pCharacter.Controls.Add(pbCharacter);
@@ -601,6 +602,18 @@
             label6.Text = "ClockIn";
             label6.TextAlign = ContentAlignment.TopCenter;
             // 
+            // label7
+            // 
+            label7.BackColor = Color.Transparent;
+            label7.Font = new Font("Silkscreen", 8F, FontStyle.Bold);
+            label7.ForeColor = Color.Tomato;
+            label7.Location = new Point(0, 45);
+            label7.Name = "label7";
+            label7.Size = new Size(272, 19);
+            label7.TabIndex = 34;
+            label7.Text = "TIME TO CLOCK IN";
+            label7.TextAlign = ContentAlignment.TopCenter;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -612,6 +625,7 @@
             Controls.Add(reportBox);
             Controls.Add(timeToBox);
             Font = new Font("Segoe UI", 9F);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
@@ -688,5 +702,6 @@
         private Label lDeathCounterValue;
         private Label label8;
         private Label lCharts;
+        public Label label7;
     }
 }

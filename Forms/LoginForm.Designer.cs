@@ -97,6 +97,7 @@
             Controls.Add(tbUsername);
             Controls.Add(btnLogin);
             Controls.Add(pictureBox1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "LoginForm";

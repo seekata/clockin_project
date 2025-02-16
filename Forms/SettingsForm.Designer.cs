@@ -483,6 +483,7 @@
             BackColor = Color.Tan;
             ClientSize = new Size(422, 545);
             Controls.Add(bxSettings);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "SettingsForm";
             Text = "Settings";
