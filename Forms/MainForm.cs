@@ -170,6 +170,7 @@ namespace ClockinProject.Forms
                 btnStartStop.Text = "START";
                 timer.Stop();
                 cbxFocusRoute.Enabled = true;
+                btnSettings.Enabled = true;
             }
             else
             {
@@ -187,6 +188,7 @@ namespace ClockinProject.Forms
 
                 btnStartStop.Text = "STOP";
                 cbxFocusRoute.Enabled = false;
+                btnSettings.Enabled = false;
                 TimerStart();
 
                 if (_pomodoroFinished)
@@ -207,6 +209,7 @@ namespace ClockinProject.Forms
             btnStartStop.Text = "START";
             timer.Stop();
             cbxFocusRoute.Enabled = true;
+            btnSettings.Enabled = true;
         }
 
         private void BtnTimeAdd_Click(object sender, EventArgs e)

@@ -22,7 +22,12 @@ namespace ClockInProject.Models
         public int XPBonus { get; set; }
 
         [Column("date")]
-        public DateTime Date { get; set; }
+        public DateTime Date
+        {
+            get => DateTime.SpecifyKind(date, DateTimeKind.Local);
+            set => date = DateTime.SpecifyKind(value, DateTimeKind.Local);
+        }
+        private DateTime date;
 
         [Column("inserted_at")]
         public DateTime InsertedAt { get; set; }

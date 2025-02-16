@@ -38,6 +38,7 @@
             xpProgressBar = new ProgressBar();
             startButton = new Button();
             reportBox = new GroupBox();
+            lStreakCounter = new Label();
             tabControl1 = new TabControl();
             tpWeeklySets = new TabPage();
             lbWeeklyPomodoroSets = new ListBox();
@@ -67,7 +68,6 @@
             groupBox4 = new GroupBox();
             lbChrctrName = new Label();
             lbName = new Label();
-            lStreakCounter = new Label();
             character = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)character).BeginInit();
             reportBox.SuspendLayout();
@@ -181,6 +181,15 @@
             reportBox.TabIndex = 15;
             reportBox.TabStop = false;
             reportBox.Text = "Progress Report";
+            // 
+            // lStreakCounter
+            // 
+            lStreakCounter.AutoSize = true;
+            lStreakCounter.Location = new Point(97, 536);
+            lStreakCounter.Name = "lStreakCounter";
+            lStreakCounter.Size = new Size(19, 13);
+            lStreakCounter.TabIndex = 40;
+            lStreakCounter.Text = "0";
             // 
             // tabControl1
             // 
@@ -491,15 +500,6 @@
             lbName.TabIndex = 26;
             lbName.Text = "name:";
             // 
-            // lStreakCounter
-            // 
-            lStreakCounter.AutoSize = true;
-            lStreakCounter.Location = new Point(97, 536);
-            lStreakCounter.Name = "lStreakCounter";
-            lStreakCounter.Size = new Size(19, 13);
-            lStreakCounter.TabIndex = 40;
-            lStreakCounter.Text = "0";
-            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -510,6 +510,7 @@
             Controls.Add(reportBox);
             Controls.Add(character);
             Controls.Add(timeToBox);
+            MaximizeBox = false;
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "CLockIn";

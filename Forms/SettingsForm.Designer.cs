@@ -398,7 +398,7 @@
             lbPomodoro.AutoSize = true;
             lbPomodoro.Location = new Point(22, 27);
             lbPomodoro.Name = "lbPomodoro";
-            lbPomodoro.Size = new Size(97, 13);
+            lbPomodoro.Size = new Size(126, 13);
             lbPomodoro.TabIndex = 21;
             lbPomodoro.Text = "PomodoroSet";
             // 
@@ -460,8 +460,9 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(422, 609);
             Controls.Add(bxSettings);
+            MaximizeBox = false;
             Name = "SettingsForm";
-            Text = "SettingsForm";
+            Text = "Settings";
             FormClosing += SettingsForm_FormClosing;
             bxSettings.ResumeLayout(false);
             bxSettings.PerformLayout();
