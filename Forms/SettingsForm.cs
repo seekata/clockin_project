@@ -126,6 +126,36 @@ namespace ClockinProject.Forms
             tbxShortBreakSet.Text = _user.ShortBreakTime;
             tbxLongBreakSet.Text = _user.LongBreakTime;
             tbChrctrName.Text = _user.Username;
+
+            // Set the correct radio button based on user's hair color
+            foreach (RadioButton rb in pHairOptions.Controls.OfType<RadioButton>())
+            {
+                if (rb.Tag.ToString() == _user.Hair)
+                {
+                    rb.Checked = true;
+                    break;
+                }
+            }
+
+            // Set the correct radio button based on user's shirt color
+            foreach (RadioButton rb in pShirtOptions.Controls.OfType<RadioButton>())
+            {
+                if (rb.Tag.ToString() == _user.Shirt)
+                {
+                    rb.Checked = true;
+                    break;
+                }
+            }
+
+            // Set the correct radio button based on user's background color
+            foreach (RadioButton rb in pBackgroundOptions.Controls.OfType<RadioButton>())
+            {
+                if (rb.Tag.ToString() == _user.BackgroundColor)
+                {
+                    rb.Checked = true;
+                    break;
+                }
+            }
         }
 
         private void tbChrctrName_TextChanged(object sender, EventArgs e)
@@ -156,6 +186,30 @@ namespace ClockinProject.Forms
         private void tbxLongBreakSet_TextChanged(object sender, EventArgs e)
         {
             _user.LongBreakTime = tbxLongBreakSet.Text;
+        }
+
+        private void HairOption_CheckedChanged(object sender, EventArgs e)
+        {
+            if (sender is RadioButton rb && rb.Checked)
+            {
+                _user.Hair = rb.Tag.ToString();
+            }
+        }
+
+        private void ShirtOption_CheckedChanged(object sender, EventArgs e)
+        {
+            if (sender is RadioButton rb && rb.Checked)
+            {
+                _user.Shirt = rb.Tag.ToString();
+            }
+        }
+
+        private void BackgroundOption_CheckedChanged(object sender, EventArgs e)
+        {
+            if (sender is RadioButton rb && rb.Checked)
+            {
+                _user.BackgroundColor = rb.Tag.ToString();
+            }
         }
 
         private void SettingsForm_KeyDown(object sender, KeyEventArgs e)

@@ -2,6 +2,28 @@
 
 namespace ClockInProject.Models
 {
+    public enum HairColor
+    {
+        Black,
+        Brown,
+        Blond,
+        Red
+    }
+
+    public enum ShirtColor
+    {
+        Red,
+        Green,
+        Blue
+    }
+
+    public enum BackgroundColor
+    {
+        Pink,
+        Blue,
+        Tan
+    }
+
     [Table("user")]
     public class User
     {
@@ -33,7 +55,7 @@ namespace ClockInProject.Models
         public int LongBreakTimeSeconds { get; set; }
 
         [Column("background_color")]
-        public String BackgroundColor { get; set; }
+        public string BackgroundColor { get; set; }
 
         [Column("xp")]
         public int XP { get; set; }
@@ -43,6 +65,12 @@ namespace ClockInProject.Models
 
         [Column("lvl")]
         public int Lvl { get; set; }
+
+        [Column("hair")]
+        public string Hair { get; set; }
+
+        [Column("shirt")]
+        public string Shirt { get; set; }
 
         [Ignore]
         public string PomodoroTime
@@ -73,7 +101,9 @@ namespace ClockInProject.Models
             PomodoroTimeSeconds = 1500; // 25 minutes
             ShortBreakTimeSeconds = 300; // 5 minutes
             LongBreakTimeSeconds = 900; // 15 minutes
-            BackgroundColor = "Tan";
+            BackgroundColor = Models.BackgroundColor.Tan.ToString(); // Default background color
+            Hair = HairColor.Black.ToString(); // Default hair color
+            Shirt = ShirtColor.Red.ToString(); // Default shirt color
             XP = 0;
             HP = 100;
             Lvl = 1;

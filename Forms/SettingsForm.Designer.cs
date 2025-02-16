@@ -75,7 +75,7 @@
             // 
             // bxSettings
             // 
-            bxSettings.BackColor = Color.Tan;
+            bxSettings.BackColor = Color.Transparent;
             bxSettings.Controls.Add(gbCharacterSettings);
             bxSettings.Controls.Add(bxFocusSettings);
             bxSettings.Controls.Add(groupBox1);
@@ -92,6 +92,7 @@
             // 
             // gbCharacterSettings
             // 
+            gbCharacterSettings.BackColor = Color.Transparent;
             gbCharacterSettings.Controls.Add(pHairOptions);
             gbCharacterSettings.Controls.Add(pShirtOptions);
             gbCharacterSettings.Controls.Add(lbShirt);
@@ -114,50 +115,60 @@
             pHairOptions.Controls.Add(rbRedHair);
             pHairOptions.Location = new Point(143, 51);
             pHairOptions.Name = "pHairOptions";
-            pHairOptions.Size = new Size(250, 42);
+            pHairOptions.Size = new Size(250, 49);
             pHairOptions.TabIndex = 49;
             // 
             // rbBrownHair
             // 
             rbBrownHair.AutoSize = true;
+            rbBrownHair.BackColor = Color.Transparent;
             rbBrownHair.Location = new Point(3, 3);
             rbBrownHair.Name = "rbBrownHair";
             rbBrownHair.Size = new Size(87, 17);
             rbBrownHair.TabIndex = 43;
-            rbBrownHair.Text = "brown";
-            rbBrownHair.UseVisualStyleBackColor = true;
+            rbBrownHair.Tag = "Brown";
+            rbBrownHair.Text = "Brown";
+            rbBrownHair.UseVisualStyleBackColor = false;
+            rbBrownHair.CheckedChanged += HairOption_CheckedChanged;
             // 
             // rbBlackHair
             // 
             rbBlackHair.AutoSize = true;
-            rbBlackHair.BackColor = Color.Tan;
+            rbBlackHair.BackColor = Color.Transparent;
             rbBlackHair.Location = new Point(3, 26);
             rbBlackHair.Name = "rbBlackHair";
             rbBlackHair.Size = new Size(81, 17);
             rbBlackHair.TabIndex = 40;
+            rbBlackHair.Tag = "Black";
             rbBlackHair.Text = "black";
             rbBlackHair.UseVisualStyleBackColor = false;
+            rbBlackHair.CheckedChanged += HairOption_CheckedChanged;
             // 
             // rbBlondHair
             // 
             rbBlondHair.AutoSize = true;
-            rbBlondHair.BackColor = Color.Tan;
+            rbBlondHair.BackColor = Color.Transparent;
             rbBlondHair.Location = new Point(120, 3);
             rbBlondHair.Name = "rbBlondHair";
             rbBlondHair.Size = new Size(83, 17);
             rbBlondHair.TabIndex = 41;
+            rbBlondHair.Tag = "Blond";
             rbBlondHair.Text = "Blond";
             rbBlondHair.UseVisualStyleBackColor = false;
+            rbBlondHair.CheckedChanged += HairOption_CheckedChanged;
             // 
             // rbRedHair
             // 
             rbRedHair.AutoSize = true;
+            rbRedHair.BackColor = Color.Transparent;
             rbRedHair.Location = new Point(120, 26);
             rbRedHair.Name = "rbRedHair";
             rbRedHair.Size = new Size(59, 17);
             rbRedHair.TabIndex = 42;
-            rbRedHair.Text = "red";
-            rbRedHair.UseVisualStyleBackColor = true;
+            rbRedHair.Tag = "Red";
+            rbRedHair.Text = "Red";
+            rbRedHair.UseVisualStyleBackColor = false;
+            rbRedHair.CheckedChanged += HairOption_CheckedChanged;
             // 
             // pShirtOptions
             // 
@@ -166,7 +177,7 @@
             pShirtOptions.Controls.Add(rbShirtBlue);
             pShirtOptions.Location = new Point(143, 106);
             pShirtOptions.Name = "pShirtOptions";
-            pShirtOptions.Size = new Size(250, 20);
+            pShirtOptions.Size = new Size(250, 30);
             pShirtOptions.TabIndex = 48;
             // 
             // rbShirtRed
@@ -177,9 +188,10 @@
             rbShirtRed.Name = "rbShirtRed";
             rbShirtRed.Size = new Size(59, 17);
             rbShirtRed.TabIndex = 45;
-            rbShirtRed.Tag = "red";
-            rbShirtRed.Text = "red";
+            rbShirtRed.Tag = "Red";
+            rbShirtRed.Text = "Red";
             rbShirtRed.UseVisualStyleBackColor = false;
+            rbShirtRed.CheckedChanged += ShirtOption_CheckedChanged;
             // 
             // rbShirtGreen
             // 
@@ -189,9 +201,10 @@
             rbShirtGreen.Name = "rbShirtGreen";
             rbShirtGreen.Size = new Size(81, 17);
             rbShirtGreen.TabIndex = 47;
-            rbShirtGreen.Tag = "green";
-            rbShirtGreen.Text = "green";
+            rbShirtGreen.Tag = "Green";
+            rbShirtGreen.Text = "Green";
             rbShirtGreen.UseVisualStyleBackColor = false;
+            rbShirtGreen.CheckedChanged += ShirtOption_CheckedChanged;
             // 
             // rbShirtBlue
             // 
@@ -201,9 +214,10 @@
             rbShirtBlue.Name = "rbShirtBlue";
             rbShirtBlue.Size = new Size(68, 17);
             rbShirtBlue.TabIndex = 46;
-            rbShirtBlue.Tag = "blue";
-            rbShirtBlue.Text = "blue";
+            rbShirtBlue.Tag = "Blue";
+            rbShirtBlue.Text = "Blue";
             rbShirtBlue.UseVisualStyleBackColor = false;
+            rbShirtBlue.CheckedChanged += ShirtOption_CheckedChanged;
             // 
             // lbShirt
             // 
@@ -242,7 +256,7 @@
             // 
             // bxFocusSettings
             // 
-            bxFocusSettings.BackColor = Color.Tan;
+            bxFocusSettings.BackColor = Color.Transparent;
             bxFocusSettings.Controls.Add(lvFocusRoute);
             bxFocusSettings.Controls.Add(lbNewRoute);
             bxFocusSettings.Controls.Add(tbFocusRoute);
@@ -294,6 +308,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.BackColor = Color.Transparent;
             groupBox1.Controls.Add(pBackgroundOptions);
             groupBox1.Controls.Add(label1);
             groupBox1.Location = new Point(6, 479);
@@ -317,37 +332,44 @@
             // rbPinkBackground
             // 
             rbPinkBackground.AutoSize = true;
-            rbPinkBackground.BackColor = Color.Tan;
+            rbPinkBackground.BackColor = Color.Transparent;
             rbPinkBackground.Location = new Point(5, 3);
             rbPinkBackground.Name = "rbPinkBackground";
             rbPinkBackground.Size = new Size(68, 17);
             rbPinkBackground.TabIndex = 38;
             rbPinkBackground.TabStop = true;
-            rbPinkBackground.Text = "pink";
+            rbPinkBackground.Tag = "Pink";
+            rbPinkBackground.Text = "Pink";
             rbPinkBackground.UseVisualStyleBackColor = false;
+            rbPinkBackground.CheckedChanged += BackgroundOption_CheckedChanged;
             // 
             // rbTanBackground
             // 
             rbTanBackground.AutoSize = true;
+            rbTanBackground.BackColor = Color.Transparent;
             rbTanBackground.Location = new Point(168, 3);
             rbTanBackground.Name = "rbTanBackground";
             rbTanBackground.Size = new Size(61, 17);
             rbTanBackground.TabIndex = 39;
             rbTanBackground.TabStop = true;
+            rbTanBackground.Tag = "Tan";
             rbTanBackground.Text = "Tan";
-            rbTanBackground.UseVisualStyleBackColor = true;
+            rbTanBackground.UseVisualStyleBackColor = false;
+            rbTanBackground.CheckedChanged += BackgroundOption_CheckedChanged;
             // 
             // rbBlueBackground
             // 
             rbBlueBackground.AutoSize = true;
-            rbBlueBackground.BackColor = Color.Tan;
+            rbBlueBackground.BackColor = Color.Transparent;
             rbBlueBackground.Location = new Point(81, 3);
             rbBlueBackground.Name = "rbBlueBackground";
             rbBlueBackground.Size = new Size(68, 17);
             rbBlueBackground.TabIndex = 37;
             rbBlueBackground.TabStop = true;
-            rbBlueBackground.Text = "blue";
+            rbBlueBackground.Tag = "Blue";
+            rbBlueBackground.Text = "Blue";
             rbBlueBackground.UseVisualStyleBackColor = false;
+            rbBlueBackground.CheckedChanged += BackgroundOption_CheckedChanged;
             // 
             // label1
             // 
@@ -376,6 +398,7 @@
             // 
             // bxTimer
             // 
+            bxTimer.BackColor = Color.Transparent;
             bxTimer.Controls.Add(tbxLongBreakSet);
             bxTimer.Controls.Add(lbPomodoro);
             bxTimer.Controls.Add(tbxPomodoroSet);
@@ -457,6 +480,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.Tan;
             ClientSize = new Size(422, 545);
             Controls.Add(bxSettings);
             MaximizeBox = false;
