@@ -57,6 +57,7 @@ namespace ClockinProject.Forms
 
             _user = user;
             
+            UpdateCharacterImage();
             ApplyBackgroundColors();
         }
 
@@ -330,6 +331,7 @@ namespace ClockinProject.Forms
                 }
 
                 ApplyBackgroundColors();
+                UpdateCharacterImage();
                 LoadFocusRoutes();
                 LoadTodaysTimers();
                 LoadTodaysPomodoroSets();
@@ -538,6 +540,32 @@ namespace ClockinProject.Forms
         private void hpProgressBar_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void UpdateCharacterImage()
+        {
+            try
+            {
+                // Construct the resource name from user settings
+                string resourceName = $"{_user.Hair.ToLower()}hair_{_user.Shirt.ToLower()}shirt";
+                
+                // Get the image using ResourceManager
+                var resourceManager = ClockInProject.Properties.Resources.ResourceManager;
+                var image = (System.Drawing.Image)resourceManager.GetObject(resourceName);
+                
+                if (image != null)
+                {
+                    pbCharacterHack.Image = image;
+                }
+                else
+                {
+                    _logger.LogWarning($"Resource not found: {resourceName}");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating character image");
+            }
         }
     }
 }
