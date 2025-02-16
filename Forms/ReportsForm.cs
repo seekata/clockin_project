@@ -23,25 +23,21 @@ namespace ClockInProject.Forms
         private void SetupChart()
         {
             // Sample data for pomodoro completion over time
-            var pomodoroSeries = new LineSeries
+            var pomodoroSeries = new ColumnSeries
             {
                 Title = "Completed Pomodoros",
                 Values = new ChartValues<double> { 3, 5, 4, 6, 8, 5, 7 },
-                PointGeometry = null,
-                LineSmoothness = 0,
-                StrokeThickness = 4,
-                Stroke = new SolidColorBrush(System.Windows.Media.Color.FromRgb(30, 144, 255)) // DodgerBlue
+                Fill = new SolidColorBrush(System.Windows.Media.Color.FromRgb(30, 144, 255)), // DodgerBlue
+                MaxColumnWidth = 30 // Adjust bar width
             };
 
             // Sample data for XP gained over time
-            var xpSeries = new LineSeries
+            var xpSeries = new ColumnSeries
             {
                 Title = "XP Gained",
                 Values = new ChartValues<double> { 120, 200, 180, 240, 320, 200, 280 },
-                PointGeometry = null,
-                LineSmoothness = 0,
-                StrokeThickness = 4,
-                Stroke = new SolidColorBrush(System.Windows.Media.Color.FromRgb(144, 238, 144)) // LightGreen
+                Fill = new SolidColorBrush(System.Windows.Media.Color.FromRgb(144, 238, 144)), // LightGreen
+                MaxColumnWidth = 30 // Adjust bar width
             };
 
             cartesianChart1.Series = new SeriesCollection
@@ -64,7 +60,8 @@ namespace ClockInProject.Forms
                         "Friday",
                         "Saturday",
                         "Sunday"
-                    }
+                    },
+                    Separator = new Separator { Step = 1 } // Ensure proper spacing between bars
                 }
             };
 
