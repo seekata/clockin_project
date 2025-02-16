@@ -67,7 +67,6 @@
             groupBox4 = new GroupBox();
             lLvlValue = new Label();
             lHpValue = new Label();
-            lNameLabel = new Label();
             lXpValue = new Label();
             lbChrctrName = new Label();
             pCharacter = new Panel();
@@ -103,19 +102,19 @@
             xpLabel.AutoSize = true;
             xpLabel.BackColor = Color.Transparent;
             xpLabel.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
-            xpLabel.Location = new Point(5, 49);
+            xpLabel.Location = new Point(9, 29);
             xpLabel.Name = "xpLabel";
             xpLabel.Size = new Size(33, 13);
             xpLabel.TabIndex = 1;
             xpLabel.Text = "xp";
-            xpLabel.Click += XpLabel_DoubleClick;
+            xpLabel.DoubleClick += XpLabel_DoubleClick;
             // 
             // hpLabel
             // 
             hpLabel.AutoSize = true;
             hpLabel.BackColor = Color.Transparent;
             hpLabel.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
-            hpLabel.Location = new Point(4, 78);
+            hpLabel.Location = new Point(8, 58);
             hpLabel.Name = "hpLabel";
             hpLabel.Size = new Size(31, 13);
             hpLabel.TabIndex = 2;
@@ -126,7 +125,7 @@
             // 
             lvlLabel.AutoSize = true;
             lvlLabel.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
-            lvlLabel.Location = new Point(4, 109);
+            lvlLabel.Location = new Point(8, 89);
             lvlLabel.Name = "lvlLabel";
             lvlLabel.Size = new Size(41, 13);
             lvlLabel.TabIndex = 3;
@@ -136,7 +135,7 @@
             // lvlProgressBar
             // 
             lvlProgressBar.ForeColor = Color.Green;
-            lvlProgressBar.Location = new Point(46, 111);
+            lvlProgressBar.Location = new Point(50, 91);
             lvlProgressBar.Name = "lvlProgressBar";
             lvlProgressBar.Size = new Size(214, 9);
             lvlProgressBar.TabIndex = 9;
@@ -144,7 +143,7 @@
             // hpProgressBar
             // 
             hpProgressBar.ForeColor = Color.Green;
-            hpProgressBar.Location = new Point(46, 82);
+            hpProgressBar.Location = new Point(50, 62);
             hpProgressBar.Name = "hpProgressBar";
             hpProgressBar.Size = new Size(214, 9);
             hpProgressBar.TabIndex = 8;
@@ -153,7 +152,7 @@
             // xpProgressBar
             // 
             xpProgressBar.ForeColor = Color.Green;
-            xpProgressBar.Location = new Point(46, 52);
+            xpProgressBar.Location = new Point(50, 32);
             xpProgressBar.Maximum = 1000;
             xpProgressBar.Name = "xpProgressBar";
             xpProgressBar.Size = new Size(214, 9);
@@ -194,7 +193,7 @@
             // 
             lStreakCounter.AutoSize = true;
             lStreakCounter.BackColor = Color.Transparent;
-            lStreakCounter.Location = new Point(97, 535);
+            lStreakCounter.Location = new Point(97, 543);
             lStreakCounter.Name = "lStreakCounter";
             lStreakCounter.Size = new Size(19, 13);
             lStreakCounter.TabIndex = 40;
@@ -324,7 +323,7 @@
             // 
             label3.AutoSize = true;
             label3.BackColor = Color.Transparent;
-            label3.Location = new Point(11, 535);
+            label3.Location = new Point(11, 543);
             label3.Name = "label3";
             label3.Size = new Size(80, 13);
             label3.TabIndex = 34;
@@ -484,16 +483,15 @@
             groupBox4.Controls.Add(lvlProgressBar);
             groupBox4.Controls.Add(lLvlValue);
             groupBox4.Controls.Add(lHpValue);
-            groupBox4.Controls.Add(lNameLabel);
             groupBox4.Controls.Add(xpProgressBar);
             groupBox4.Controls.Add(lXpValue);
             groupBox4.Controls.Add(lvlLabel);
             groupBox4.Controls.Add(hpLabel);
             groupBox4.Controls.Add(xpLabel);
             groupBox4.Font = new Font("Silkscreen", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            groupBox4.Location = new Point(22, 445);
+            groupBox4.Location = new Point(23, 478);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(276, 148);
+            groupBox4.Size = new Size(276, 114);
             groupBox4.TabIndex = 25;
             groupBox4.TabStop = false;
             groupBox4.Tag = "BackgroundLight";
@@ -503,7 +501,7 @@
             // 
             lLvlValue.BackColor = Color.Transparent;
             lLvlValue.Font = new Font("Silkscreen", 5F, FontStyle.Bold);
-            lLvlValue.Location = new Point(112, 102);
+            lLvlValue.Location = new Point(116, 82);
             lLvlValue.Name = "lLvlValue";
             lLvlValue.Size = new Size(80, 8);
             lLvlValue.TabIndex = 36;
@@ -514,27 +512,18 @@
             // 
             lHpValue.BackColor = Color.Transparent;
             lHpValue.Font = new Font("Silkscreen", 5F, FontStyle.Bold);
-            lHpValue.Location = new Point(112, 72);
+            lHpValue.Location = new Point(116, 52);
             lHpValue.Name = "lHpValue";
             lHpValue.Size = new Size(80, 8);
             lHpValue.TabIndex = 35;
             lHpValue.Text = "100 / 100";
             lHpValue.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // lNameLabel
-            // 
-            lNameLabel.AutoSize = true;
-            lNameLabel.Location = new Point(6, 25);
-            lNameLabel.Name = "lNameLabel";
-            lNameLabel.Size = new Size(62, 13);
-            lNameLabel.TabIndex = 26;
-            lNameLabel.Text = "name:";
-            // 
             // lXpValue
             // 
             lXpValue.BackColor = Color.Transparent;
             lXpValue.Font = new Font("Silkscreen", 5F, FontStyle.Bold);
-            lXpValue.Location = new Point(112, 42);
+            lXpValue.Location = new Point(116, 22);
             lXpValue.Name = "lXpValue";
             lXpValue.Size = new Size(80, 8);
             lXpValue.TabIndex = 33;
@@ -544,9 +533,9 @@
             // lbChrctrName
             // 
             lbChrctrName.Font = new Font("Silkscreen", 15F, FontStyle.Bold);
-            lbChrctrName.Location = new Point(0, 356);
+            lbChrctrName.Location = new Point(1, 373);
             lbChrctrName.Name = "lbChrctrName";
-            lbChrctrName.Size = new Size(275, 22);
+            lbChrctrName.Size = new Size(272, 22);
             lbChrctrName.TabIndex = 32;
             lbChrctrName.Text = "character name";
             lbChrctrName.TextAlign = ContentAlignment.TopCenter;
@@ -560,7 +549,7 @@
             pCharacter.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
             pCharacter.Location = new Point(23, 18);
             pCharacter.Name = "pCharacter";
-            pCharacter.Size = new Size(275, 397);
+            pCharacter.Size = new Size(275, 434);
             pCharacter.TabIndex = 26;
             pCharacter.Tag = "BackgroundLight";
             // 
@@ -569,7 +558,7 @@
             label6.Font = new Font("Silkscreen", 20F, FontStyle.Bold);
             label6.Location = new Point(0, 16);
             label6.Name = "label6";
-            label6.Size = new Size(275, 29);
+            label6.Size = new Size(272, 29);
             label6.TabIndex = 33;
             label6.Text = "ClockIn";
             label6.TextAlign = ContentAlignment.TopCenter;
