@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            PictureBox character;
+            PictureBox pbCharacter;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             xpLabel = new Label();
             hpLabel = new Label();
@@ -71,8 +71,8 @@
             lNameLabel = new Label();
             lXpValue = new Label();
             lbChrctrName = new Label();
-            character = new PictureBox();
-            ((System.ComponentModel.ISupportInitialize)character).BeginInit();
+            pbCharacter = new PictureBox();
+            ((System.ComponentModel.ISupportInitialize)pbCharacter).BeginInit();
             reportBox.SuspendLayout();
             tabControl1.SuspendLayout();
             tpWeeklySets.SuspendLayout();
@@ -84,21 +84,22 @@
             groupBox4.SuspendLayout();
             SuspendLayout();
             // 
-            // character
+            // pbCharacter
             // 
-            character.BackColor = Color.BlanchedAlmond;
-            character.Image = (Image)resources.GetObject("character.Image");
-            character.Location = new Point(20, 18);
-            character.Name = "character";
-            character.Size = new Size(276, 406);
-            character.SizeMode = PictureBoxSizeMode.CenterImage;
-            character.TabIndex = 0;
-            character.TabStop = false;
+            pbCharacter.BackColor = Color.Transparent;
+            pbCharacter.Image = (Image)resources.GetObject("pbCharacter.Image");
+            pbCharacter.Location = new Point(20, 18);
+            pbCharacter.Name = "pbCharacter";
+            pbCharacter.Size = new Size(278, 406);
+            pbCharacter.SizeMode = PictureBoxSizeMode.CenterImage;
+            pbCharacter.TabIndex = 0;
+            pbCharacter.TabStop = false;
+            pbCharacter.Tag = "BakcgroundLight";
             // 
             // xpLabel
             // 
             xpLabel.AutoSize = true;
-            xpLabel.BackColor = Color.AntiqueWhite;
+            xpLabel.BackColor = Color.Transparent;
             xpLabel.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
             xpLabel.Location = new Point(5, 49);
             xpLabel.Name = "xpLabel";
@@ -110,7 +111,7 @@
             // hpLabel
             // 
             hpLabel.AutoSize = true;
-            hpLabel.BackColor = Color.AntiqueWhite;
+            hpLabel.BackColor = Color.Transparent;
             hpLabel.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
             hpLabel.Location = new Point(4, 79);
             hpLabel.Name = "hpLabel";
@@ -184,11 +185,13 @@
             reportBox.Size = new Size(276, 574);
             reportBox.TabIndex = 15;
             reportBox.TabStop = false;
+            reportBox.Tag = "BackgroundLight";
             reportBox.Text = "Progress Report";
             // 
             // lStreakCounter
             // 
             lStreakCounter.AutoSize = true;
+            lStreakCounter.BackColor = Color.Transparent;
             lStreakCounter.Location = new Point(97, 536);
             lStreakCounter.Name = "lStreakCounter";
             lStreakCounter.Size = new Size(19, 13);
@@ -298,6 +301,7 @@
             // label5
             // 
             label5.AutoSize = true;
+            label5.BackColor = Color.Transparent;
             label5.Location = new Point(6, 279);
             label5.Name = "label5";
             label5.Size = new Size(67, 13);
@@ -307,6 +311,7 @@
             // label4
             // 
             label4.AutoSize = true;
+            label4.BackColor = Color.Transparent;
             label4.Location = new Point(6, 24);
             label4.Name = "label4";
             label4.Size = new Size(103, 13);
@@ -316,6 +321,7 @@
             // label3
             // 
             label3.AutoSize = true;
+            label3.BackColor = Color.Transparent;
             label3.Location = new Point(11, 536);
             label3.Name = "label3";
             label3.Size = new Size(80, 13);
@@ -366,6 +372,7 @@
             // 
             // timeToBox
             // 
+            timeToBox.BackColor = Color.Transparent;
             timeToBox.Controls.Add(label2);
             timeToBox.Controls.Add(lbLapCounter);
             timeToBox.Controls.Add(lbLap);
@@ -488,6 +495,7 @@
             groupBox4.Size = new Size(276, 147);
             groupBox4.TabIndex = 25;
             groupBox4.TabStop = false;
+            groupBox4.Tag = "BackgroundLight";
             groupBox4.Text = "stats";
             // 
             // lLvlValue
@@ -549,15 +557,16 @@
             ClientSize = new Size(1154, 613);
             Controls.Add(groupBox4);
             Controls.Add(reportBox);
-            Controls.Add(character);
+            Controls.Add(pbCharacter);
             Controls.Add(timeToBox);
             MaximizeBox = false;
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
+            Tag = "BakcgroundDark";
             Text = "CLockIn";
             Activated += MainForm_Activated;
             FormClosing += MainForm_FormClosing;
-            ((System.ComponentModel.ISupportInitialize)character).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbCharacter).EndInit();
             reportBox.ResumeLayout(false);
             reportBox.PerformLayout();
             tabControl1.ResumeLayout(false);
@@ -582,7 +591,7 @@
         private ProgressBar hpProgressBar;
         private Label label5;
         private Button btnStartStop;
-        private PictureBox character;
+        private PictureBox pbCharacter;
         private GroupBox groupBox1;
         private Button btnTimeAdd;
         private Label lLvlValue;

@@ -2,11 +2,6 @@
 using ClockInProject.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using System.Linq.Expressions;
-using System.Reflection;
-using static System.Windows.Forms.AxHost;
-using System.Collections.Generic;
-using System.Windows.Forms;
 
 namespace ClockinProject.Forms
 {
@@ -26,6 +21,7 @@ namespace ClockinProject.Forms
         private PomodoroSet _currentPomodoroSet;
         private ClockInProject.Models.Timer _currentTimer;
         private TimeSpan _currentTimeSpan;
+        private PictureBox pbCharacterHack;
 
         public MainForm(LocalDbService dbService, ILogger<MainForm> logger)
         {
@@ -40,6 +36,9 @@ namespace ClockinProject.Forms
             xpProgressBar.Maximum = MAX_XP;
             hpProgressBar.Maximum = MAX_HP;
             lvlProgressBar.Maximum = MAX_LVL;
+
+            Control[] controls = this.Controls.Find("pbCharacter", false);
+            pbCharacterHack = controls.OfType<PictureBox>().FirstOrDefault();
         }
 
         public void SetUser(User user)
@@ -52,12 +51,48 @@ namespace ClockinProject.Forms
             lvlProgressBar.Value = Math.Max(lvlProgressBar.Minimum, Math.Min(user.Lvl, MAX_LVL));
             hpProgressBar.Value = Math.Max(hpProgressBar.Minimum, Math.Min(user.HP, MAX_HP));
 
-            // Update labels to show current/max values
             lXpValue.Text = $"{user.XP} / {MAX_XP}";
             lLvlValue.Text = $"{user.Lvl} / {MAX_LVL}";
             lHpValue.Text = $"{user.HP} / {MAX_HP}";
 
             _user = user;
+            
+            ApplyBackgroundColors();
+        }
+
+        private void ApplyBackgroundColors()
+        {
+            // Define color pairs (dark, light) for each background option
+            Dictionary<string, (Color Dark, Color Light)> colorSchemes = new()
+            {
+                { BackgroundColor.Pink.ToString(), (Color.FromArgb(255, 192, 203), Color.FromArgb(255, 218, 224)) },
+                { BackgroundColor.Blue.ToString(), (Color.FromArgb(173, 216, 230), Color.FromArgb(207, 226, 243)) },
+                { BackgroundColor.Tan.ToString(), (Color.FromArgb(210, 180, 140), Color.FromArgb(225, 206, 181)) }
+            };
+
+            if (colorSchemes.TryGetValue(_user.BackgroundColor, out var colors))
+            {
+                // Set dark background for controls with BackgroundDark tag
+                foreach (Control control in this.Controls)
+                {
+                    if (control.Tag?.ToString() == "BackgroundDark")
+                    {
+                        control.BackColor = colors.Dark;
+                    }
+                    else if (control.Tag?.ToString() == "BackgroundLight")
+                    {
+                        control.BackColor = colors.Light;
+                    }
+                }
+
+                // Set form background
+                this.BackColor = colors.Dark;
+
+                if (pbCharacterHack != null)
+                {
+                    pbCharacterHack.BackColor = colors.Light;
+                }
+            }
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -294,6 +329,7 @@ namespace ClockinProject.Forms
                     SetUser(_user);
                 }
 
+                ApplyBackgroundColors();
                 LoadFocusRoutes();
                 LoadTodaysTimers();
                 LoadTodaysPomodoroSets();
