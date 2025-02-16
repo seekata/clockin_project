@@ -492,26 +492,24 @@
             // 
             // lLvlValue
             // 
-            lLvlValue.AutoSize = true;
             lLvlValue.BackColor = Color.Transparent;
             lLvlValue.Font = new Font("Silkscreen", 5F, FontStyle.Bold);
-            lLvlValue.Location = new Point(132, 100);
+            lLvlValue.Location = new Point(112, 101);
             lLvlValue.Name = "lLvlValue";
-            lLvlValue.Size = new Size(17, 8);
+            lLvlValue.Size = new Size(80, 8);
             lLvlValue.TabIndex = 36;
-            lLvlValue.Text = "10";
+            lLvlValue.Text = "100/100";
             lLvlValue.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lHpValue
             // 
-            lHpValue.AutoSize = true;
             lHpValue.BackColor = Color.Transparent;
             lHpValue.Font = new Font("Silkscreen", 5F, FontStyle.Bold);
-            lHpValue.Location = new Point(132, 71);
+            lHpValue.Location = new Point(112, 72);
             lHpValue.Name = "lHpValue";
-            lHpValue.Size = new Size(17, 8);
+            lHpValue.Size = new Size(80, 8);
             lHpValue.TabIndex = 35;
-            lHpValue.Text = "10";
+            lHpValue.Text = "100/100";
             lHpValue.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lNameLabel
@@ -525,14 +523,13 @@
             // 
             // lXpValue
             // 
-            lXpValue.AutoSize = true;
             lXpValue.BackColor = Color.Transparent;
             lXpValue.Font = new Font("Silkscreen", 5F, FontStyle.Bold);
-            lXpValue.Location = new Point(132, 41);
+            lXpValue.Location = new Point(112, 42);
             lXpValue.Name = "lXpValue";
-            lXpValue.Size = new Size(17, 8);
+            lXpValue.Size = new Size(80, 8);
             lXpValue.TabIndex = 33;
-            lXpValue.Text = "10";
+            lXpValue.Text = "1000 / 1000";
             lXpValue.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lbChrctrName

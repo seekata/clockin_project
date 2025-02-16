@@ -52,9 +52,10 @@ namespace ClockinProject.Forms
             lvlProgressBar.Value = Math.Max(lvlProgressBar.Minimum, Math.Min(user.Lvl, MAX_LVL));
             hpProgressBar.Value = Math.Max(hpProgressBar.Minimum, Math.Min(user.HP, MAX_HP));
 
-            lXpValue.Text = user.XP.ToString();
-            lLvlValue.Text = user.Lvl.ToString();
-            lHpValue.Text = user.HP.ToString();
+            // Update labels to show current/max values
+            lXpValue.Text = $"{user.XP} / {MAX_XP}";
+            lLvlValue.Text = $"{user.Lvl} / {MAX_LVL}";
+            lHpValue.Text = $"{user.HP} / {MAX_HP}";
 
             _user = user;
         }
