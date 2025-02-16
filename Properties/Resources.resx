@@ -117,4 +117,41 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="blackhair_blueshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\blackhair_blueshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="blackhair_greenshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\blackhair_greenshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="blackhair_redshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\blackhair_redshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="blondhair_blueshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\blondhair_blueshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="blondhair_greenshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\blondhair_greenshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="blondhair_redshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\blondhair_redshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="brownhair_blueshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\brownhair_blueshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="brownhair_greenshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\brownhair_greenshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="brownhair_redshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\brownhair_redshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="redhair_blueshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\redhair_blueshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="redhair_greenshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\redhair_greenshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="redhair_redshirt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\redhair_redshirt1.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

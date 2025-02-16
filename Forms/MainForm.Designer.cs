@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             PictureBox pbCharacter;
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             xpLabel = new Label();
             hpLabel = new Label();
             lvlLabel = new Label();
@@ -86,12 +85,12 @@
             // 
             // pbCharacter
             // 
-            pbCharacter.BackColor = Color.Transparent;
-            pbCharacter.Image = (Image)resources.GetObject("pbCharacter.Image");
+            pbCharacter.BackColor = Color.BlanchedAlmond;
+            pbCharacter.Image = ClockInProject.Properties.Resources.blackhair_redshirt;
             pbCharacter.Location = new Point(20, 18);
             pbCharacter.Name = "pbCharacter";
             pbCharacter.Size = new Size(278, 406);
-            pbCharacter.SizeMode = PictureBoxSizeMode.CenterImage;
+            pbCharacter.SizeMode = PictureBoxSizeMode.Zoom;
             pbCharacter.TabIndex = 0;
             pbCharacter.TabStop = false;
             pbCharacter.Tag = "BakcgroundLight";
