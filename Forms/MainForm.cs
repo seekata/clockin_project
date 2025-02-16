@@ -37,7 +37,7 @@ namespace ClockinProject.Forms
             hpProgressBar.Maximum = MAX_HP;
             lvlProgressBar.Maximum = MAX_LVL;
 
-            Control[] controls = this.Controls.Find("pbCharacter", false);
+            Control[] controls = pCharacter.Controls.Find("pbCharacter", false);
             pbCharacterHack = controls.OfType<PictureBox>().FirstOrDefault();
         }
 
