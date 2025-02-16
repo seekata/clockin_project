@@ -72,6 +72,9 @@ namespace ClockInProject.Models
         [Column("shirt")]
         public string Shirt { get; set; }
 
+        [Column("death_count")]
+        public int DeathCount { get; set; }
+
         [Ignore]
         public string PomodoroTime
         {
@@ -107,6 +110,7 @@ namespace ClockInProject.Models
             XP = 0;
             HP = 100;
             Lvl = 1;
+            DeathCount = 0; // Initialize death count
         } 
     }
 }

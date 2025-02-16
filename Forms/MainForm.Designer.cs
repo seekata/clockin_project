@@ -37,6 +37,8 @@
             xpProgressBar = new ProgressBar();
             startButton = new Button();
             reportBox = new GroupBox();
+            lDeathCounterValue = new Label();
+            label8 = new Label();
             lStreakCounter = new Label();
             tabControl1 = new TabControl();
             tpWeeklySets = new TabPage();
@@ -173,6 +175,8 @@
             // reportBox
             // 
             reportBox.BackColor = Color.BlanchedAlmond;
+            reportBox.Controls.Add(lDeathCounterValue);
+            reportBox.Controls.Add(label8);
             reportBox.Controls.Add(lStreakCounter);
             reportBox.Controls.Add(tabControl1);
             reportBox.Controls.Add(tcToday);
@@ -189,11 +193,31 @@
             reportBox.Tag = "BackgroundLight";
             reportBox.Text = "Progress Report";
             // 
+            // lDeathCounterValue
+            // 
+            lDeathCounterValue.AutoSize = true;
+            lDeathCounterValue.BackColor = Color.Transparent;
+            lDeathCounterValue.Location = new Point(182, 551);
+            lDeathCounterValue.Name = "lDeathCounterValue";
+            lDeathCounterValue.Size = new Size(19, 13);
+            lDeathCounterValue.TabIndex = 42;
+            lDeathCounterValue.Text = "0";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.BackColor = Color.Transparent;
+            label8.Location = new Point(161, 535);
+            label8.Name = "label8";
+            label8.Size = new Size(68, 13);
+            label8.TabIndex = 41;
+            label8.Text = "Death:";
+            // 
             // lStreakCounter
             // 
             lStreakCounter.AutoSize = true;
             lStreakCounter.BackColor = Color.Transparent;
-            lStreakCounter.Location = new Point(97, 543);
+            lStreakCounter.Location = new Point(42, 551);
             lStreakCounter.Name = "lStreakCounter";
             lStreakCounter.Size = new Size(19, 13);
             lStreakCounter.TabIndex = 40;
@@ -323,11 +347,11 @@
             // 
             label3.AutoSize = true;
             label3.BackColor = Color.Transparent;
-            label3.Location = new Point(11, 543);
+            label3.Location = new Point(11, 535);
             label3.Name = "label3";
             label3.Size = new Size(80, 13);
             label3.TabIndex = 34;
-            label3.Text = "streak:";
+            label3.Text = "Streak:";
             // 
             // lbTimer
             // 
@@ -647,5 +671,7 @@
         private Label lHpValue;
         private Panel pCharacter;
         public Label label6;
+        private Label lDeathCounterValue;
+        private Label label8;
     }
 }

@@ -89,6 +89,7 @@ namespace ClockinProject.Forms
             lXpValue.Text = $"{user.XP} / {MAX_XP}";
             lLvlValue.Text = $"{user.Lvl} / {MAX_LVL}";
             lHpValue.Text = $"{user.HP} / {MAX_HP}";
+            lDeathCounterValue.Text = user.DeathCount.ToString();
 
             _user = user;
             
@@ -288,9 +289,16 @@ namespace ClockinProject.Forms
                 if (_user.HP > 0)
                 {
                     _user.HP--;
+
+                    // Increment death count if HP reaches 0
+                    if (_user.HP == 0)
+                    {
+                        _user.DeathCount++;
+                    }
+                    
                     await _dbService.UpdateUser(_user);
                     SetUser(_user);
-                    
+
                     if (_user.HP == 0)
                     {
                         MessageBox.Show(
@@ -449,6 +457,8 @@ namespace ClockinProject.Forms
                     ShortBreakTimeSeconds = _user.ShortBreakTimeSeconds,
                     LongBreakTimeSeconds = _user.LongBreakTimeSeconds,
                     XP = _user.XP,
+                    HP = _user.HP,
+                    Lvl = _user.Lvl,
                     FocusRoute = selectedFocusRoute
                 };
 
