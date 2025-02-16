@@ -128,6 +128,13 @@ namespace ClockinProject.Forms
                 cbxFocusRoute.Enabled = true;
                 System.Media.SystemSounds.Exclamation.Play();
 
+                // Update pomodoro set state to Finished
+                if (_currentPomodoroSet != null)
+                {
+                    _currentPomodoroSet.State = PomodoroSetState.Finished.ToString();
+                    await _dbService.UpdatePomodoroSet(_currentPomodoroSet);
+                }
+
                 // Increase HP if pomodoro set completed successfully and HP is not at max
                 if (_user.HP < MAX_HP)
                 {
@@ -195,6 +202,13 @@ namespace ClockinProject.Forms
                 timer.Stop();
                 cbxFocusRoute.Enabled = true;
                 btnSettings.Enabled = true;
+
+                // Update pomodoro set state to Failed
+                if (_currentPomodoroSet != null)
+                {
+                    _currentPomodoroSet.State = PomodoroSetState.Failed.ToString();
+                    await _dbService.UpdatePomodoroSet(_currentPomodoroSet);
+                }
 
                 // Decrease HP when stopping timer early
                 if (_user.HP > 0)

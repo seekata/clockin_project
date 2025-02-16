@@ -3,6 +3,13 @@ using SQLiteNetExtensions.Attributes;
 
 namespace ClockInProject.Models
 {
+    public enum PomodoroSetState
+    {
+        Started,
+        Finished,
+        Failed
+    }
+
     [Table("pomodoro_sets")]
     public class PomodoroSet
     {
@@ -39,14 +46,17 @@ namespace ClockInProject.Models
         [Column("modified_at")]
         public DateTime ModifiedAt { get; set; }
 
+        [Column("state")]
+        public string State { get; set; }
+
         [ManyToOne]
         public FocusRoute FocusRoute { get; set; }
 
         [Ignore]
-        public string DisplayValue => $"{InsertedAt.ToString("HH:mm:ss")} - {FocusRoute?.Name ?? "Unknown Route"}";
+        public string DisplayValue => $"{InsertedAt.ToString("HH:mm:ss")} - {FocusRoute?.Name ?? "Unknown Route"} ({State})";
 
         [Ignore]
-        public string WeeklyDisplayValue => $"{InsertedAt.ToString("MM/dd ddd", System.Globalization.CultureInfo.InvariantCulture)} - {FocusRoute?.Name ?? "Unknown Route"}";
+        public string WeeklyDisplayValue => $"{InsertedAt.ToString("MM/dd ddd", System.Globalization.CultureInfo.InvariantCulture)} - {FocusRoute?.Name ?? "Unknown Route"} ({State})";
 
         [Ignore]
         public string PomodoroTime
@@ -76,6 +86,7 @@ namespace ClockInProject.Models
             PomodoroTimeSeconds = 1500; // 25 minutes
             ShortBreakTimeSeconds = 300; // 5 minutes
             LongBreakTimeSeconds = 900; // 15 minutes
+            State = PomodoroSetState.Started.ToString();
         }
     }
 }

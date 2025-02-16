@@ -498,7 +498,7 @@
             lLvlValue.Name = "lLvlValue";
             lLvlValue.Size = new Size(80, 8);
             lLvlValue.TabIndex = 36;
-            lLvlValue.Text = "100/100";
+            lLvlValue.Text = "100 / 100";
             lLvlValue.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lHpValue
@@ -509,7 +509,7 @@
             lHpValue.Name = "lHpValue";
             lHpValue.Size = new Size(80, 8);
             lHpValue.TabIndex = 35;
-            lHpValue.Text = "100/100";
+            lHpValue.Text = "100 / 100";
             lHpValue.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lNameLabel
