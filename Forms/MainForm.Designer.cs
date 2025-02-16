@@ -73,8 +73,9 @@
             lXpValue = new Label();
             lbChrctrName = new Label();
             pCharacter = new Panel();
-            label6 = new Label();
             label7 = new Label();
+            label6 = new Label();
+            lDeadEyes = new Label();
             pbCharacter = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pbCharacter).BeginInit();
             reportBox.SuspendLayout();
@@ -93,7 +94,7 @@
             // 
             pbCharacter.BackColor = Color.BlanchedAlmond;
             pbCharacter.Image = ClockInProject.Properties.Resources.blackhair_redshirt;
-            pbCharacter.Location = new Point(4, 55);
+            pbCharacter.Location = new Point(4, 78);
             pbCharacter.Name = "pbCharacter";
             pbCharacter.Size = new Size(268, 294);
             pbCharacter.SizeMode = PictureBoxSizeMode.Zoom;
@@ -571,7 +572,7 @@
             // lbChrctrName
             // 
             lbChrctrName.Font = new Font("Silkscreen", 15F, FontStyle.Bold);
-            lbChrctrName.Location = new Point(1, 373);
+            lbChrctrName.Location = new Point(1, 388);
             lbChrctrName.Name = "lbChrctrName";
             lbChrctrName.Size = new Size(272, 22);
             lbChrctrName.TabIndex = 32;
@@ -581,6 +582,7 @@
             // pCharacter
             // 
             pCharacter.BackColor = Color.BlanchedAlmond;
+            pCharacter.Controls.Add(lDeadEyes);
             pCharacter.Controls.Add(label7);
             pCharacter.Controls.Add(label6);
             pCharacter.Controls.Add(lbChrctrName);
@@ -592,27 +594,39 @@
             pCharacter.TabIndex = 26;
             pCharacter.Tag = "BackgroundLight";
             // 
+            // label7
+            // 
+            label7.BackColor = Color.Transparent;
+            label7.Font = new Font("Silkscreen", 8F, FontStyle.Bold);
+            label7.ForeColor = Color.Tomato;
+            label7.Location = new Point(0, 49);
+            label7.Name = "label7";
+            label7.Size = new Size(272, 19);
+            label7.TabIndex = 34;
+            label7.Text = "TIME TO CLOCK IN";
+            label7.TextAlign = ContentAlignment.TopCenter;
+            // 
             // label6
             // 
             label6.Font = new Font("Silkscreen", 20F, FontStyle.Bold);
-            label6.Location = new Point(0, 16);
+            label6.Location = new Point(0, 20);
             label6.Name = "label6";
             label6.Size = new Size(272, 29);
             label6.TabIndex = 33;
             label6.Text = "ClockIn";
             label6.TextAlign = ContentAlignment.TopCenter;
             // 
-            // label7
+            // lDeadEyes
             // 
-            label7.BackColor = Color.Transparent;
-            label7.Font = new Font("Silkscreen", 8F, FontStyle.Bold);
-            label7.ForeColor = Color.Tomato;
-            label7.Location = new Point(0, 45);
-            label7.Name = "label7";
-            label7.Size = new Size(272, 19);
-            label7.TabIndex = 34;
-            label7.Text = "TIME TO CLOCK IN";
-            label7.TextAlign = ContentAlignment.TopCenter;
+            lDeadEyes.BackColor = Color.FromArgb(250, 193, 155);
+            lDeadEyes.Font = new Font("Silkscreen", 32F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lDeadEyes.Location = new Point(95, 174);
+            lDeadEyes.Name = "lDeadEyes";
+            lDeadEyes.Size = new Size(110, 47);
+            lDeadEyes.TabIndex = 35;
+            lDeadEyes.Text = "XX";
+            lDeadEyes.TextAlign = ContentAlignment.TopRight;
+            lDeadEyes.Visible = false;
             // 
             // MainForm
             // 
@@ -703,5 +717,6 @@
         private Label label8;
         private Label lCharts;
         public Label label7;
+        public Label lDeadEyes;
     }
 }

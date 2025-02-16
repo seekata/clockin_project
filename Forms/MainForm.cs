@@ -95,6 +95,8 @@ namespace ClockinProject.Forms
 
             _user = user;
 
+            lDeadEyes.Visible = _user.HP == 0;
+
             UpdateCharacterImage();
             ApplyBackgroundColors();
         }
@@ -295,6 +297,7 @@ namespace ClockinProject.Forms
                     // Increment death count if HP reaches 0
                     if (_user.HP == 0)
                     {
+                        lDeadEyes.Visible = true;
                         _user.DeathCount++;
                     }
 
