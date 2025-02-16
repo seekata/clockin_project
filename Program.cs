@@ -38,6 +38,7 @@ namespace ClockInProject
                 var mainForm = ServiceProvider.GetRequiredService<MainForm>();
                 mainForm.SetUser(user);
                 mainForm.Show();
+                //ServiceProvider.GetRequiredService<ReportsForm>().Show();
             }
 
             Application.Run();
@@ -60,6 +61,7 @@ namespace ClockInProject
             services.AddTransient<LoginForm>();
             services.AddTransient<MainForm>();
             services.AddTransient<SettingsForm>();
+            services.AddTransient<ReportsForm>();
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using ClockInProject;
+using ClockInProject.Forms;
 using ClockInProject.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -13,6 +14,7 @@ namespace ClockinProject.Forms
         private const float ZOOM_SCALE = 1.1f;
         private const int PULSE_STEPS = 4;
         private const int PULSE_DURATION = 25;
+        private const int XP_PER_MINUTE = 60; // Each minute of completed timer gives 2 XP
 
         private readonly LocalDbService _dbService;
         private readonly ILogger<MainForm> _logger;
@@ -92,7 +94,7 @@ namespace ClockinProject.Forms
             lDeathCounterValue.Text = user.DeathCount.ToString();
 
             _user = user;
-            
+
             UpdateCharacterImage();
             ApplyBackgroundColors();
         }
@@ -295,7 +297,7 @@ namespace ClockinProject.Forms
                     {
                         _user.DeathCount++;
                     }
-                    
+
                     await _dbService.UpdateUser(_user);
                     SetUser(_user);
 
@@ -497,9 +499,29 @@ namespace ClockinProject.Forms
             _currentTimer.FinishedAt = DateTime.Now;
             _currentTimer.State = "finished";
 
+            // Calculate and award XP based on timer duration
+            int xpEarned = XP_PER_MINUTE * _currentTimer.Seconds / 60;
+
+            if (_user.XP + xpEarned <= MAX_XP)
+            {
+                _user.XP += xpEarned;
+                await _dbService.UpdateUser(_user);
+                SetUser(_user);
+
+                // Show XP earned notification
+                //if (xpEarned > 0)
+                //{
+                //    MessageBox.Show(
+                //        $"You earned {xpEarned} XP for completing {timerMinutes} minutes!",
+                //        "XP Earned!",
+                //        MessageBoxButtons.OK,
+                //        MessageBoxIcon.Information
+                //    );
+                //}
+            }
+
             await _dbService.UpdateTimer(_currentTimer);
             LoadTodaysTimers();
-
         }
         private async void LoadTodaysTimers()
         {
@@ -596,11 +618,11 @@ namespace ClockinProject.Forms
             {
                 // Construct the resource name from user settings
                 string resourceName = $"{_user.Hair.ToLower()}hair_{_user.Shirt.ToLower()}shirt";
-                
+
                 // Get the image using ResourceManager
                 var resourceManager = ClockInProject.Properties.Resources.ResourceManager;
                 var image = (System.Drawing.Image)resourceManager.GetObject(resourceName);
-                
+
                 if (image != null)
                 {
                     pbCharacterHack.Image = image;
@@ -655,7 +677,7 @@ namespace ClockinProject.Forms
         private void AnimatePulse()
         {
             float currentScale = 1.0f;
-            
+
             // Calculate current scale based on animation step
             if (currentPulseStep < PULSE_STEPS / 2)
             {
@@ -695,7 +717,7 @@ namespace ClockinProject.Forms
         private void PulseTimer_Tick(object sender, EventArgs e)
         {
             currentPulseStep++;
-            
+
             if (currentPulseStep >= PULSE_STEPS)
             {
                 pulseTimer.Stop();
@@ -734,6 +756,15 @@ namespace ClockinProject.Forms
             // Reset healing state
             isHealing = false;
             healClickCount = 0;
+        }
+
+        private void lCharts_Click(object sender, EventArgs e)
+        {
+            var reportsForm = Program.ServiceProvider.GetRequiredService<ReportsForm>();
+            reportsForm.SetUser(_user);
+
+            reportsForm.StartPosition = FormStartPosition.CenterScreen; // Set the start position to center of the screen
+            reportsForm.ShowDialog(); // Change from Show() to ShowDialog() to open as a modal
         }
     }
 }

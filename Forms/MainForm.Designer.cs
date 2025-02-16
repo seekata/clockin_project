@@ -37,6 +37,7 @@
             xpProgressBar = new ProgressBar();
             startButton = new Button();
             reportBox = new GroupBox();
+            lCharts = new Label();
             lDeathCounterValue = new Label();
             label8 = new Label();
             lStreakCounter = new Label();
@@ -175,6 +176,7 @@
             // reportBox
             // 
             reportBox.BackColor = Color.BlanchedAlmond;
+            reportBox.Controls.Add(lCharts);
             reportBox.Controls.Add(lDeathCounterValue);
             reportBox.Controls.Add(label8);
             reportBox.Controls.Add(lStreakCounter);
@@ -192,6 +194,18 @@
             reportBox.TabStop = false;
             reportBox.Tag = "BackgroundLight";
             reportBox.Text = "Progress Report";
+            // 
+            // lCharts
+            // 
+            lCharts.AutoSize = true;
+            lCharts.BackColor = Color.Transparent;
+            lCharts.Cursor = Cursors.Hand;
+            lCharts.Location = new Point(186, 24);
+            lCharts.Name = "lCharts";
+            lCharts.Size = new Size(77, 13);
+            lCharts.TabIndex = 43;
+            lCharts.Text = "Charts";
+            lCharts.Click += lCharts_Click;
             // 
             // lDeathCounterValue
             // 
@@ -673,5 +687,6 @@
         public Label label6;
         private Label lDeathCounterValue;
         private Label label8;
+        private Label lCharts;
     }
 }
