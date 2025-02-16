@@ -66,8 +66,11 @@
             btnSettings = new Button();
             btnStartStop = new Button();
             groupBox4 = new GroupBox();
+            lLvlValue = new Label();
+            lHpValue = new Label();
+            lNameLabel = new Label();
+            lXpValue = new Label();
             lbChrctrName = new Label();
-            lbName = new Label();
             character = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)character).BeginInit();
             reportBox.SuspendLayout();
@@ -96,10 +99,10 @@
             // 
             xpLabel.AutoSize = true;
             xpLabel.BackColor = Color.AntiqueWhite;
-            xpLabel.Font = new Font("Papyrus", 12F, FontStyle.Bold);
-            xpLabel.Location = new Point(5, 40);
+            xpLabel.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
+            xpLabel.Location = new Point(5, 49);
             xpLabel.Name = "xpLabel";
-            xpLabel.Size = new Size(37, 31);
+            xpLabel.Size = new Size(33, 13);
             xpLabel.TabIndex = 1;
             xpLabel.Text = "xp";
             xpLabel.Click += XpLabel_DoubleClick;
@@ -108,10 +111,10 @@
             // 
             hpLabel.AutoSize = true;
             hpLabel.BackColor = Color.AntiqueWhite;
-            hpLabel.Font = new Font("Papyrus", 12F, FontStyle.Bold);
-            hpLabel.Location = new Point(4, 71);
+            hpLabel.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
+            hpLabel.Location = new Point(4, 79);
             hpLabel.Name = "hpLabel";
-            hpLabel.Size = new Size(38, 31);
+            hpLabel.Size = new Size(31, 13);
             hpLabel.TabIndex = 2;
             hpLabel.Text = "hp";
             hpLabel.DoubleClick += HpLabel_DoubleClick;
@@ -119,10 +122,10 @@
             // lvlLabel
             // 
             lvlLabel.AutoSize = true;
-            lvlLabel.Font = new Font("Papyrus", 12F, FontStyle.Bold);
-            lvlLabel.Location = new Point(4, 102);
+            lvlLabel.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
+            lvlLabel.Location = new Point(4, 109);
             lvlLabel.Name = "lvlLabel";
-            lvlLabel.Size = new Size(30, 31);
+            lvlLabel.Size = new Size(41, 13);
             lvlLabel.TabIndex = 3;
             lvlLabel.Text = "lvl";
             lvlLabel.DoubleClick += LvlLabel_DoubleClick;
@@ -130,26 +133,27 @@
             // lvlProgressBar
             // 
             lvlProgressBar.ForeColor = Color.Green;
-            lvlProgressBar.Location = new Point(40, 111);
+            lvlProgressBar.Location = new Point(46, 111);
             lvlProgressBar.Name = "lvlProgressBar";
-            lvlProgressBar.Size = new Size(220, 10);
+            lvlProgressBar.Size = new Size(214, 10);
             lvlProgressBar.TabIndex = 9;
             // 
             // hpProgressBar
             // 
             hpProgressBar.ForeColor = Color.Green;
-            hpProgressBar.Location = new Point(40, 82);
+            hpProgressBar.Location = new Point(46, 82);
             hpProgressBar.Name = "hpProgressBar";
-            hpProgressBar.Size = new Size(220, 10);
+            hpProgressBar.Size = new Size(214, 10);
             hpProgressBar.TabIndex = 8;
+            hpProgressBar.Click += hpProgressBar_Click;
             // 
             // xpProgressBar
             // 
             xpProgressBar.ForeColor = Color.Green;
-            xpProgressBar.Location = new Point(40, 52);
+            xpProgressBar.Location = new Point(46, 52);
             xpProgressBar.Maximum = 1000;
             xpProgressBar.Name = "xpProgressBar";
-            xpProgressBar.Size = new Size(220, 10);
+            xpProgressBar.Size = new Size(214, 10);
             xpProgressBar.TabIndex = 7;
             // 
             // startButton
@@ -467,12 +471,15 @@
             // groupBox4
             // 
             groupBox4.BackColor = Color.BlanchedAlmond;
-            groupBox4.Controls.Add(lbChrctrName);
-            groupBox4.Controls.Add(lbName);
-            groupBox4.Controls.Add(lvlProgressBar);
             groupBox4.Controls.Add(hpProgressBar);
-            groupBox4.Controls.Add(lvlLabel);
+            groupBox4.Controls.Add(lvlProgressBar);
+            groupBox4.Controls.Add(lLvlValue);
+            groupBox4.Controls.Add(lHpValue);
+            groupBox4.Controls.Add(lNameLabel);
             groupBox4.Controls.Add(xpProgressBar);
+            groupBox4.Controls.Add(lXpValue);
+            groupBox4.Controls.Add(lbChrctrName);
+            groupBox4.Controls.Add(lvlLabel);
             groupBox4.Controls.Add(hpLabel);
             groupBox4.Controls.Add(xpLabel);
             groupBox4.Font = new Font("Silkscreen", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -483,22 +490,59 @@
             groupBox4.TabStop = false;
             groupBox4.Text = "stats";
             // 
+            // lLvlValue
+            // 
+            lLvlValue.AutoSize = true;
+            lLvlValue.BackColor = Color.Transparent;
+            lLvlValue.Font = new Font("Silkscreen", 5F, FontStyle.Bold);
+            lLvlValue.Location = new Point(132, 100);
+            lLvlValue.Name = "lLvlValue";
+            lLvlValue.Size = new Size(17, 8);
+            lLvlValue.TabIndex = 36;
+            lLvlValue.Text = "10";
+            lLvlValue.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lHpValue
+            // 
+            lHpValue.AutoSize = true;
+            lHpValue.BackColor = Color.Transparent;
+            lHpValue.Font = new Font("Silkscreen", 5F, FontStyle.Bold);
+            lHpValue.Location = new Point(132, 71);
+            lHpValue.Name = "lHpValue";
+            lHpValue.Size = new Size(17, 8);
+            lHpValue.TabIndex = 35;
+            lHpValue.Text = "10";
+            lHpValue.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lNameLabel
+            // 
+            lNameLabel.AutoSize = true;
+            lNameLabel.Location = new Point(6, 24);
+            lNameLabel.Name = "lNameLabel";
+            lNameLabel.Size = new Size(62, 13);
+            lNameLabel.TabIndex = 26;
+            lNameLabel.Text = "name:";
+            // 
+            // lXpValue
+            // 
+            lXpValue.AutoSize = true;
+            lXpValue.BackColor = Color.Transparent;
+            lXpValue.Font = new Font("Silkscreen", 5F, FontStyle.Bold);
+            lXpValue.Location = new Point(132, 41);
+            lXpValue.Name = "lXpValue";
+            lXpValue.Size = new Size(17, 8);
+            lXpValue.TabIndex = 33;
+            lXpValue.Text = "10";
+            lXpValue.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // lbChrctrName
             // 
             lbChrctrName.AutoSize = true;
-            lbChrctrName.Location = new Point(74, 27);
+            lbChrctrName.Location = new Point(67, 24);
             lbChrctrName.Name = "lbChrctrName";
-            lbChrctrName.Size = new Size(0, 13);
+            lbChrctrName.Size = new Size(169, 13);
             lbChrctrName.TabIndex = 32;
-            // 
-            // lbName
-            // 
-            lbName.AutoSize = true;
-            lbName.Location = new Point(6, 27);
-            lbName.Name = "lbName";
-            lbName.Size = new Size(62, 13);
-            lbName.TabIndex = 26;
-            lbName.Text = "name:";
+            lbChrctrName.Text = "character name";
             // 
             // MainForm
             // 
@@ -544,7 +588,7 @@
         private PictureBox character;
         private GroupBox groupBox1;
         private Button btnTimeAdd;
-        private Label label7;
+        private Label lLvlValue;
         private Label lbNextCounterName;
         private Label lbNextCounterValue;
         private Button button3;
@@ -557,7 +601,7 @@
         private Button btnSettings;
         private GroupBox groupBox4;
         private Label label1;
-        private Label lbName;
+        private Label lNameLabel;
         private ComboBox cbxFocusRoute;
         public Label lbTimer;
         public Label lbChrctrName;
@@ -577,5 +621,7 @@
         private TabPage tpWeeklyTimers;
         private ListBox lbWeeklyTimers;
         private Label lStreakCounter;
+        private Label lXpValue;
+        private Label lHpValue;
     }
 }

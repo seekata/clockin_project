@@ -12,6 +12,10 @@ namespace ClockinProject.Forms
 {
     public partial class MainForm : Form
     {
+        private const int MAX_XP = 1000;
+        private const int MAX_HP = 100;
+        private const int MAX_LVL = 100;
+
         private readonly LocalDbService _dbService;
         private readonly ILogger<MainForm> _logger;
         private User _user;
@@ -31,6 +35,11 @@ namespace ClockinProject.Forms
             timer = new System.Windows.Forms.Timer();
             timer.Interval = 1000; // 1 second interval
             timer.Tick += Timer_Tick;
+
+            // Set progress bar maximums
+            xpProgressBar.Maximum = MAX_XP;
+            hpProgressBar.Maximum = MAX_HP;
+            lvlProgressBar.Maximum = MAX_LVL;
         }
 
         public void SetUser(User user)
@@ -39,9 +48,14 @@ namespace ClockinProject.Forms
             lbTimer.Text = user.PomodoroTime;
             lbNextCounterValue.Text = user.ShortBreakTime;
 
-            xpProgressBar.Value = Math.Max(xpProgressBar.Minimum, Math.Min(user.XP, xpProgressBar.Maximum));
-            lvlProgressBar.Value = Math.Max(lvlProgressBar.Minimum, Math.Min(user.Lvl, lvlProgressBar.Maximum));
-            hpProgressBar.Value = Math.Max(hpProgressBar.Minimum, Math.Min(user.HP, hpProgressBar.Maximum));
+            xpProgressBar.Value = Math.Max(xpProgressBar.Minimum, Math.Min(user.XP, MAX_XP));
+            lvlProgressBar.Value = Math.Max(lvlProgressBar.Minimum, Math.Min(user.Lvl, MAX_LVL));
+            hpProgressBar.Value = Math.Max(hpProgressBar.Minimum, Math.Min(user.HP, MAX_HP));
+
+            lXpValue.Text = user.XP.ToString();
+            lLvlValue.Text = user.Lvl.ToString();
+            lHpValue.Text = user.HP.ToString();
+
             _user = user;
         }
 
@@ -258,7 +272,7 @@ namespace ClockinProject.Forms
                 var routesList = new List<FocusRoute>();
                 routesList.Add(new FocusRoute { Id = 0, Name = "Select One" }); // Add empty item
                 routesList.AddRange(focusRoutes);
-                
+
                 cbxFocusRoute.DataSource = routesList;
                 cbxFocusRoute.DisplayMember = "Name";
                 cbxFocusRoute.ValueMember = "Id";
@@ -272,27 +286,24 @@ namespace ClockinProject.Forms
         private async void XpLabel_DoubleClick(object sender, EventArgs e)
         {
             Random random = new Random();
-            _user.XP = random.Next(xpProgressBar.Minimum, xpProgressBar.Maximum); // Set XP value randomly between 0 and 1000
+            _user.XP = random.Next(xpProgressBar.Minimum, MAX_XP);
             await _dbService.UpdateUser(_user);
-
             SetUser(_user);
         }
 
         private async void HpLabel_DoubleClick(object sender, EventArgs e)
         {
             Random random = new Random();
-            _user.HP = random.Next(hpProgressBar.Minimum, hpProgressBar.Maximum); // Set HP value randomly between 0 and 1000
+            _user.HP = random.Next(hpProgressBar.Minimum, MAX_HP);
             await _dbService.UpdateUser(_user);
-
             SetUser(_user);
         }
 
         private async void LvlLabel_DoubleClick(object sender, EventArgs e)
         {
             Random random = new Random();
-            _user.Lvl = random.Next(lvlProgressBar.Minimum, lvlProgressBar.Maximum); // Set lvl value randomly between 0 and 1000
+            _user.Lvl = random.Next(lvlProgressBar.Minimum, MAX_LVL);
             await _dbService.UpdateUser(_user);
-
             SetUser(_user);
         }
 
@@ -444,6 +455,11 @@ namespace ClockinProject.Forms
                 _logger.LogError(ex, "Error loading streak count");
                 lStreakCounter.Text = "0";
             }
+        }
+
+        private void hpProgressBar_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
