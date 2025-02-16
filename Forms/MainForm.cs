@@ -10,6 +10,9 @@ namespace ClockinProject.Forms
         private const int MAX_XP = 1000;
         private const int MAX_HP = 100;
         private const int MAX_LVL = 100;
+        private const float ZOOM_SCALE = 1.1f;
+        private const int PULSE_STEPS = 4;
+        private const int PULSE_DURATION = 25;
 
         private readonly LocalDbService _dbService;
         private readonly ILogger<MainForm> _logger;
@@ -22,6 +25,16 @@ namespace ClockinProject.Forms
         private ClockInProject.Models.Timer _currentTimer;
         private TimeSpan _currentTimeSpan;
         private PictureBox pbCharacterHack;
+        private System.Windows.Forms.Timer clickTimer;
+        private int healClickCount = 0;
+        private bool isHealing = false;
+        private Color originalBackColor;
+        private System.Windows.Forms.Timer flashTimer;
+        private System.Windows.Forms.Timer pulseTimer;
+        private bool isZoomedIn = false;
+        private Size originalSize;
+        private Point originalLocation;
+        private int currentPulseStep = 0;
 
         public MainForm(LocalDbService dbService, ILogger<MainForm> logger)
         {
@@ -32,6 +45,21 @@ namespace ClockinProject.Forms
             timer.Interval = 1000; // 1 second interval
             timer.Tick += Timer_Tick;
 
+            // Initialize click timer
+            clickTimer = new System.Windows.Forms.Timer();
+            clickTimer.Interval = 1000; // 1 second
+            clickTimer.Tick += ClickTimer_Tick;
+
+            // Initialize flash timer
+            flashTimer = new System.Windows.Forms.Timer();
+            flashTimer.Interval = PULSE_DURATION;
+            flashTimer.Tick += FlashTimer_Tick;
+
+            // Initialize pulse timer
+            pulseTimer = new System.Windows.Forms.Timer();
+            pulseTimer.Interval = PULSE_DURATION;
+            pulseTimer.Tick += PulseTimer_Tick;
+
             // Set progress bar maximums
             xpProgressBar.Maximum = MAX_XP;
             hpProgressBar.Maximum = MAX_HP;
@@ -39,6 +67,13 @@ namespace ClockinProject.Forms
 
             Control[] controls = pCharacter.Controls.Find("pbCharacter", false);
             pbCharacterHack = controls.OfType<PictureBox>().FirstOrDefault();
+
+            if (pbCharacterHack != null)
+            {
+                pbCharacterHack.Click += PbCharacter_Click;
+                originalSize = pbCharacterHack.Size;
+                originalLocation = pbCharacterHack.Location;
+            }
         }
 
         public void SetUser(User user)
@@ -98,6 +133,9 @@ namespace ClockinProject.Forms
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
+            clickTimer?.Dispose();
+            flashTimer?.Dispose();
+            pulseTimer?.Dispose();
             Application.Exit();
         }
 
@@ -566,6 +604,126 @@ namespace ClockinProject.Forms
             {
                 _logger.LogError(ex, "Error updating character image");
             }
+        }
+
+        private void PbCharacter_Click(object sender, EventArgs e)
+        {
+            if (_user.HP == 0)
+            {
+                if (!isHealing)
+                {
+                    // Start healing session
+                    isHealing = true;
+                    healClickCount = 0;
+                    clickTimer.Start();
+                }
+
+                healClickCount++;
+                ShowHealingEffect();
+            }
+        }
+
+        private void ShowHealingEffect()
+        {
+            if (pbCharacterHack != null)
+            {
+                originalBackColor = pbCharacterHack.BackColor;
+                pbCharacterHack.BackColor = Color.GreenYellow;
+                flashTimer.Start();
+
+                // Start pulse effect
+                if (!isZoomedIn)
+                {
+                    isZoomedIn = true;
+                    currentPulseStep = 0;
+                    AnimatePulse();
+                    pulseTimer.Start();
+                }
+            }
+        }
+
+        private void AnimatePulse()
+        {
+            float currentScale = 1.0f;
+            
+            // Calculate current scale based on animation step
+            if (currentPulseStep < PULSE_STEPS / 2)
+            {
+                // Zoom in phase
+                currentScale = 1.0f + (ZOOM_SCALE - 1.0f) * ((float)currentPulseStep / (PULSE_STEPS / 2));
+            }
+            else
+            {
+                // Zoom out phase
+                float progress = (float)(currentPulseStep - PULSE_STEPS / 2) / (PULSE_STEPS / 2);
+                currentScale = ZOOM_SCALE - (ZOOM_SCALE - 1.0f) * progress;
+            }
+
+            int widthIncrease = (int)(originalSize.Width * (currentScale - 1));
+            int heightIncrease = (int)(originalSize.Height * (currentScale - 1));
+
+            pbCharacterHack.Size = new Size(
+                (int)(originalSize.Width * currentScale),
+                (int)(originalSize.Height * currentScale)
+            );
+
+            pbCharacterHack.Location = new Point(
+                originalLocation.X - widthIncrease / 2,
+                originalLocation.Y - heightIncrease / 2
+            );
+        }
+
+        private void FlashTimer_Tick(object sender, EventArgs e)
+        {
+            flashTimer.Stop();
+            if (pbCharacterHack != null)
+            {
+                pbCharacterHack.BackColor = originalBackColor;
+            }
+        }
+
+        private void PulseTimer_Tick(object sender, EventArgs e)
+        {
+            currentPulseStep++;
+            
+            if (currentPulseStep >= PULSE_STEPS)
+            {
+                pulseTimer.Stop();
+                if (pbCharacterHack != null && isZoomedIn)
+                {
+                    // Reset to original size and position
+                    pbCharacterHack.Size = originalSize;
+                    pbCharacterHack.Location = originalLocation;
+                    isZoomedIn = false;
+                }
+            }
+            else
+            {
+                AnimatePulse();
+            }
+        }
+
+        private async void ClickTimer_Tick(object sender, EventArgs e)
+        {
+            clickTimer.Stop();
+            if (isHealing && healClickCount > 0)
+            {
+                // Apply healing based on click count
+                _user.HP = Math.Min(MAX_HP, healClickCount);
+                await _dbService.UpdateUser(_user);
+                SetUser(_user);
+
+                MessageBox.Show(
+                    $"You have been healed for {healClickCount} HP!",
+                    "Healed!",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+
+            // Reset healing state
+            isHealing = false;
+            healClickCount = 0;
         }
     }
 }
