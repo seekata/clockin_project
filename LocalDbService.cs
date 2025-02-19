@@ -235,5 +235,21 @@ namespace ClockInProject
             int multiplier = (int)Math.Min(Math.Pow(2, (streakCount - 1) / 5), 10);
             return baseXP * multiplier;
         }
+
+        public async Task<List<(DateTime Date, int Count)>> GetDailyPomodoroCount(int daysBack = 7)
+        {
+            var startDate = DateTime.Today.AddDays(-daysBack + 1);
+            var endDate = DateTime.Today.AddDays(1);
+            
+            var pomodoroSets = await _connection.Table<PomodoroSet>()
+                .Where(p => p.InsertedAt >= startDate && p.InsertedAt < endDate)
+                .ToListAsync();
+
+            return pomodoroSets
+                .GroupBy(p => p.InsertedAt.Date)
+                .Select(g => (Date: g.Key, Count: g.Count()))
+                .OrderBy(x => x.Date)
+                .ToList();
+        }
     }
 }
