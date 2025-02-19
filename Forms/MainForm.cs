@@ -80,25 +80,38 @@ namespace ClockinProject.Forms
 
         public void SetUser(User user)
         {
-            lbChrctrName.Text = user.Username;
-            lbTimer.Text = user.PomodoroTime;
-            lbNextCounterValue.Text = user.ShortBreakTime;
-
-            xpProgressBar.Value = Math.Max(xpProgressBar.Minimum, Math.Min(user.XP, MAX_XP));
-            lvlProgressBar.Value = Math.Max(lvlProgressBar.Minimum, Math.Min(user.Lvl, MAX_LVL));
-            hpProgressBar.Value = Math.Max(hpProgressBar.Minimum, Math.Min(user.HP, MAX_HP));
-
-            lXpValue.Text = $"{user.XP} / {MAX_XP}";
-            lLvlValue.Text = $"{user.Lvl} / {MAX_LVL}";
-            lHpValue.Text = $"{user.HP} / {MAX_HP}";
-            lDeathCounterValue.Text = user.DeathCount.ToString();
-
             _user = user;
+
+            UpdateUi();
+        }
+
+        private void UpdateUi()
+        {
+            lbChrctrName.Text = _user.Username;
+            if (!timer.Enabled)
+            {
+                lbTimer.Text = _user.PomodoroTime;
+                lbNextCounterValue.Text = _user.ShortBreakTime;
+            }
+
+            xpProgressBar.Value = Math.Max(xpProgressBar.Minimum, Math.Min(_user.XP, MAX_XP));
+            lvlProgressBar.Value = Math.Max(lvlProgressBar.Minimum, Math.Min(_user.Lvl, MAX_LVL));
+            hpProgressBar.Value = Math.Max(hpProgressBar.Minimum, Math.Min(_user.HP, MAX_HP));
+
+            lXpValue.Text = $"{_user.XP} / {MAX_XP}";
+            lLvlValue.Text = $"{_user.Lvl} / {MAX_LVL}";
+            lHpValue.Text = $"{_user.HP} / {MAX_HP}";
+            lDeathCounterValue.Text = _user.DeathCount.ToString();
 
             lDeadEyes.Visible = _user.HP == 0;
 
-            UpdateCharacterImage();
             ApplyBackgroundColors();
+            UpdateCharacterImage();
+            LoadFocusRoutes();
+            LoadTodaysTimers();
+            LoadTodaysPomodoroSets();
+            LoadWeeklyPomodoroSets();
+            LoadAndDisplayStreak();
         }
 
         private void ApplyBackgroundColors()
@@ -381,13 +394,7 @@ namespace ClockinProject.Forms
                     SetUser(_user);
                 }
 
-                ApplyBackgroundColors();
-                UpdateCharacterImage();
-                LoadFocusRoutes();
-                LoadTodaysTimers();
-                LoadTodaysPomodoroSets();
-                LoadWeeklyPomodoroSets();
-                await LoadAndDisplayStreak();
+                
             }
             catch (Exception ex)
             {
@@ -399,14 +406,33 @@ namespace ClockinProject.Forms
         {
             try
             {
+                // Store the currently selected focus route ID
+                var selectedId = ((FocusRoute)cbxFocusRoute.SelectedItem)?.Id ?? 0;
+
+                // Load and set up the new list
                 var focusRoutes = await _dbService.GetAllFocusRoutesOrderByName();
                 var routesList = new List<FocusRoute>();
-                routesList.Add(new FocusRoute { Id = 0, Name = "Select One" }); // Add empty item
+                routesList.Add(new FocusRoute { Id = 0, Name = "Select One" });
                 routesList.AddRange(focusRoutes);
 
+                // Update the combobox
                 cbxFocusRoute.DataSource = routesList;
                 cbxFocusRoute.DisplayMember = "Name";
                 cbxFocusRoute.ValueMember = "Id";
+
+                // Restore the previously selected item
+                if (selectedId != 0)
+                {
+                    var index = routesList.FindIndex(r => r.Id == selectedId);
+                    if (index != -1)
+                    {
+                        cbxFocusRoute.SelectedIndex = index;
+                    }
+                }
+                else
+                {
+                    cbxFocusRoute.SelectedIndex = 0;
+                }
             }
             catch (Exception ex)
             {
