@@ -536,17 +536,6 @@ namespace ClockinProject.Forms
                 _user.XP += xpEarned;
                 await _dbService.UpdateUser(_user);
                 SetUser(_user);
-
-                // Show XP earned notification
-                //if (xpEarned > 0)
-                //{
-                //    MessageBox.Show(
-                //        $"You earned {xpEarned} XP for completing {timerMinutes} minutes!",
-                //        "XP Earned!",
-                //        MessageBoxButtons.OK,
-                //        MessageBoxIcon.Information
-                //    );
-                //}
             }
 
             await _dbService.UpdateTimer(_currentTimer);
