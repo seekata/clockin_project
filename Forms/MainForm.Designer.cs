@@ -73,9 +73,9 @@
             lXpValue = new Label();
             lbChrctrName = new Label();
             pCharacter = new Panel();
+            lDeadEyes = new Label();
             label7 = new Label();
             label6 = new Label();
-            lDeadEyes = new Label();
             pbCharacter = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pbCharacter).BeginInit();
             reportBox.SuspendLayout();
@@ -152,7 +152,6 @@
             hpProgressBar.Name = "hpProgressBar";
             hpProgressBar.Size = new Size(214, 9);
             hpProgressBar.TabIndex = 8;
-            hpProgressBar.Click += hpProgressBar_Click;
             // 
             // xpProgressBar
             // 
@@ -594,6 +593,18 @@
             pCharacter.TabIndex = 26;
             pCharacter.Tag = "BackgroundLight";
             // 
+            // lDeadEyes
+            // 
+            lDeadEyes.BackColor = Color.FromArgb(250, 193, 155);
+            lDeadEyes.Font = new Font("Silkscreen", 32F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lDeadEyes.Location = new Point(95, 174);
+            lDeadEyes.Name = "lDeadEyes";
+            lDeadEyes.Size = new Size(110, 47);
+            lDeadEyes.TabIndex = 35;
+            lDeadEyes.Text = "XX";
+            lDeadEyes.TextAlign = ContentAlignment.TopRight;
+            lDeadEyes.Visible = false;
+            // 
             // label7
             // 
             label7.BackColor = Color.Transparent;
@@ -615,18 +626,6 @@
             label6.TabIndex = 33;
             label6.Text = "ClockIn";
             label6.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // lDeadEyes
-            // 
-            lDeadEyes.BackColor = Color.FromArgb(250, 193, 155);
-            lDeadEyes.Font = new Font("Silkscreen", 32F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lDeadEyes.Location = new Point(95, 174);
-            lDeadEyes.Name = "lDeadEyes";
-            lDeadEyes.Size = new Size(110, 47);
-            lDeadEyes.TabIndex = 35;
-            lDeadEyes.Text = "XX";
-            lDeadEyes.TextAlign = ContentAlignment.TopRight;
-            lDeadEyes.Visible = false;
             // 
             // MainForm
             // 

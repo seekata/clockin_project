@@ -636,11 +636,6 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void hpProgressBar_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void UpdateCharacterImage()
         {
             try
@@ -650,7 +645,7 @@ namespace ClockinProject.Forms
 
                 // Get the image using ResourceManager
                 var resourceManager = ClockInProject.Properties.Resources.ResourceManager;
-                var image = (System.Drawing.Image)resourceManager.GetObject(resourceName);
+                var image = (Image)resourceManager.GetObject(resourceName);
 
                 if (image != null)
                 {
