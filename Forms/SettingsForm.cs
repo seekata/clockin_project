@@ -130,7 +130,7 @@ namespace ClockinProject.Forms
             // Set and enable/disable hair options based on level >= 15
             foreach (RadioButton rb in pHairOptions.Controls.OfType<RadioButton>())
             {
-                rb.Enabled = _user.Lvl >= 15;
+                rb.Enabled = Gamification.IsHairEnabled(_user.Lvl);
                 if (rb.Tag.ToString() == _user.Hair)
                 {
                     rb.Checked = true;
@@ -141,7 +141,7 @@ namespace ClockinProject.Forms
             // Set and enable/disable shirt options based on level >= 10
             foreach (RadioButton rb in pShirtOptions.Controls.OfType<RadioButton>())
             {
-                rb.Enabled = _user.Lvl >= 10;
+                rb.Enabled = Gamification.IsShirtEnabled(_user.Lvl);
                 if (rb.Tag.ToString() == _user.Shirt)
                 {
                     rb.Checked = true;
@@ -152,7 +152,7 @@ namespace ClockinProject.Forms
             // Set and enable/disable background options based on level >= 5
             foreach (RadioButton rb in pBackgroundOptions.Controls.OfType<RadioButton>())
             {
-                rb.Enabled = _user.Lvl >= 5;
+                rb.Enabled = Gamification.IsBackgroundEnabled(_user.Lvl);
                 if (rb.Tag.ToString() == _user.BackgroundColor)
                 {
                     rb.Checked = true;

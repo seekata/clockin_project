@@ -826,7 +826,12 @@ namespace ClockinProject.Forms
                 _dbService.UpdateUser(_user);
                 UpdateUi();
 
-                showSpeech("You have unlocked new customization options!");
+                // Check if user reached a customization level
+                if (Gamification.HasReachedCustomizationLevel(_user.Lvl))
+                {
+                    string customization = Gamification.GetReachedCustomization(_user.Lvl);
+                    showSpeech($"Congratulations! You've unlocked {customization} customization!");
+                }
             }
         }
 
@@ -839,6 +844,7 @@ namespace ClockinProject.Forms
         {
             lbNotification.Text = text; 
             gbSpeech.Visible = true;
+            gbSpeech.Location = new Point(240, 120);
         }
     }
 }

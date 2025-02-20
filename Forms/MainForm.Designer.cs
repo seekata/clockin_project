@@ -83,8 +83,8 @@
             label7 = new Label();
             label6 = new Label();
             gbSpeech = new GroupBox();
-            lbNotification = new Label();
             btnCloseSpeech = new Button();
+            lbNotification = new Label();
             pbCharacter = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pbCharacter).BeginInit();
             reportBox.SuspendLayout();
@@ -390,7 +390,6 @@
             lbTimer.Size = new Size(418, 105);
             lbTimer.TabIndex = 17;
             lbTimer.Text = "00:05";
-            lbTimer.Click += BtnSettings_Click;
             // 
             // lbNextCounterName
             // 
@@ -708,13 +707,24 @@
             gbSpeech.Controls.Add(btnCloseSpeech);
             gbSpeech.Controls.Add(lbNotification);
             gbSpeech.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
-            gbSpeech.Location = new Point(245, 65);
+            gbSpeech.Location = new Point(1133, 250);
             gbSpeech.Name = "gbSpeech";
             gbSpeech.Size = new Size(525, 106);
             gbSpeech.TabIndex = 27;
             gbSpeech.TabStop = false;
             gbSpeech.Text = "Hey!";
             gbSpeech.Visible = false;
+            // 
+            // btnCloseSpeech
+            // 
+            btnCloseSpeech.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCloseSpeech.Location = new Point(449, 71);
+            btnCloseSpeech.Name = "btnCloseSpeech";
+            btnCloseSpeech.Size = new Size(70, 29);
+            btnCloseSpeech.TabIndex = 34;
+            btnCloseSpeech.Text = "close";
+            btnCloseSpeech.UseVisualStyleBackColor = true;
+            btnCloseSpeech.Click += btnCloseSpeech_Click;
             // 
             // lbNotification
             // 
@@ -729,17 +739,6 @@
             lbNotification.TabIndex = 33;
             lbNotification.Text = "character name";
             lbNotification.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // btnCloseSpeech
-            // 
-            btnCloseSpeech.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCloseSpeech.Location = new Point(449, 71);
-            btnCloseSpeech.Name = "btnCloseSpeech";
-            btnCloseSpeech.Size = new Size(70, 29);
-            btnCloseSpeech.TabIndex = 34;
-            btnCloseSpeech.Text = "close";
-            btnCloseSpeech.UseVisualStyleBackColor = true;
-            btnCloseSpeech.Click += btnCloseSpeech_Click;
             // 
             // MainForm
             // 
