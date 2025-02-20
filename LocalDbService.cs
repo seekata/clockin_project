@@ -1,6 +1,7 @@
 ﻿using ClockInProject.Models;
 using SQLite;
 using SQLiteNetExtensionsAsync.Extensions;
+using System.Linq;
 
 namespace ClockInProject
 {
@@ -241,15 +242,84 @@ namespace ClockInProject
             var startDate = DateTime.Today.AddDays(-daysBack + 1);
             var endDate = DateTime.Today.AddDays(1);
             
+            return await GetPomodoroCountByDateRange(startDate, endDate);
+            // Get all pomodoro sets for the date range
             var pomodoroSets = await _connection.Table<PomodoroSet>()
                 .Where(p => p.InsertedAt >= startDate && p.InsertedAt < endDate)
                 .ToListAsync();
 
-            return pomodoroSets
-                .GroupBy(p => p.InsertedAt.Date)
-                .Select(g => (Date: g.Key, Count: g.Count()))
+            // Create a list of all dates in the range
+            var allDates = Enumerable.Range(0, daysBack)
+                .Select(offset => DateTime.Today.AddDays(-offset))
+                .OrderBy(date => date);
+
+            // Join the dates with pomodoro counts, defaulting to 0 for days with no sets
+            return allDates
+                .GroupJoin(
+                    pomodoroSets,
+                    date => date.Date,
+                    pomodoro => pomodoro.InsertedAt.Date,
+                    (date, pomodoros) => (Date: date, Count: pomodoros.Count())
+                )
                 .OrderBy(x => x.Date)
                 .ToList();
+        }
+
+        public async Task<List<(DateTime Date, int Count)>> GetPomodoroMonthlyCountByDay(DateTime date)
+        {
+            var startDate = new DateTime(date.Year, date.Month, 1);
+            var endDate = startDate.AddMonths(1);
+
+            return await GetPomodoroCountByDateRange(startDate, endDate);
+        }
+        public async Task<List<(DateTime Date, int Count)>> GetPomodoroCountByDateRange(DateTime startDate, DateTime endDate)
+        {
+            // Calculate the number of days in the range
+            int daysInRange = (int)(endDate - startDate).TotalDays + 1;
+
+            // Get all pomodoro sets for the date range
+            var pomodoroSets = await _connection.Table<PomodoroSet>()
+                .Where(p => p.InsertedAt >= startDate && p.InsertedAt < endDate)
+                .ToListAsync();
+
+            // Create a list of all dates in the range
+            var allDates = Enumerable.Range(0, daysInRange)
+                .Select(offset => endDate.AddDays(-offset))
+                .OrderBy(date => date);
+
+            // Join the dates with pomodoro counts, defaulting to 0 for days with no sets
+            return allDates
+                .GroupJoin(
+                    pomodoroSets,
+                    date => date.Date,
+                    pomodoro => pomodoro.InsertedAt.Date,
+                    (date, pomodoros) => (Date: date, Count: pomodoros.Count())
+                )
+                .OrderBy(x => x.Date)
+                .ToList();
+        }
+
+        public async Task<(DateTime First, DateTime Last)> GetPomodoroSetDateRange()
+        {
+            try
+            {
+                var firstDay = await _connection.Table<PomodoroSet>()
+                    .OrderBy(p => p.InsertedAt)
+                    .FirstOrDefaultAsync();
+
+                var lastDay = await _connection.Table<PomodoroSet>()
+                    .OrderByDescending(p => p.InsertedAt)
+                    .FirstOrDefaultAsync();
+
+                return (
+                    First: firstDay?.InsertedAt.Date ?? DateTime.Today,
+                    Last: lastDay?.InsertedAt.Date ?? DateTime.Today
+                );
+            }
+            catch (Exception)
+            {
+                return (DateTime.Today, DateTime.Today);
+            }
         }
     }
 }

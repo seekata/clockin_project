@@ -14,7 +14,13 @@ namespace ClockInProject.Forms
         {
             InitializeComponent();
             _DbService = dbService;
-            PomodoroChart();
+            
+            // dtpickerMonthly.Format = DateTimePickerFormat.Custom;
+            // dtpickerMonthly.CustomFormat = "yyyy MMMM";
+            // dtpickerMonthly.ShowUpDown = true;
+
+            InitializeDateRange();
+            PomodoroChart(DateTime.Now);
         }
 
         public void SetUser(User user)
@@ -22,11 +28,12 @@ namespace ClockInProject.Forms
             _user = user;
         }
 
-        private async void PomodoroChart()
+        private async void PomodoroChart(DateTime date)
         {
             try
             {
-                var dailyData = await _DbService.GetDailyPomodoroCount(1400);
+                // var dailyData = await _DbService.GetDailyPomodoroCount(31);
+                var dailyData = await _DbService.GetPomodoroMonthlyCountByDay(date);
 
                 var pomodoroSeries = new ColumnSeries
                 {
@@ -119,6 +126,37 @@ namespace ClockInProject.Forms
                     LabelFormatter = value => value.ToString("N0")
                 }
             };
+        }
+
+        private void dtpickerMonthly_ValueChanged(object sender, EventArgs e)
+        {
+            PomodoroChart(dtpickerMonthly.Value);
+        }
+
+        private async void InitializeDateRange()
+        {
+            try
+            {
+                var (firstDate, lastDate) = await _DbService.GetPomodoroSetDateRange();
+                
+                //// Set to first day of the month for both dates
+                //dtpickerMonthly.MinDate = new DateTime(firstDate.Year, firstDate.Month, 1);
+                //dtpickerMonthly.MaxDate = new DateTime(lastDate.Year, lastDate.Month, 1);
+                
+                //// Set current value to the most recent month
+                //dtpickerMonthly.Value = new DateTime(lastDate.Year, lastDate.Month, 1);
+
+                // Set to first day of the month for both dates
+                dtpickerMonthly.MinDate = firstDate;
+                dtpickerMonthly.MaxDate = lastDate;
+
+                // Set current value to the most recent month
+                dtpickerMonthly.Value = lastDate;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error setting date range: {ex.Message}");
+            }
         }
     }
 }

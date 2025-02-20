@@ -57,7 +57,6 @@
             lbTimer = new Label();
             lbNextCounterName = new Label();
             lbNextCounterValue = new Label();
-            btnRestart = new Button();
             timeToBox = new GroupBox();
             label2 = new Label();
             lbLapCounter = new Label();
@@ -398,17 +397,6 @@
             lbNextCounterValue.TabIndex = 19;
             lbNextCounterValue.Text = "5:00";
             // 
-            // btnRestart
-            // 
-            btnRestart.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnRestart.Location = new Point(98, 452);
-            btnRestart.Name = "btnRestart";
-            btnRestart.Size = new Size(38, 29);
-            btnRestart.TabIndex = 20;
-            btnRestart.Text = "re";
-            btnRestart.UseVisualStyleBackColor = true;
-            btnRestart.Click += RepeatButton_Click;
-            // 
             // timeToBox
             // 
             timeToBox.BackColor = Color.Transparent;
@@ -422,7 +410,6 @@
             timeToBox.Controls.Add(btnStartStop);
             timeToBox.Controls.Add(lbNextCounterValue);
             timeToBox.Controls.Add(lbNextCounterName);
-            timeToBox.Controls.Add(btnRestart);
             timeToBox.Controls.Add(lbTimer);
             timeToBox.Controls.Add(startButton);
             timeToBox.Font = new Font("Silkscreen", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -431,7 +418,7 @@
             timeToBox.Size = new Size(510, 580);
             timeToBox.TabIndex = 21;
             timeToBox.TabStop = false;
-            timeToBox.Text = "Time to Lock In";
+            timeToBox.Text = " ";
             // 
             // label2
             // 
@@ -484,11 +471,11 @@
             // btnTimeAdd
             // 
             btnTimeAdd.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnTimeAdd.Location = new Point(360, 452);
+            btnTimeAdd.Location = new Point(294, 443);
             btnTimeAdd.Name = "btnTimeAdd";
-            btnTimeAdd.Size = new Size(41, 29);
+            btnTimeAdd.Size = new Size(45, 29);
             btnTimeAdd.TabIndex = 27;
-            btnTimeAdd.Text = "+";
+            btnTimeAdd.Text = "+5";
             btnTimeAdd.UseVisualStyleBackColor = true;
             btnTimeAdd.Click += BtnTimeAdd_Click;
             // 
@@ -506,7 +493,7 @@
             // btnStartStop
             // 
             btnStartStop.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnStartStop.Location = new Point(202, 452);
+            btnStartStop.Location = new Point(177, 443);
             btnStartStop.Name = "btnStartStop";
             btnStartStop.Size = new Size(94, 29);
             btnStartStop.TabIndex = 21;
@@ -683,7 +670,6 @@
         private GroupBox groupBox3;
         private Button startButton;
         private GroupBox reportBox;
-        private Button btnRestart;
         private GroupBox timeToBox;
         private Button btnSettings;
         private GroupBox groupBox4;
