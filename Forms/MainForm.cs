@@ -539,17 +539,16 @@ namespace ClockinProject.Forms
             _currentTimer.FinishedAt = DateTime.Now;
             _currentTimer.State = "finished";
 
-            // Calculate and award the user XP based on _timer duration
-            int xpEarned = XP_PER_MINUTE * _currentTimer.Seconds / 60;
+            // Get current streak and calculate XP with bonus
+            var earlierLvl = _user.Lvl;
+            var streak = int.Parse(lStreakCounter.Text);
+            int xpEarned = Gamification.CalculateTimerXP(_currentTimer.Seconds, streak);
+            _user = Gamification.UpdateUserXP(_user, xpEarned);
 
-            if (_user.XP + xpEarned <= MAX_XP)
-            {
-                _user.XP += xpEarned;
-                await _dbService.UpdateUser(_user);
-                SetUser(_user);
-            }
-
+            await _dbService.UpdateUser(_user);
             await _dbService.UpdateTimer(_currentTimer);
+            MaybeShowReachedCustomizationLevel(earlierLvl);
+            SetUser(_user);
             LoadTodaysTimers();
         }
         private async void LoadTodaysTimers()
@@ -822,16 +821,22 @@ namespace ClockinProject.Forms
         {
             if (_user.Lvl != (int)nudLvl.Value)
             {
+                var earlierLvl = _user.Lvl;
                 _user.Lvl = (int)nudLvl.Value;
                 _dbService.UpdateUser(_user);
                 UpdateUi();
 
                 // Check if user reached a customization level
-                if (Gamification.HasReachedCustomizationLevel(_user.Lvl))
-                {
-                    string customization = Gamification.GetReachedCustomization(_user.Lvl);
-                    showSpeech($"Congratulations! You've unlocked {customization} customization!");
-                }
+                MaybeShowReachedCustomizationLevel(earlierLvl);
+            }
+        }
+
+        private void MaybeShowReachedCustomizationLevel(int earlierLvl)
+        {
+            if (earlierLvl < _user.Lvl && Gamification.HasReachedCustomizationLevel(_user.Lvl))
+            {
+                string customization = Gamification.GetReachedCustomization(_user.Lvl);
+                showSpeech($"Congratulations! You've unlocked {customization} customization!");
             }
         }
 
