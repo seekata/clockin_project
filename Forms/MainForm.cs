@@ -334,7 +334,7 @@ namespace ClockinProject.Forms
                 if (selectedFocusRoute == null || selectedFocusRoute.Id == 0)
                 {
                     MessageBox.Show(
-                        "Please select a focus route before starting the _timer.",
+                        "Please select a focus route before starting the timer.",
                         "Focus Route Required",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning
@@ -528,7 +528,7 @@ namespace ClockinProject.Forms
             _currentTimer.FinishedAt = DateTime.Now;
             _currentTimer.State = "finished";
 
-            // Calculate and award XP based on _timer duration
+            // Calculate and award the user XP based on _timer duration
             int xpEarned = XP_PER_MINUTE * _currentTimer.Seconds / 60;
 
             if (_user.XP + xpEarned <= MAX_XP)

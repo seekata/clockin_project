@@ -242,7 +242,6 @@ namespace ClockInProject
             var startDate = DateTime.Today.AddDays(-daysBack + 1);
             var endDate = DateTime.Today.AddDays(1);
             
-            return await GetPomodoroCountByDateRange(startDate, endDate);
             // Get all pomodoro sets for the date range
             var pomodoroSets = await _connection.Table<PomodoroSet>()
                 .Where(p => p.InsertedAt >= startDate && p.InsertedAt < endDate)
@@ -320,6 +319,41 @@ namespace ClockInProject
             {
                 return (DateTime.Today, DateTime.Today);
             }
+        }
+
+        public async Task<List<(string RouteName, int Count)>> GetPomodoroCountByFocusRoute()
+        {
+            var query = @"
+                WITH RouteStats AS (
+                    SELECT 
+                        fr.name as RouteName,
+                        COUNT(ps.id) as Count,
+                        CAST(COUNT(ps.id) AS FLOAT) / CAST((SELECT COUNT(*) FROM pomodoro_sets) AS FLOAT) as Percentage
+                    FROM focus_routes fr
+                    LEFT JOIN pomodoro_sets ps ON fr.id = ps.focus_route_id
+                    GROUP BY fr.id, fr.name
+                )
+                SELECT 
+                    CASE 
+                        WHEN Percentage >= 0.05 THEN RouteName 
+                        ELSE 'Other'
+                    END as RouteName,
+                    SUM(Count) as Count
+                FROM RouteStats
+                GROUP BY 
+                    CASE 
+                        WHEN Percentage >= 0.05 THEN RouteName 
+                        ELSE 'Other'
+                    END
+                ORDER BY 
+                    CASE 
+                        WHEN RouteName = 'Other' THEN 1 
+                        ELSE 0 
+                    END,
+                    Count DESC";
+
+            var result = await _connection.QueryAsync<(string RouteName, int Count)>(query);
+            return result.ToList();
         }
     }
 }

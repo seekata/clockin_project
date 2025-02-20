@@ -33,8 +33,10 @@
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             tabPage2 = new TabPage();
+            pieChartFocusRoutes = new LiveCharts.WinForms.PieChart();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
+            tabPage2.SuspendLayout();
             SuspendLayout();
             // 
             // cartesianChart1
@@ -80,6 +82,7 @@
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(pieChartFocusRoutes);
             tabPage2.Location = new Point(4, 29);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
@@ -87,6 +90,15 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "tabPage2";
             tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // pieChartFocusRoutes
+            // 
+            pieChartFocusRoutes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pieChartFocusRoutes.Location = new Point(133, 6);
+            pieChartFocusRoutes.Name = "pieChartFocusRoutes";
+            pieChartFocusRoutes.Size = new Size(682, 404);
+            pieChartFocusRoutes.TabIndex = 0;
+            pieChartFocusRoutes.Text = "pieChart1";
             // 
             // ReportsForm
             // 
@@ -99,6 +111,7 @@
             Text = "ReportsForm";
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
+            tabPage2.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -109,5 +122,6 @@
         private TabControl tabControl1;
         private TabPage tabPage1;
         private TabPage tabPage2;
+        private LiveCharts.WinForms.PieChart pieChartFocusRoutes;
     }
 }

@@ -15,12 +15,13 @@ namespace ClockInProject.Forms
             InitializeComponent();
             _DbService = dbService;
             
-            // dtpickerMonthly.Format = DateTimePickerFormat.Custom;
-            // dtpickerMonthly.CustomFormat = "yyyy MMMM";
-            // dtpickerMonthly.ShowUpDown = true;
+            dtpickerMonthly.Format = DateTimePickerFormat.Custom;
+            dtpickerMonthly.CustomFormat = "yyyy MMMM";
+            dtpickerMonthly.ShowUpDown = true;
 
             InitializeDateRange();
             PomodoroChart(DateTime.Now);
+            LoadPieChartFocusRoutes();
         }
 
         public void SetUser(User user)
@@ -156,6 +157,34 @@ namespace ClockInProject.Forms
             catch (Exception ex)
             {
                 MessageBox.Show($"Error setting date range: {ex.Message}");
+            }
+        }
+
+        private async void LoadPieChartFocusRoutes()
+        {
+            try
+            {
+                var routeData = await _DbService.GetPomodoroCountByFocusRoute();
+
+                pieChartFocusRoutes.Series = new SeriesCollection();
+                
+                foreach (var route in routeData)
+                {
+                    pieChartFocusRoutes.Series.Add(new PieSeries
+                    {
+                        Title = route.RouteName,
+                        Values = new ChartValues<double> { route.Count },
+                        DataLabels = true,
+                        LabelPoint = point => $"{route.RouteName}: {point.Y} ({point.Participation:P1})"
+                    });
+                }
+
+                // Configure legend
+                pieChartFocusRoutes.LegendLocation = LegendLocation.Right;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading focus route chart: {ex.Message}");
             }
         }
     }
