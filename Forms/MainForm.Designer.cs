@@ -75,6 +75,7 @@
             lDeadEyes = new Label();
             label7 = new Label();
             label6 = new Label();
+            gbDevbox = new GroupBox();
             pbCharacter = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pbCharacter).BeginInit();
             reportBox.SuspendLayout();
@@ -400,6 +401,7 @@
             // timeToBox
             // 
             timeToBox.BackColor = Color.Transparent;
+            timeToBox.Controls.Add(gbDevbox);
             timeToBox.Controls.Add(label2);
             timeToBox.Controls.Add(lbLapCounter);
             timeToBox.Controls.Add(lbLap);
@@ -614,6 +616,15 @@
             label6.Text = "ClockIn";
             label6.TextAlign = ContentAlignment.TopCenter;
             // 
+            // gbDevbox
+            // 
+            gbDevbox.Location = new Point(6, 478);
+            gbDevbox.Name = "gbDevbox";
+            gbDevbox.Size = new Size(498, 96);
+            gbDevbox.TabIndex = 36;
+            gbDevbox.TabStop = false;
+            gbDevbox.Text = "Devbox";
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -661,7 +672,6 @@
         private Button btnStartStop;
         private PictureBox pbCharacter;
         private GroupBox groupBox1;
-        private Button btnTimeAdd;
         private Label lLvlValue;
         private Label lbNextCounterName;
         private Label lbNextCounterValue;
@@ -703,5 +713,7 @@
         private Label lCharts;
         public Label label7;
         public Label lDeadEyes;
+        private Button btnTimeAdd;
+        private GroupBox gbDevbox;
     }
 }

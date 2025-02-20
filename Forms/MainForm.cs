@@ -112,6 +112,12 @@ namespace ClockinProject.Forms
             LoadTodaysPomodoroSets();
             LoadWeeklyPomodoroSets();
             LoadAndDisplayStreak();
+            MaybeShowDevilControls();
+        }
+
+        private void MaybeShowDevilControls()
+        {
+            gbDevbox.Visible = _user.Username.ToLower() == "d3v1l";
         }
 
         private void ApplyBackgroundColors()
@@ -778,6 +784,19 @@ namespace ClockinProject.Forms
 
             reportsForm.StartPosition = FormStartPosition.CenterScreen; // Set the start position to center of the screen
             reportsForm.ShowDialog(); // Change from Show() to ShowDialog() to open as a modal
+        }
+        //for testing purposes - see if costumization functions unlock at the correct level
+        private async void SetUserLevel()
+        {
+            try
+            {
+                _user.Lvl = 5; 
+                await _dbService.UpdateUser(_user);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error setting user level");
+            }
         }
     }
 }
