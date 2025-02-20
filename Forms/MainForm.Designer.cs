@@ -82,6 +82,9 @@
             lDeadEyes = new Label();
             label7 = new Label();
             label6 = new Label();
+            gbSpeech = new GroupBox();
+            lbNotification = new Label();
+            btnCloseSpeech = new Button();
             pbCharacter = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pbCharacter).BeginInit();
             reportBox.SuspendLayout();
@@ -98,6 +101,7 @@
             ((System.ComponentModel.ISupportInitialize)nudXp).BeginInit();
             groupBox4.SuspendLayout();
             pCharacter.SuspendLayout();
+            gbSpeech.SuspendLayout();
             SuspendLayout();
             // 
             // pbCharacter
@@ -698,12 +702,52 @@
             label6.Text = "ClockIn";
             label6.TextAlign = ContentAlignment.TopCenter;
             // 
+            // gbSpeech
+            // 
+            gbSpeech.BackColor = Color.SeaShell;
+            gbSpeech.Controls.Add(btnCloseSpeech);
+            gbSpeech.Controls.Add(lbNotification);
+            gbSpeech.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
+            gbSpeech.Location = new Point(245, 65);
+            gbSpeech.Name = "gbSpeech";
+            gbSpeech.Size = new Size(525, 106);
+            gbSpeech.TabIndex = 27;
+            gbSpeech.TabStop = false;
+            gbSpeech.Text = "Hey!";
+            gbSpeech.Visible = false;
+            // 
+            // lbNotification
+            // 
+            lbNotification.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lbNotification.AutoSize = true;
+            lbNotification.Font = new Font("Silkscreen", 15F, FontStyle.Bold);
+            lbNotification.Location = new Point(17, 24);
+            lbNotification.MaximumSize = new Size(485, 50);
+            lbNotification.MinimumSize = new Size(485, 50);
+            lbNotification.Name = "lbNotification";
+            lbNotification.Size = new Size(485, 50);
+            lbNotification.TabIndex = 33;
+            lbNotification.Text = "character name";
+            lbNotification.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // btnCloseSpeech
+            // 
+            btnCloseSpeech.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCloseSpeech.Location = new Point(449, 71);
+            btnCloseSpeech.Name = "btnCloseSpeech";
+            btnCloseSpeech.Size = new Size(70, 29);
+            btnCloseSpeech.TabIndex = 34;
+            btnCloseSpeech.Text = "close";
+            btnCloseSpeech.UseVisualStyleBackColor = true;
+            btnCloseSpeech.Click += btnCloseSpeech_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Tan;
             ClientSize = new Size(1154, 612);
+            Controls.Add(gbSpeech);
             Controls.Add(pCharacter);
             Controls.Add(groupBox4);
             Controls.Add(reportBox);
@@ -736,6 +780,8 @@
             groupBox4.ResumeLayout(false);
             groupBox4.PerformLayout();
             pCharacter.ResumeLayout(false);
+            gbSpeech.ResumeLayout(false);
+            gbSpeech.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -799,5 +845,8 @@
         private NumericUpDown nudLvl;
         private NumericUpDown nudHp;
         private NumericUpDown nudXp;
+        private GroupBox gbSpeech;
+        public Label lbNotification;
+        private Button btnCloseSpeech;
     }
 }

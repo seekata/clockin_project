@@ -3,6 +3,7 @@ using ClockInProject.Forms;
 using ClockInProject.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using System.Windows.Forms;
 
 namespace ClockinProject.Forms
 {
@@ -819,9 +820,25 @@ namespace ClockinProject.Forms
 
         private void nudLvl_ValueChanged(object sender, EventArgs e)
         {
-            _user.Lvl = (int)nudLvl.Value;
-            _dbService.UpdateUser(_user);
-            UpdateUi(); 
+            if (_user.Lvl != (int)nudLvl.Value)
+            {
+                _user.Lvl = (int)nudLvl.Value;
+                _dbService.UpdateUser(_user);
+                UpdateUi();
+
+                showSpeech("You have unlocked new customization options!");
+            }
+        }
+
+        private void btnCloseSpeech_Click(object sender, EventArgs e)
+        {
+            gbSpeech.Visible = false;
+        }
+
+        private void showSpeech(String text)
+        {
+            lbNotification.Text = text; 
+            gbSpeech.Visible = true;
         }
     }
 }

@@ -127,33 +127,36 @@ namespace ClockinProject.Forms
             tbxLongBreakSet.Text = _user.LongBreakTime;
             tbChrctrName.Text = _user.Username;
 
-            // Set the correct radio button based on user's hair color
+            // Set and enable/disable hair options based on level >= 15
             foreach (RadioButton rb in pHairOptions.Controls.OfType<RadioButton>())
             {
+                rb.Enabled = _user.Lvl >= 15;
                 if (rb.Tag.ToString() == _user.Hair)
                 {
                     rb.Checked = true;
-                    break;
+                    // break;
                 }
             }
 
-            // Set the correct radio button based on user's shirt color
+            // Set and enable/disable shirt options based on level >= 10
             foreach (RadioButton rb in pShirtOptions.Controls.OfType<RadioButton>())
             {
+                rb.Enabled = _user.Lvl >= 10;
                 if (rb.Tag.ToString() == _user.Shirt)
                 {
                     rb.Checked = true;
-                    break;
+                    // break;
                 }
             }
 
-            // Set the correct radio button based on user's background color
+            // Set and enable/disable background options based on level >= 5
             foreach (RadioButton rb in pBackgroundOptions.Controls.OfType<RadioButton>())
             {
+                rb.Enabled = _user.Lvl >= 5;
                 if (rb.Tag.ToString() == _user.BackgroundColor)
                 {
                     rb.Checked = true;
-                    break;
+                    // break;
                 }
             }
         }
