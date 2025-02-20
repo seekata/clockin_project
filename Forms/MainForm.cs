@@ -103,6 +103,10 @@ namespace ClockinProject.Forms
             lHpValue.Text = $"{_user.HP} / {MAX_HP}";
             lDeathCounterValue.Text = _user.DeathCount.ToString();
 
+            nudXp.Value = _user.XP;
+            nudLvl.Value = _user.Lvl;
+            nudHp.Value = _user.HP;
+
             lDeadEyes.Visible = _user.HP == 0;
 
             ApplyBackgroundColors();
@@ -400,7 +404,7 @@ namespace ClockinProject.Forms
                     SetUser(_user);
                 }
 
-                
+
             }
             catch (Exception ex)
             {
@@ -790,13 +794,34 @@ namespace ClockinProject.Forms
         {
             try
             {
-                _user.Lvl = 5; 
+                _user.Lvl = 5;
                 await _dbService.UpdateUser(_user);
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error setting user level");
             }
+        }
+
+        private void nudXp_ValueChanged(object sender, EventArgs e)
+        {
+            _user.XP = (int)nudXp.Value;
+            _dbService.UpdateUser(_user);
+            UpdateUi();
+        }
+
+        private void nudHp_ValueChanged(object sender, EventArgs e)
+        {
+            _user.HP = (int)nudHp.Value;
+            _dbService.UpdateUser(_user);
+            UpdateUi();
+        }
+
+        private void nudLvl_ValueChanged(object sender, EventArgs e)
+        {
+            _user.Lvl = (int)nudLvl.Value;
+            _dbService.UpdateUser(_user);
+            UpdateUi(); 
         }
     }
 }

@@ -58,6 +58,13 @@
             lbNextCounterName = new Label();
             lbNextCounterValue = new Label();
             timeToBox = new GroupBox();
+            gbDevbox = new GroupBox();
+            nudLvl = new NumericUpDown();
+            nudHp = new NumericUpDown();
+            nudXp = new NumericUpDown();
+            label9 = new Label();
+            label11 = new Label();
+            label10 = new Label();
             label2 = new Label();
             lbLapCounter = new Label();
             lbLap = new Label();
@@ -75,7 +82,6 @@
             lDeadEyes = new Label();
             label7 = new Label();
             label6 = new Label();
-            gbDevbox = new GroupBox();
             pbCharacter = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pbCharacter).BeginInit();
             reportBox.SuspendLayout();
@@ -86,6 +92,10 @@
             Sets.SuspendLayout();
             Timers.SuspendLayout();
             timeToBox.SuspendLayout();
+            gbDevbox.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudLvl).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudHp).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudXp).BeginInit();
             groupBox4.SuspendLayout();
             pCharacter.SuspendLayout();
             SuspendLayout();
@@ -422,6 +432,78 @@
             timeToBox.TabStop = false;
             timeToBox.Text = " ";
             // 
+            // gbDevbox
+            // 
+            gbDevbox.Controls.Add(nudLvl);
+            gbDevbox.Controls.Add(nudHp);
+            gbDevbox.Controls.Add(nudXp);
+            gbDevbox.Controls.Add(label9);
+            gbDevbox.Controls.Add(label11);
+            gbDevbox.Controls.Add(label10);
+            gbDevbox.Location = new Point(6, 478);
+            gbDevbox.Name = "gbDevbox";
+            gbDevbox.Size = new Size(498, 96);
+            gbDevbox.TabIndex = 36;
+            gbDevbox.TabStop = false;
+            gbDevbox.Text = "Devbox";
+            // 
+            // nudLvl
+            // 
+            nudLvl.Location = new Point(367, 43);
+            nudLvl.Name = "nudLvl";
+            nudLvl.Size = new Size(91, 22);
+            nudLvl.TabIndex = 42;
+            nudLvl.ValueChanged += nudLvl_ValueChanged;
+            // 
+            // nudHp
+            // 
+            nudHp.Location = new Point(212, 44);
+            nudHp.Name = "nudHp";
+            nudHp.Size = new Size(91, 22);
+            nudHp.TabIndex = 41;
+            nudHp.ValueChanged += nudHp_ValueChanged;
+            // 
+            // nudXp
+            // 
+            nudXp.Location = new Point(78, 43);
+            nudXp.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            nudXp.Name = "nudXp";
+            nudXp.Size = new Size(91, 22);
+            nudXp.TabIndex = 40;
+            nudXp.ValueChanged += nudXp_ValueChanged;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
+            label9.Location = new Point(320, 45);
+            label9.Name = "label9";
+            label9.Size = new Size(41, 13);
+            label9.TabIndex = 39;
+            label9.Text = "lvl";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.BackColor = Color.Transparent;
+            label11.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
+            label11.Location = new Point(39, 45);
+            label11.Name = "label11";
+            label11.Size = new Size(33, 13);
+            label11.TabIndex = 37;
+            label11.Text = "xp";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.BackColor = Color.Transparent;
+            label10.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
+            label10.Location = new Point(175, 45);
+            label10.Name = "label10";
+            label10.Size = new Size(31, 13);
+            label10.TabIndex = 38;
+            label10.Text = "hp";
+            // 
             // label2
             // 
             label2.AutoSize = true;
@@ -616,15 +698,6 @@
             label6.Text = "ClockIn";
             label6.TextAlign = ContentAlignment.TopCenter;
             // 
-            // gbDevbox
-            // 
-            gbDevbox.Location = new Point(6, 478);
-            gbDevbox.Name = "gbDevbox";
-            gbDevbox.Size = new Size(498, 96);
-            gbDevbox.TabIndex = 36;
-            gbDevbox.TabStop = false;
-            gbDevbox.Text = "Devbox";
-            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -655,6 +728,11 @@
             Timers.ResumeLayout(false);
             timeToBox.ResumeLayout(false);
             timeToBox.PerformLayout();
+            gbDevbox.ResumeLayout(false);
+            gbDevbox.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)nudLvl).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudHp).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudXp).EndInit();
             groupBox4.ResumeLayout(false);
             groupBox4.PerformLayout();
             pCharacter.ResumeLayout(false);
@@ -715,5 +793,11 @@
         public Label lDeadEyes;
         private Button btnTimeAdd;
         private GroupBox gbDevbox;
+        private Label label9;
+        private Label label11;
+        private Label label10;
+        private NumericUpDown nudLvl;
+        private NumericUpDown nudHp;
+        private NumericUpDown nudXp;
     }
 }
