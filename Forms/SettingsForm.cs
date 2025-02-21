@@ -7,10 +7,13 @@ namespace ClockinProject.Forms
 {
     public partial class SettingsForm : Form
     {
+        /////////////////////////////// Private Fields ///////////////////////////////
         private readonly LocalDbService _DbService;
         private readonly ILogger<SettingsForm> _logger;
         private User _user;
+        private FocusRoute _selectedRoute;
 
+        /////////////////////////////// Initialization ///////////////////////////////
         public SettingsForm(LocalDbService dbService, ILogger<SettingsForm> logger)
         {
             InitializeComponent();
@@ -23,15 +26,46 @@ namespace ClockinProject.Forms
             LoadFocusRoutes();
         }
 
-        private void tbFocusRoute_KeyPress(object sender, KeyEventArgs e)
+        public void SetUser(User user)
         {
-            if (e.KeyCode == Keys.Return)
+            _user = user;
+            tbxPomodoroSet.Text = _user.PomodoroTime;
+            tbxShortBreakSet.Text = _user.ShortBreakTime;
+            tbxLongBreakSet.Text = _user.LongBreakTime;
+            tbChrctrName.Text = _user.Username;
+
+            // Set and enable/disable hair options based on level >= 15
+            foreach (RadioButton rb in pHairOptions.Controls.OfType<RadioButton>())
             {
-                e.SuppressKeyPress = true; // Prevents the sound played at enter press
-                btnAddFocusRoute_Click(sender, e);
+                rb.Enabled = Gamification.IsHairEnabled(_user.Lvl);
+                if (rb.Tag.ToString() == _user.Hair)
+                {
+                    rb.Checked = true;
+                }
+            }
+
+            // Set and enable/disable shirt options based on level >= 10
+            foreach (RadioButton rb in pShirtOptions.Controls.OfType<RadioButton>())
+            {
+                rb.Enabled = Gamification.IsShirtEnabled(_user.Lvl);
+                if (rb.Tag.ToString() == _user.Shirt)
+                {
+                    rb.Checked = true;
+                }
+            }
+
+            // Set and enable/disable background options based on level >= 5
+            foreach (RadioButton rb in pBackgroundOptions.Controls.OfType<RadioButton>())
+            {
+                rb.Enabled = Gamification.IsBackgroundEnabled(_user.Lvl);
+                if (rb.Tag.ToString() == _user.BackgroundColor)
+                {
+                    rb.Checked = true;
+                }
             }
         }
 
+        /////////////////////////////// Focus Route Management ///////////////////////////////
         private async void LoadFocusRoutes()
         {
             try
@@ -41,7 +75,7 @@ namespace ClockinProject.Forms
                 foreach (var route in focusRoutes)
                 {
                     ListViewItem item = new ListViewItem(route.Name);
-                    item.Tag = route; // Store the entire route object for later use if needed
+                    item.Tag = route;
                     lvFocusRoute.Items.Add(item);
                 }
             }
@@ -50,18 +84,6 @@ namespace ClockinProject.Forms
                 MessageBox.Show($"Error loading focus routes: {ex.Message}");
             }
         }
-
-        public void tbxPomodoroSet_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
-        {
-
-        }
-
-        private void lbNewRoute_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private FocusRoute _selectedRoute;
 
         private void lvFocusRoute_DoubleClick(object sender, EventArgs e)
         {
@@ -116,66 +138,10 @@ namespace ClockinProject.Forms
             }
 
             tbFocusRoute.Text = "";
-            LoadFocusRoutes(); // Refresh the list
+            LoadFocusRoutes();
         }
 
-        public void SetUser(User user)
-        {
-            _user = user;
-            tbxPomodoroSet.Text = _user.PomodoroTime;
-            tbxShortBreakSet.Text = _user.ShortBreakTime;
-            tbxLongBreakSet.Text = _user.LongBreakTime;
-            tbChrctrName.Text = _user.Username;
-
-            // Set and enable/disable hair options based on level >= 15
-            foreach (RadioButton rb in pHairOptions.Controls.OfType<RadioButton>())
-            {
-                rb.Enabled = Gamification.IsHairEnabled(_user.Lvl);
-                if (rb.Tag.ToString() == _user.Hair)
-                {
-                    rb.Checked = true;
-                    // break;
-                }
-            }
-
-            // Set and enable/disable shirt options based on level >= 10
-            foreach (RadioButton rb in pShirtOptions.Controls.OfType<RadioButton>())
-            {
-                rb.Enabled = Gamification.IsShirtEnabled(_user.Lvl);
-                if (rb.Tag.ToString() == _user.Shirt)
-                {
-                    rb.Checked = true;
-                    // break;
-                }
-            }
-
-            // Set and enable/disable background options based on level >= 5
-            foreach (RadioButton rb in pBackgroundOptions.Controls.OfType<RadioButton>())
-            {
-                rb.Enabled = Gamification.IsBackgroundEnabled(_user.Lvl);
-                if (rb.Tag.ToString() == _user.BackgroundColor)
-                {
-                    rb.Checked = true;
-                    // break;
-                }
-            }
-        }
-
-        private void tbChrctrName_TextChanged(object sender, EventArgs e)
-        {
-            _user.Username = tbChrctrName.Text;
-        }
-
-        //private void tbChrctrName_KeyUp(object sender, KeyEventArgs e)
-        //{
-        //    _user.Username = tbChrctrName.Text;
-        //}
-
-        private async void SettingsForm_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            await _DbService.UpdateUser(_user);
-        }
-
+        /////////////////////////////// Timer Settings ///////////////////////////////
         private void tbxPomodoroSet_TextChanged(object sender, EventArgs e)
         {
             _user.PomodoroTime = tbxPomodoroSet.Text;
@@ -191,6 +157,7 @@ namespace ClockinProject.Forms
             _user.LongBreakTime = tbxLongBreakSet.Text;
         }
 
+        /////////////////////////////// Character Customization ///////////////////////////////
         private void HairOption_CheckedChanged(object sender, EventArgs e)
         {
             if (sender is RadioButton rb && rb.Checked)
@@ -215,12 +182,41 @@ namespace ClockinProject.Forms
             }
         }
 
+        /////////////////////////////// Form Events ///////////////////////////////
+        private void tbChrctrName_TextChanged(object sender, EventArgs e)
+        {
+            _user.Username = tbChrctrName.Text;
+        }
+
+        private async void SettingsForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            await _DbService.UpdateUser(_user);
+        }
+
         private void SettingsForm_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape)
             {
                 this.Close();
             }
+        }
+
+        private void tbFocusRoute_KeyPress(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Return)
+            {
+                e.SuppressKeyPress = true;
+                btnAddFocusRoute_Click(sender, e);
+            }
+        }
+
+        /////////////////////////////// Empty Event Handlers ///////////////////////////////
+        public void tbxPomodoroSet_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+        {
+        }
+
+        private void lbNewRoute_Click(object sender, EventArgs e)
+        {
         }
     }
 }

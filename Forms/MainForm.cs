@@ -9,6 +9,7 @@ namespace ClockinProject.Forms
 {
     public partial class MainForm : Form
     {
+        /////////////////////////////// Constants ///////////////////////////////
         private const int MAX_XP = 1000;
         private const int MAX_HP = 100;
         private const int MAX_LVL = 100;
@@ -17,6 +18,7 @@ namespace ClockinProject.Forms
         private const int PULSE_DURATION = 25;
         private const int XP_PER_MINUTE = 60; // Each minute of completed _timer gives 2 XP
 
+        /////////////////////////////// Private Fields ///////////////////////////////
         private readonly LocalDbService _dbService;
         private readonly ILogger<MainForm> _logger;
         private User _user;
@@ -39,6 +41,7 @@ namespace ClockinProject.Forms
         private Point _originalLocation;
         private int _currentPulseStep = 0;
 
+        /////////////////////////////// Form Initialization ///////////////////////////////
         public MainForm(LocalDbService dbService, ILogger<MainForm> logger)
         {
             InitializeComponent();
@@ -169,6 +172,7 @@ namespace ClockinProject.Forms
             Application.Exit();
         }
 
+        /////////////////////////////// Timer Management ///////////////////////////////
         private async void Timer_Tick(object sender, EventArgs e)
         {
             _currentTimeSpan = _currentTimeSpan.Subtract(TimeSpan.FromSeconds(1));

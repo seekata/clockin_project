@@ -2,6 +2,7 @@ namespace ClockInProject.Models
 {
     public static class Gamification
     {
+        /////////////////////////////// Constants ///////////////////////////////
         private const int HAIR_LEVEL = 15;
         private const int SHIRT_LEVEL = 10;
         private const int BACKGROUND_LEVEL = 5;
@@ -9,6 +10,7 @@ namespace ClockInProject.Models
         private const int XP_PER_MINUTE = 60;
         private const double STREAK_BONUS_MULTIPLIER = 0.1; // 10% bonus per 5 streaks
 
+        /////////////////////////////// Customization Functions ///////////////////////////////
         public static bool IsHairEnabled(int userLevel)
         {
             return userLevel >= HAIR_LEVEL;
@@ -24,6 +26,7 @@ namespace ClockInProject.Models
             return userLevel >= BACKGROUND_LEVEL;
         }
 
+        /////////////////////////////// Notification Functions ///////////////////////////////
         public static string GetUnlockMessage(int userLevel)
         {
             if (userLevel == HAIR_LEVEL)
@@ -58,8 +61,7 @@ namespace ClockInProject.Models
                    userLevel == BACKGROUND_LEVEL;
         }
 
- 
-
+        /////////////////////////////// XP Calculations ///////////////////////////////
         public static User UpdateUserXP(User user, int gainedXP)
         {
             int currentXP = user.XP + gainedXP;

@@ -8,9 +8,11 @@ namespace ClockInProject.Forms
 {
     public partial class LoginForm : Form
     {
+        /////////////////////////////// Private Fields ///////////////////////////////
         private readonly LocalDbService _dbService;
         private bool _exitOnClosing = true;
 
+        /////////////////////////////// Initialization ///////////////////////////////
         public LoginForm(LocalDbService dbService)
         {
             InitializeComponent();
@@ -22,6 +24,7 @@ namespace ClockInProject.Forms
 
         }
 
+        /////////////////////////////// User Authentication ///////////////////////////////
         private async void BtnLogin_Click(object sender, EventArgs e)
         {
             var user = new User
@@ -40,9 +43,9 @@ namespace ClockInProject.Forms
 
             _exitOnClosing = false;
             Close();
-
         }
 
+        /////////////////////////////// Form Events ///////////////////////////////
         private void LoginForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             if (_exitOnClosing)

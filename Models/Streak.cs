@@ -6,6 +6,7 @@ namespace ClockInProject.Models
     [Table("streaks")]
     public class Streak
     {
+        /////////////////////////////// Primary Properties ///////////////////////////////
         [PrimaryKey, AutoIncrement, Column("id")]
         public int Id { get; set; }
 
@@ -15,12 +16,14 @@ namespace ClockInProject.Models
         [Column("pomodoro_set_id"), ForeignKey(typeof(PomodoroSet)), Indexed]
         public int PomodoroSetId { get; set; }
 
+        /////////////////////////////// Game Stats ///////////////////////////////
         [Column("streak_count")]
         public int StreakCount { get; set; }
 
         [Column("xp_bonus")]
         public int XPBonus { get; set; }
 
+        /////////////////////////////// Date Handling ///////////////////////////////
         [Column("date")]
         public DateTime Date
         {
@@ -29,18 +32,21 @@ namespace ClockInProject.Models
         }
         private DateTime date;
 
+        /////////////////////////////// Metadata ///////////////////////////////
         [Column("inserted_at")]
         public DateTime InsertedAt { get; set; }
 
         [Column("modified_at")]
         public DateTime ModifiedAt { get; set; }
 
+        /////////////////////////////// Relationships ///////////////////////////////
         [ManyToOne]
         public User User { get; set; }
 
         [ManyToOne]
         public PomodoroSet PomodoroSet { get; set; }
 
+        /////////////////////////////// Constructor ///////////////////////////////
         public Streak()
         {
             InsertedAt = DateTime.Now;

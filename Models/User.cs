@@ -2,6 +2,7 @@
 
 namespace ClockInProject.Models
 {
+    /////////////////////////////// Enums ///////////////////////////////
     public enum HairColor
     {
         Black,
@@ -27,6 +28,7 @@ namespace ClockInProject.Models
     [Table("user")]
     public class User
     {
+        /////////////////////////////// Primary Properties ///////////////////////////////
         [PrimaryKey, AutoIncrement, Column("id")]
         public int Id { get; set; }
 
@@ -36,6 +38,7 @@ namespace ClockInProject.Models
         [Column("password")]
         public string Password { get; set; }
 
+        /////////////////////////////// Timestamps ///////////////////////////////
         [Column("inserted_at")]
         public DateTime InsertedAt { get; set; }
 
@@ -45,6 +48,7 @@ namespace ClockInProject.Models
         [Column("last_logged_in_at")]
         public DateTime LastLoggedInAt { get; set; }
 
+        /////////////////////////////// Timer Settings ///////////////////////////////
         [Column("pomodoro_time")]
         public int PomodoroTimeSeconds { get; set; }
 
@@ -54,9 +58,17 @@ namespace ClockInProject.Models
         [Column("long_break_time")]
         public int LongBreakTimeSeconds { get; set; }
 
+        /////////////////////////////// Customization ///////////////////////////////
         [Column("background_color")]
         public string BackgroundColor { get; set; }
 
+        [Column("hair")]
+        public string Hair { get; set; }
+
+        [Column("shirt")]
+        public string Shirt { get; set; }
+
+        /////////////////////////////// Game Stats ///////////////////////////////
         [Column("xp")]
         public int XP { get; set; }
 
@@ -66,15 +78,10 @@ namespace ClockInProject.Models
         [Column("lvl")]
         public int Lvl { get; set; }
 
-        [Column("hair")]
-        public string Hair { get; set; }
-
-        [Column("shirt")]
-        public string Shirt { get; set; }
-
         [Column("death_count")]
         public int DeathCount { get; set; }
 
+        /////////////////////////////// Time conversion properties ///////////////////////////////
         [Ignore]
         public string PomodoroTime
         {
@@ -96,6 +103,7 @@ namespace ClockInProject.Models
             set => LongBreakTimeSeconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
         }
 
+        /////////////////////////////// Constructors ///////////////////////////////
         public User()
         {
             InsertedAt = DateTime.Now;

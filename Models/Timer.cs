@@ -5,6 +5,7 @@ namespace ClockInProject.Models
     [Table("timers")]
     public class Timer
     {
+        /////////////////////////////// Database Properties ///////////////////////////////
         [PrimaryKey, AutoIncrement, Column("id")]
         public int Id { get; set; }
 
@@ -40,17 +41,7 @@ namespace ClockInProject.Models
         [Column("modified_at")]
         public DateTime ModifiedAt { get; set; }
 
-        public Timer()
-        {
-            Lap = 1;
-            State = "started";
-            Type = "pomodoro";
-            ExtraSeconds = 0;
-
-            InsertedAt = DateTime.Now;
-            ModifiedAt = InsertedAt;
-        }
-
+        /////////////////////////////// Display Properties ///////////////////////////////
         [Ignore]
         public string DisplayValue => $"L{Lap} {Type} {TimeString}";
 
@@ -59,6 +50,17 @@ namespace ClockInProject.Models
         {
             get => TimeSpan.FromSeconds(Seconds).ToString(@"mm\:ss");
             set => Seconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
+        }
+
+        /////////////////////////////// Constructor ///////////////////////////////
+        public Timer()
+        {
+            Lap = 1;
+            State = "started";
+            Type = "pomodoro";
+            ExtraSeconds = 0;
+            InsertedAt = DateTime.Now;
+            ModifiedAt = InsertedAt;
         }
     }
 }

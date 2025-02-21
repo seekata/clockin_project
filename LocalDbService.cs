@@ -7,6 +7,7 @@ namespace ClockInProject
 {
     public class LocalDbService
     {
+        /////////////////////////////// Database Configuration ///////////////////////////////
         private const string DB_NAME = "clockin.db";
         private readonly SQLiteAsyncConnection _connection;
         private readonly SQLiteConnection _syncConnection;
@@ -24,7 +25,7 @@ namespace ClockInProject
             _connection.CreateTableAsync<Streak>();
         }
 
-        // User
+        /////////////////////////////// User Operations ///////////////////////////////
         public async Task<User> GetUserById(int id)
         {
             return await _connection.Table<User>().Where(u => u.Id == id).FirstOrDefaultAsync();
@@ -49,12 +50,13 @@ namespace ClockInProject
         {
             await _connection.DeleteAsync(user);
         }
+
         public async Task<User> GetFirstUser()
         {
             return await _connection.Table<User>().FirstOrDefaultAsync();
         }
 
-        // FocusRoute
+        /////////////////////////////// Focus Route Operations ///////////////////////////////
         public async Task<FocusRoute> GetFocusRouteById(int id)
         {
             return await _connection.Table<FocusRoute>().Where(f => f.Id == id).FirstOrDefaultAsync();
@@ -74,6 +76,7 @@ namespace ClockInProject
         {
             await _connection.DeleteAsync(focusRoute);
         }
+
         public async Task<List<FocusRoute>> GetAllFocusRoutes()
         {
             return await _connection.Table<FocusRoute>().ToListAsync();
@@ -84,8 +87,7 @@ namespace ClockInProject
             return await _connection.Table<FocusRoute>().OrderBy(f => f.Name).ToListAsync();
         }
 
-        // PomodoroSet
-
+        /////////////////////////////// Pomodoro Set Operations ///////////////////////////////
         public async Task<PomodoroSet> GetPomodoroSetById(int id)
         {
             return await _connection.Table<PomodoroSet>().Where(f => f.Id == id).FirstOrDefaultAsync();
@@ -105,6 +107,7 @@ namespace ClockInProject
         {
             await _connection.DeleteAsync(pomodoro);
         }
+
         public async Task<List<PomodoroSet>> GetAllPomodoroSets()
         {
             return await _connection.Table<PomodoroSet>().ToListAsync();
@@ -134,8 +137,8 @@ namespace ClockInProject
 
             return pomodoroSets.OrderByDescending(p => p.InsertedAt).ToList();
         }
-        // Timer
 
+        /////////////////////////////// Timer Operations ///////////////////////////////
         public async Task<Models.Timer> GetTimerById(int id)
         {
             return await _connection.Table<Models.Timer>().Where(f => f.Id == id).FirstOrDefaultAsync();
@@ -155,6 +158,7 @@ namespace ClockInProject
         {
             await _connection.DeleteAsync(timer);
         }
+
         public async Task<List<Models.Timer>> GetAllTimers()
         {
             return await _connection.Table<Models.Timer>().ToListAsync();
@@ -182,6 +186,7 @@ namespace ClockInProject
                                     .ToListAsync();
         }
 
+        /////////////////////////////// Streak Operations ///////////////////////////////
         public async Task<Streak> GetTodayStreak(int userId)
         {
             var today = DateTime.Today;
@@ -213,9 +218,6 @@ namespace ClockInProject
             var todayStreak = await GetTodayStreak(pomodoroSet.UserId);
             if (todayStreak != null)
             {
-                // todayStreak.PomodoroSetId = pomodoroSet.Id;
-                // todayStreak.ModifiedAt = DateTime.Now;
-                // await UpdateStreak(todayStreak);
                 return;
             }
 
@@ -249,22 +251,20 @@ namespace ClockInProject
             return baseXP * multiplier;
         }
 
+        /////////////////////////////// Statistics Operations ///////////////////////////////
         public async Task<List<(DateTime Date, int Count)>> GetDailyPomodoroCount(int daysBack = 7)
         {
             var startDate = DateTime.Today.AddDays(-daysBack + 1);
             var endDate = DateTime.Today.AddDays(1);
             
-            // Get all pomodoro sets for the date range
             var pomodoroSets = await _connection.Table<PomodoroSet>()
                 .Where(p => p.InsertedAt >= startDate && p.InsertedAt < endDate)
                 .ToListAsync();
 
-            // Create a list of all dates in the range
             var allDates = Enumerable.Range(0, daysBack)
                 .Select(offset => DateTime.Today.AddDays(-offset))
                 .OrderBy(date => date);
 
-            // Join the dates with pomodoro counts, defaulting to 0 for days with no sets
             return allDates
                 .GroupJoin(
                     pomodoroSets,
@@ -283,22 +283,19 @@ namespace ClockInProject
 
             return await GetPomodoroCountByDateRange(startDate, endDate);
         }
+
         public async Task<List<(DateTime Date, int Count)>> GetPomodoroCountByDateRange(DateTime startDate, DateTime endDate)
         {
-            // Calculate the number of days in the range
             int daysInRange = (int)(endDate - startDate).TotalDays + 1;
 
-            // Get all pomodoro sets for the date range
             var pomodoroSets = await _connection.Table<PomodoroSet>()
                 .Where(p => p.InsertedAt >= startDate && p.InsertedAt < endDate)
                 .ToListAsync();
 
-            // Create a list of all dates in the range
             var allDates = Enumerable.Range(0, daysInRange)
                 .Select(offset => endDate.AddDays(-offset))
                 .OrderBy(date => date);
 
-            // Join the dates with pomodoro counts, defaulting to 0 for days with no sets
             return allDates
                 .GroupJoin(
                     pomodoroSets,
@@ -310,6 +307,7 @@ namespace ClockInProject
                 .ToList();
         }
 
+        /////////////////////////////// Analytics Operations ///////////////////////////////
         public async Task<(DateTime First, DateTime Last)> GetPomodoroSetDateRange()
         {
             try

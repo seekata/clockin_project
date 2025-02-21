@@ -3,6 +3,7 @@ using SQLiteNetExtensions.Attributes;
 
 namespace ClockInProject.Models
 {
+    /////////////////////////////// Enum Definition ///////////////////////////////
     public enum PomodoroSetState
     {
         Started,
@@ -13,6 +14,7 @@ namespace ClockInProject.Models
     [Table("pomodoro_sets")]
     public class PomodoroSet
     {
+        /////////////////////////////// Primary Properties ///////////////////////////////
         [PrimaryKey, AutoIncrement, Column("id")]
         public int Id { get; set; }
        
@@ -22,6 +24,7 @@ namespace ClockInProject.Models
         [Column("focus_route_id"), ForeignKey(typeof(FocusRoute)), Indexed]
         public int FocusRouteId { get; set; }
 
+        /////////////////////////////// Timer Settings ///////////////////////////////
         [Column("pomodoro_time")]
         public int PomodoroTimeSeconds { get; set; }
 
@@ -31,6 +34,7 @@ namespace ClockInProject.Models
         [Column("long_break_time")]
         public int LongBreakTimeSeconds { get; set; }
 
+        /////////////////////////////// Game Stats ///////////////////////////////
         [Column("xp")]
         public int XP { get; set; }
 
@@ -40,6 +44,7 @@ namespace ClockInProject.Models
         [Column("lvl")]
         public int Lvl { get; set; }
 
+        /////////////////////////////// Metadata ///////////////////////////////
         [Column("inserted_at")]
         public DateTime InsertedAt { get; set; }
 
@@ -49,9 +54,11 @@ namespace ClockInProject.Models
         [Column("state")]
         public string State { get; set; }
 
+        /////////////////////////////// Relationships ///////////////////////////////
         [ManyToOne]
         public FocusRoute FocusRoute { get; set; }
 
+        /////////////////////////////// Display Properties ///////////////////////////////
         [Ignore]
         public string DisplayValue => $"{InsertedAt.ToString("HH:mm:ss")} - {FocusRoute?.Name ?? "Unknown Route"} ({State})";
 
@@ -79,6 +86,7 @@ namespace ClockInProject.Models
             set => LongBreakTimeSeconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
         }
 
+        /////////////////////////////// Constructor ///////////////////////////////
         public PomodoroSet()
         {
             InsertedAt = DateTime.Now;
