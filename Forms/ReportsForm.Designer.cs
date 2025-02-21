@@ -44,17 +44,19 @@
             cartesianChart1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             cartesianChart1.Location = new Point(3, 4);
             cartesianChart1.Name = "cartesianChart1";
-            cartesianChart1.Size = new Size(981, 403);
+            cartesianChart1.Size = new Size(981, 410);
             cartesianChart1.TabIndex = 0;
             cartesianChart1.Text = "cartesianChart1";
             // 
             // dtpickerMonthly
             // 
             dtpickerMonthly.Anchor = AnchorStyles.Top;
+            dtpickerMonthly.CalendarFont = new Font("Silkscreen", 9F);
             dtpickerMonthly.CustomFormat = "";
-            dtpickerMonthly.Location = new Point(381, 12);
+            dtpickerMonthly.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dtpickerMonthly.Location = new Point(348, 17);
             dtpickerMonthly.Name = "dtpickerMonthly";
-            dtpickerMonthly.Size = new Size(250, 27);
+            dtpickerMonthly.Size = new Size(335, 22);
             dtpickerMonthly.TabIndex = 1;
             dtpickerMonthly.ValueChanged += dtpickerMonthly_ValueChanged;
             // 
@@ -63,6 +65,7 @@
             tabControl1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
+            tabControl1.Font = new Font("Silkscreen", 9F);
             tabControl1.Location = new Point(5, 45);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
@@ -72,23 +75,23 @@
             // tabPage1
             // 
             tabPage1.Controls.Add(cartesianChart1);
-            tabPage1.Location = new Point(4, 29);
+            tabPage1.Location = new Point(4, 22);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(990, 413);
+            tabPage1.Size = new Size(990, 420);
             tabPage1.TabIndex = 0;
-            tabPage1.Text = "Daily pomodoros";
+            tabPage1.Text = "Daily pomos";
             tabPage1.UseVisualStyleBackColor = true;
             // 
             // tabPage2
             // 
             tabPage2.Controls.Add(pieChartFocusRoutes);
-            tabPage2.Location = new Point(4, 29);
+            tabPage2.Location = new Point(4, 22);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(990, 413);
+            tabPage2.Size = new Size(990, 420);
             tabPage2.TabIndex = 1;
-            tabPage2.Text = "tabPage2";
+            tabPage2.Text = "root-pie";
             tabPage2.UseVisualStyleBackColor = true;
             // 
             // pieChartFocusRoutes
@@ -96,7 +99,7 @@
             pieChartFocusRoutes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pieChartFocusRoutes.Location = new Point(133, 6);
             pieChartFocusRoutes.Name = "pieChartFocusRoutes";
-            pieChartFocusRoutes.Size = new Size(682, 404);
+            pieChartFocusRoutes.Size = new Size(682, 411);
             pieChartFocusRoutes.TabIndex = 0;
             pieChartFocusRoutes.Text = "pieChart1";
             // 

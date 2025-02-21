@@ -9,16 +9,18 @@ namespace ClockInProject
     {
         private const string DB_NAME = "clockin.db";
         private readonly SQLiteAsyncConnection _connection;
+        private readonly SQLiteConnection _syncConnection;
 
         public LocalDbService()
         {
             var db = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), DB_NAME);
-
             _connection = new SQLiteAsyncConnection(db);
-            _connection.CreateTableAsync<User>(); //.Wait();
-            _connection.CreateTableAsync<FocusRoute>(); //.Wait();
-            _connection.CreateTableAsync<PomodoroSet>(); //.Wait();
-            _connection.CreateTableAsync<Models.Timer>(); //.Wait();
+            _syncConnection = new SQLiteConnection(db);
+
+            _connection.CreateTableAsync<User>();
+            _connection.CreateTableAsync<FocusRoute>();
+            _connection.CreateTableAsync<PomodoroSet>();
+            _connection.CreateTableAsync<Models.Timer>();
             _connection.CreateTableAsync<Streak>();
         }
 
@@ -333,7 +335,7 @@ namespace ClockInProject
 
         public async Task<List<(string RouteName, int Count)>> GetPomodoroCountByFocusRoute()
         {
-            var query = @"
+            return await Task.Run(() => _syncConnection.Query<(string RouteName, int Count)>(@"
                 WITH RouteStats AS (
                     SELECT 
                         fr.name as RouteName,
@@ -360,10 +362,63 @@ namespace ClockInProject
                         WHEN RouteName = 'Other' THEN 1 
                         ELSE 0 
                     END,
-                    Count DESC";
+                    Count DESC"));
+        }
 
-            var result = await _connection.QueryAsync<(string RouteName, int Count)>(query);
-            return result.ToList();
+        public async Task<List<(DateTime Date, int Count, int TotalMinutes)>> GetWeeklyStats()
+        {
+            return await Task.Run(() => _syncConnection.Query<(DateTime Date, int Count, int TotalMinutes)>(@"
+                WITH DailyStats AS (
+                    SELECT 
+                        date(ps.inserted_at) as Date,
+                        COUNT(DISTINCT ps.id) as Count,
+                        SUM(t.seconds) / 60 as TotalMinutes
+                    FROM pomodoro_sets ps
+                    LEFT JOIN timers t ON t.pomodoro_set_id = ps.id
+                    WHERE ps.inserted_at >= datetime('now', '-7 days')
+                    GROUP BY date(ps.inserted_at)
+                )
+                SELECT 
+                    Date,
+                    COALESCE(Count, 0) as Count,
+                    COALESCE(TotalMinutes, 0) as TotalMinutes
+                FROM DailyStats
+                ORDER BY Date DESC"));
+        }
+
+        public async Task<List<(string RouteName, double AvgMinutes, int TotalSets)>> GetRouteEfficiency()
+        {
+            return await Task.Run(() => _syncConnection.Query<(string RouteName, double AvgMinutes, int TotalSets)>(@"
+                WITH RouteStats AS (
+                    SELECT 
+                        fr.name as RouteName,
+                        ROUND(AVG(CAST(t.seconds AS FLOAT) / 60.0), 2) as AvgMinutes,
+                        COUNT(DISTINCT ps.id) as TotalSets,
+                        CAST(COUNT(DISTINCT ps.id) AS FLOAT) / CAST((SELECT COUNT(*) FROM pomodoro_sets) AS FLOAT) as Percentage
+                    FROM focus_routes fr
+                    LEFT JOIN pomodoro_sets ps ON ps.focus_route_id = fr.id
+                    LEFT JOIN timers t ON t.pomodoro_set_id = ps.id
+                    GROUP BY fr.id, fr.name
+                )
+                SELECT 
+                    CASE 
+                        WHEN Percentage >= 0.05 THEN RouteName 
+                        ELSE 'Other'
+                    END as RouteName,
+                    AVG(AvgMinutes) as AvgMinutes,
+                    SUM(TotalSets) as TotalSets
+                FROM RouteStats
+                GROUP BY 
+                    CASE 
+                        WHEN Percentage >= 0.05 THEN RouteName 
+                        ELSE 'Other'
+                    END
+                ORDER BY 
+                    CASE 
+                        WHEN RouteName = 'Other' THEN 1 
+                        ELSE 0 
+                    END,
+                    TotalSets DESC"));
         }
     }
 }
