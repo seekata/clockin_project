@@ -132,7 +132,6 @@ namespace ClockInProject
 
             return pomodoroSets.OrderByDescending(p => p.InsertedAt).ToList();
         }
-
         // Timer
 
         public async Task<Models.Timer> GetTimerById(int id)
@@ -166,6 +165,17 @@ namespace ClockInProject
             
             return await _connection.Table<Models.Timer>()
                                     .Where(t => t.StartedAt >= today && t.StartedAt < tomorrow)
+                                    .OrderByDescending(t => t.StartedAt)
+                                    .ToListAsync();
+        }
+
+        public async Task<List<Models.Timer>> GetWeeklyTimers()
+        {
+            var startDate = DateTime.Today.AddDays(-7);
+            var endDate = DateTime.Today.AddDays(1);
+            
+            return await _connection.Table<Models.Timer>()
+                                    .Where(t => t.StartedAt >= startDate && t.StartedAt < endDate)
                                     .OrderByDescending(t => t.StartedAt)
                                     .ToListAsync();
         }

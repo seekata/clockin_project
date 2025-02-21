@@ -116,6 +116,7 @@ namespace ClockinProject.Forms
             LoadTodaysTimers();
             LoadTodaysPomodoroSets();
             LoadWeeklyPomodoroSets();
+            LoadWeeklyTimers();
             LoadAndDisplayStreak();
             MaybeShowDevilControls();
         }
@@ -404,8 +405,6 @@ namespace ClockinProject.Forms
                     _user = user;
                     SetUser(_user);
                 }
-
-
             }
             catch (Exception ex)
             {
@@ -544,12 +543,13 @@ namespace ClockinProject.Forms
             var streak = int.Parse(lStreakCounter.Text);
             int xpEarned = Gamification.CalculateTimerXP(_currentTimer.Seconds, streak);
             _user = Gamification.UpdateUserXP(_user, xpEarned);
-
+            
             await _dbService.UpdateUser(_user);
             await _dbService.UpdateTimer(_currentTimer);
             MaybeShowReachedCustomizationLevel(earlierLvl);
             SetUser(_user);
             LoadTodaysTimers();
+            LoadWeeklyTimers();
         }
         private async void LoadTodaysTimers()
         {
@@ -579,6 +579,21 @@ namespace ClockinProject.Forms
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading today's pomodoro sets");
+            }
+        }
+
+        private async void LoadWeeklyTimers()
+        {
+            try
+            {
+                var weeklyTimers = await _dbService.GetWeeklyTimers();
+                lbWeeklyTimers.DataSource = weeklyTimers;
+                lbWeeklyTimers.DisplayMember = "DisplayValue";
+                lbWeeklyTimers.ValueMember = "Id";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading weekly timers");
             }
         }
 
