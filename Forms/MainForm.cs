@@ -866,6 +866,9 @@ namespace ClockinProject.Forms
             lbNotification.Text = text; 
             gbSpeech.Visible = true;
             gbSpeech.Location = new Point(240, 120);
+            
+            // Play notification sound
+            System.Media.SystemSounds.Asterisk.Play();
         }
     }
 }
