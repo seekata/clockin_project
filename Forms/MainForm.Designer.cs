@@ -704,9 +704,9 @@
             gbSpeech.Controls.Add(btnCloseSpeech);
             gbSpeech.Controls.Add(lbNotification);
             gbSpeech.Font = new Font("Silkscreen", 9F, FontStyle.Bold);
-            gbSpeech.Location = new Point(1133, 250);
+            gbSpeech.Location = new Point(1139, 271);
             gbSpeech.Name = "gbSpeech";
-            gbSpeech.Size = new Size(525, 106);
+            gbSpeech.Size = new Size(525, 129);
             gbSpeech.TabIndex = 27;
             gbSpeech.TabStop = false;
             gbSpeech.Text = "Hey!";
@@ -714,8 +714,9 @@
             // 
             // btnCloseSpeech
             // 
+            btnCloseSpeech.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnCloseSpeech.Font = new Font("Silkscreen", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCloseSpeech.Location = new Point(449, 71);
+            btnCloseSpeech.Location = new Point(449, 94);
             btnCloseSpeech.Name = "btnCloseSpeech";
             btnCloseSpeech.Size = new Size(70, 29);
             btnCloseSpeech.TabIndex = 34;
@@ -729,12 +730,12 @@
             lbNotification.AutoSize = true;
             lbNotification.Font = new Font("Silkscreen", 15F, FontStyle.Bold);
             lbNotification.Location = new Point(17, 24);
-            lbNotification.MaximumSize = new Size(485, 50);
-            lbNotification.MinimumSize = new Size(485, 50);
+            lbNotification.MaximumSize = new Size(485, 75);
+            lbNotification.MinimumSize = new Size(485, 75);
             lbNotification.Name = "lbNotification";
-            lbNotification.Size = new Size(485, 50);
+            lbNotification.Size = new Size(485, 75);
             lbNotification.TabIndex = 33;
-            lbNotification.Text = "character name";
+            lbNotification.Text = "Hey, you have to do something with your focusing";
             lbNotification.TextAlign = ContentAlignment.TopCenter;
             // 
             // MainForm
@@ -746,8 +747,8 @@
             Controls.Add(gbSpeech);
             Controls.Add(pCharacter);
             Controls.Add(groupBox4);
-            Controls.Add(reportBox);
             Controls.Add(timeToBox);
+            Controls.Add(reportBox);
             Font = new Font("Segoe UI", 9F);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;

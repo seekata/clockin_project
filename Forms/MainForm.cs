@@ -342,31 +342,30 @@ namespace ClockinProject.Forms
                     await _dbService.UpdatePomodoroSet(_currentPomodoroSet);
                 }
 
-                // Decrease HP when stopping _timer early
+                // Decrease HP when stopping timer early
                 if (_user.HP > 0)
                 {
                     _user.HP--;
+
+                    // Show health loss notification
+                    showSpeech($"Ouch! You lost 1 HP for stopping early. Current HP: {_user.HP}/{MAX_HP}");
 
                     // Increment death count if HP reaches 0
                     if (_user.HP == 0)
                     {
                         lDeadEyes.Visible = true;
                         _user.DeathCount++;
-                    }
-
-                    await _dbService.UpdateUser(_user);
-                    SetUser(_user);
-
-                    // Show a message if the user has been defeated (died)
-                    if (_user.HP == 0)
-                    {
+                        
                         MessageBox.Show(
-                            "You have been defeated! Take a rest and try again.",
+                            "You have been defeated! Take a rest and try again.\nClick on your character\n as many times you canto heal!",
                             "OOOPS",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Warning
                         );
                     }
+
+                    await _dbService.UpdateUser(_user);
+                    SetUser(_user);
                 }
             }
             else
