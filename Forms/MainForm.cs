@@ -131,6 +131,7 @@ namespace ClockinProject.Forms
             nudHp.Value = _user.HP;
 
             lDeadEyes.Visible = _user.HP == 0;
+            btnStartStop.Enabled = _user.HP > 0;  // Disable start button when HP is 0
 
             ApplyBackgroundColors();
             UpdateCharacterImage();
