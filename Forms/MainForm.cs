@@ -231,6 +231,7 @@ namespace ClockinProject.Forms
 
                 btnStartStop.Text = "STOP";
                 cbxFocusRoute.Enabled = false;
+                btnSettings.Enabled = false;  // Keep settings disabled during breaks
                 TimerStart();
             }
             else if (_timerType == "short_break")
@@ -245,6 +246,7 @@ namespace ClockinProject.Forms
                 lbTimer.Text = _user.PomodoroTime;
                 btnStartStop.Text = "STOP";
                 cbxFocusRoute.Enabled = false;
+                btnSettings.Enabled = false;  // Keep settings disabled during pomodoro
                 TimerStart();
             }
             else if (_timerType == "long_break")
@@ -256,6 +258,7 @@ namespace ClockinProject.Forms
                 btnStartStop.Text = "START";
                 _pomodoroFinished = true;
                 cbxFocusRoute.Enabled = true;
+                btnSettings.Enabled = true;  // Re-enable settings when set is finished
                 System.Media.SystemSounds.Exclamation.Play();
 
                 // Update pomodoro set state to Finished
