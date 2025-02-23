@@ -2,27 +2,45 @@
 using SQLite;
 using SQLiteNetExtensionsAsync.Extensions;
 using System.Linq;
+using Microsoft.Extensions.Logging;
 
 namespace ClockInProject
 {
-    public class LocalDbService
+    public class LocalDbService : IDisposable
     {
         /////////////////////////////// Database Configuration ///////////////////////////////
         private const string DB_NAME = "clockin.db";
         private readonly SQLiteAsyncConnection _connection;
         private readonly SQLiteConnection _syncConnection;
+        private readonly ILogger<LocalDbService> _logger;
+        private bool _disposed;
 
-        public LocalDbService()
+        public LocalDbService(ILogger<LocalDbService> logger)
         {
+            _logger = logger;
             var db = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), DB_NAME);
             _connection = new SQLiteAsyncConnection(db);
             _syncConnection = new SQLiteConnection(db);
+            
+            InitializeDatabase().Wait();
+        }
 
-            _connection.CreateTableAsync<User>();
-            _connection.CreateTableAsync<FocusRoute>();
-            _connection.CreateTableAsync<PomodoroSet>();
-            _connection.CreateTableAsync<Models.Timer>();
-            _connection.CreateTableAsync<Streak>();
+        private async Task InitializeDatabase()
+        {
+            try
+            {
+                // Create tables if they don't exist
+                await _connection.CreateTableAsync<User>();
+                await _connection.CreateTableAsync<FocusRoute>();
+                await _connection.CreateTableAsync<PomodoroSet>();
+                await _connection.CreateTableAsync<Models.Timer>();
+                await _connection.CreateTableAsync<Streak>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to initialize database");
+                throw;
+            }
         }
 
         /////////////////////////////// User Operations ///////////////////////////////
@@ -407,6 +425,24 @@ namespace ClockInProject
                         ELSE 0 
                     END,
                     TotalSets DESC"));
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!_disposed)
+            {
+                if (disposing)
+                {
+                    _connection.CloseAsync().Wait();
+                }
+                _disposed = true;
+            }
         }
     }
 }

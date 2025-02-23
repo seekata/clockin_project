@@ -266,6 +266,10 @@ namespace ClockinProject.Forms
                 {
                     _currentPomodoroSet.State = PomodoroSetState.Finished.ToString();
                     await _dbService.UpdatePomodoroSet(_currentPomodoroSet);
+
+                    // Show congratulatory message
+                    showSpeech($"Congratulations! You've completed a full pomodoro set!\n" +
+                              $"Focus Route: {_currentPomodoroSet.FocusRoute?.Name ?? "Unknown"}");
                 }
 
                 // Increase HP if pomodoro set completed successfully and HP is not at max
@@ -275,6 +279,7 @@ namespace ClockinProject.Forms
                     await _dbService.UpdateUser(_user);
                     SetUser(_user);
                 }
+
                 // Process daily streak and update streak counter
                 await _dbService.ProcessDailyStreak(_currentPomodoroSet);
                 await LoadAndDisplayStreak();
