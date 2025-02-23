@@ -30,10 +30,10 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
             btnLogin = new Button();
-            tbUsername = new TextBox();
             label1 = new Label();
             pictureBox1 = new PictureBox();
             label2 = new Label();
+            tbUsername = new MaskedTextBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -41,27 +41,13 @@
             // 
             btnLogin.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             btnLogin.Font = new Font("Silkscreen", 9F);
-            btnLogin.Location = new Point(202, 479);
+            btnLogin.Location = new Point(203, 488);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(92, 29);
             btnLogin.TabIndex = 4;
             btnLogin.Text = "Login";
             btnLogin.UseVisualStyleBackColor = true;
             btnLogin.Click += BtnLogin_Click;
-            // 
-            // tbUsername
-            // 
-            tbUsername.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            tbUsername.BorderStyle = BorderStyle.None;
-            tbUsername.Font = new Font("Silkscreen", 12F);
-            tbUsername.Location = new Point(162, 443);
-            tbUsername.MaxLength = 12;
-            tbUsername.Name = "tbUsername";
-            tbUsername.Size = new Size(183, 20);
-            tbUsername.TabIndex = 1;
-            tbUsername.Text = "hero";
-            tbUsername.TextAlign = HorizontalAlignment.Center;
-            tbUsername.TextChanged += tbUsername_TextChanged;
             // 
             // label1
             // 
@@ -96,15 +82,25 @@
             label2.TabIndex = 6;
             label2.Text = "Welcome!";
             // 
+            // tbUsername
+            // 
+            tbUsername.Font = new Font("Silkscreen", 13F);
+            tbUsername.Location = new Point(162, 444);
+            tbUsername.Name = "tbUsername";
+            tbUsername.Size = new Size(189, 29);
+            tbUsername.TabIndex = 37;
+            tbUsername.TextAlign = HorizontalAlignment.Center;
+            tbUsername.ValidatingType = typeof(DateTime);
+            // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Tan;
             ClientSize = new Size(514, 559);
+            Controls.Add(tbUsername);
             Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(tbUsername);
             Controls.Add(btnLogin);
             Controls.Add(pictureBox1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -122,9 +118,9 @@
         #endregion
 
         private Button btnLogin;
-        private TextBox tbUsername;
         private Label label1;
         private PictureBox pictureBox1;
         private Label label2;
+        public MaskedTextBox tbUsername;
     }
 }

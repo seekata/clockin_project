@@ -422,6 +422,7 @@
             tbxLongBreakSet.Size = new Size(63, 22);
             tbxLongBreakSet.TabIndex = 38;
             tbxLongBreakSet.Text = "1500";
+            tbxLongBreakSet.TextAlign = HorizontalAlignment.Center;
             tbxLongBreakSet.ValidatingType = typeof(DateTime);
             tbxLongBreakSet.TextChanged += tbxLongBreakSet_TextChanged;
             // 
@@ -443,6 +444,7 @@
             tbxPomodoroSet.Size = new Size(63, 22);
             tbxPomodoroSet.TabIndex = 36;
             tbxPomodoroSet.Text = "2500";
+            tbxPomodoroSet.TextAlign = HorizontalAlignment.Center;
             tbxPomodoroSet.ValidatingType = typeof(DateTime);
             tbxPomodoroSet.MaskInputRejected += tbxPomodoroSet_MaskInputRejected;
             tbxPomodoroSet.TextChanged += tbxPomodoroSet_TextChanged;
@@ -456,6 +458,7 @@
             tbxShortBreakSet.Size = new Size(63, 22);
             tbxShortBreakSet.TabIndex = 37;
             tbxShortBreakSet.Text = "0500";
+            tbxShortBreakSet.TextAlign = HorizontalAlignment.Center;
             tbxShortBreakSet.ValidatingType = typeof(DateTime);
             tbxShortBreakSet.TextChanged += tbxShortBreakSet_TextChanged;
             // 
