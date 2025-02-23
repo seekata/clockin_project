@@ -126,7 +126,6 @@
             xpLabel.Size = new Size(33, 13);
             xpLabel.TabIndex = 1;
             xpLabel.Text = "xp";
-            xpLabel.DoubleClick += XpLabel_DoubleClick;
             // 
             // hpLabel
             // 
@@ -138,7 +137,6 @@
             hpLabel.Size = new Size(31, 13);
             hpLabel.TabIndex = 2;
             hpLabel.Text = "hp";
-            hpLabel.DoubleClick += HpLabel_DoubleClick;
             // 
             // lvlLabel
             // 
@@ -149,7 +147,6 @@
             lvlLabel.Size = new Size(41, 13);
             lvlLabel.TabIndex = 3;
             lvlLabel.Text = "lvl";
-            lvlLabel.DoubleClick += LvlLabel_DoubleClick;
             // 
             // lvlProgressBar
             // 

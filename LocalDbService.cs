@@ -31,11 +31,6 @@ namespace ClockInProject
             return await _connection.Table<User>().Where(u => u.Id == id).FirstOrDefaultAsync();
         }
 
-        public async Task<User> GetUserByUsernameAndPassword(string username, string password)
-        {
-            return await _connection.Table<User>().Where(u => u.Username == username && u.Password == password).FirstOrDefaultAsync();
-        }
-
         public async Task CreateUser(User user)
         {
             await _connection.InsertAsync(user);
@@ -44,11 +39,6 @@ namespace ClockInProject
         public async Task UpdateUser(User user)
         {
             await _connection.UpdateAsync(user);
-        }
-
-        public async Task DeleteUser(User user)
-        {
-            await _connection.DeleteAsync(user);
         }
 
         public async Task<User> GetFirstUser()

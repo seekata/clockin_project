@@ -9,26 +9,44 @@ namespace ClockinProject.Forms
 {
     public partial class MainForm : Form
     {
+        /////////////////////////////// File Overview ///////////////////////////////
+        // MainForm.cs: Primary form handling timer functionality, user progress, and UI
+        // Core Features:
+        // - Pomodoro timer management
+        // - Character progress system
+        // - Focus route handling
+        // - UI updates and animations
+        // - Database interactions
+
         /////////////////////////////// Constants ///////////////////////////////
+        // Maximum values for user progress
         private const int MAX_XP = 1000;
         private const int MAX_HP = 100;
         private const int MAX_LVL = 100;
+        // Animation and visual effect constants
         private const float ZOOM_SCALE = 1.1f;
         private const int PULSE_STEPS = 4;
         private const int PULSE_DURATION = 25;
         private const int XP_PER_MINUTE = 60; // Each minute of completed _timer gives 2 XP
 
         /////////////////////////////// Private Fields ///////////////////////////////
+        // Service dependencies
         private readonly LocalDbService _dbService;
         private readonly ILogger<MainForm> _logger;
+
+        // User and session state
         private User _user;
         private System.Windows.Forms.Timer _timer;
         private string _timerType = "pomodoro";
         private int _lap = 1;
         private bool _pomodoroFinished = true;
+
+        // Current session tracking
         private PomodoroSet _currentPomodoroSet;
         private ClockInProject.Models.Timer _currentTimer;
         private TimeSpan _currentTimeSpan;
+
+        // UI and animation state
         private PictureBox _pbCharacterHack;
         private System.Windows.Forms.Timer _clickTimer;
         private int _healClickCount = 0;
@@ -82,6 +100,7 @@ namespace ClockinProject.Forms
             }
         }
 
+        /////////////////////////////// User Management ///////////////////////////////
         public void SetUser(User user)
         {
             _user = user;
@@ -123,7 +142,7 @@ namespace ClockinProject.Forms
             LoadAndDisplayStreak();
             MaybeShowDevilControls();
         }
-
+        //for testing purposes (d+v1l) - see if costumization functions unlock at the correct level
         private void MaybeShowDevilControls()
         {
             gbDevbox.Visible = _user.Username.ToLower() == "d3v1l";
@@ -177,6 +196,7 @@ namespace ClockinProject.Forms
         {
             _currentTimeSpan = _currentTimeSpan.Subtract(TimeSpan.FromSeconds(1));
 
+            // Check if the timer has reached 0 seconds, stop it if so and start the next timer
             if (_currentTimeSpan.TotalSeconds <= 0)
             {
                 _timer.Stop();
@@ -193,8 +213,9 @@ namespace ClockinProject.Forms
 
         private async void SetAndStartTimerByLastType()
         {
+            // Check if the last timer was a pomodoro, short break, or long break
             bool shouldTakeLongBreak = _lap % 4 == 0;
-
+            // If the last timer was a pomodoro, start the next timer as a short break or long break
             if (_timerType == "pomodoro")
             {
                 if (shouldTakeLongBreak)
@@ -213,6 +234,7 @@ namespace ClockinProject.Forms
                 TimerStart();
             }
             else if (_timerType == "short_break")
+            // If the last timer was a short break, start the next timer as a pomodoro, play sound
             {
                 System.Media.SystemSounds.Exclamation.Play();
 
@@ -221,12 +243,12 @@ namespace ClockinProject.Forms
 
                 _timerType = "pomodoro";
                 lbTimer.Text = _user.PomodoroTime;
-
                 btnStartStop.Text = "STOP";
                 cbxFocusRoute.Enabled = false;
                 TimerStart();
             }
             else if (_timerType == "long_break")
+            // If the last timer was a long break, pomodoro set is finished, play sound
             {
                 _lap++;
                 _timerType = "pomodoro";
@@ -250,7 +272,7 @@ namespace ClockinProject.Forms
                     await _dbService.UpdateUser(_user);
                     SetUser(_user);
                 }
-
+                // Process daily streak and update streak counter
                 await _dbService.ProcessDailyStreak(_currentPomodoroSet);
                 await LoadAndDisplayStreak();
             }
@@ -258,10 +280,10 @@ namespace ClockinProject.Forms
 
         private void SetNextCounterNameAndValue()
         {
-            // set next counter name and value
+            // Set the "next:" counter label name and value based on the current lap
 
             bool nextBreakWillBeLongBreak = _lap % 4 == 0;
-
+            
             if (_timerType == "pomodoro")
             {
                 if (nextBreakWillBeLongBreak)
@@ -286,8 +308,9 @@ namespace ClockinProject.Forms
                 lbNextCounterValue.Text = "-:-";
             }
         }
-
+        
         private void TimerStart()
+        // Start the timer with the current time span and play sound
         {
             _currentTimeSpan = TimeSpan.ParseExact(lbTimer.Text, @"mm\:ss", null);
             _timer.Start();
@@ -303,6 +326,7 @@ namespace ClockinProject.Forms
         }
 
         private async void BtnStartStop_Click(object sender, EventArgs e)
+        // Start or stop the timer based on the current state
         {
             if (_timer.Enabled)
             {
@@ -333,6 +357,7 @@ namespace ClockinProject.Forms
                     await _dbService.UpdateUser(_user);
                     SetUser(_user);
 
+                    // Show a message if the user has been defeated (died)
                     if (_user.HP == 0)
                     {
                         MessageBox.Show(
@@ -346,6 +371,7 @@ namespace ClockinProject.Forms
             }
             else
             {
+                // Check if a focus route is selected before starting the _timer
                 var selectedFocusRoute = (FocusRoute)cbxFocusRoute.SelectedItem;
                 if (selectedFocusRoute == null || selectedFocusRoute.Id == 0)
                 {
@@ -357,7 +383,7 @@ namespace ClockinProject.Forms
                     );
                     return;
                 }
-
+                // Start the _timer
                 btnStartStop.Text = "STOP";
                 cbxFocusRoute.Enabled = false;
                 btnSettings.Enabled = false;
@@ -374,22 +400,13 @@ namespace ClockinProject.Forms
             }
         }
 
-        private void RepeatButton_Click(object sender, EventArgs e)
-        {
-            lbTimer.Text = _user.PomodoroTime;
-            lbNextCounterValue.Text = _user.ShortBreakTime;
-            btnStartStop.Text = "START";
-            _timer.Stop();
-            cbxFocusRoute.Enabled = true;
-            btnSettings.Enabled = true;
-        }
-
         private void BtnTimeAdd_Click(object sender, EventArgs e)
         {
             _currentTimeSpan = _currentTimeSpan.Add(TimeSpan.FromMinutes(5));
             lbTimer.Text = _currentTimeSpan.ToString(@"mm\:ss");
         }
 
+        /////////////////////////////// Settings Form Activation ///////////////////////////////
         private void BtnSettings_Click(object sender, EventArgs e)
         {
             var settingsForm = Program.ServiceProvider.GetRequiredService<SettingsForm>();
@@ -398,7 +415,7 @@ namespace ClockinProject.Forms
             settingsForm.StartPosition = FormStartPosition.CenterScreen; // Set the start position to center of the screen
             settingsForm.ShowDialog(); // Change from Show() to ShowDialog() to open as a modal
         }
-
+        /////////////////////////////// Main Form Activation ///////////////////////////////
         private async void MainForm_Activated(object sender, EventArgs e)
         {
             try
@@ -452,30 +469,6 @@ namespace ClockinProject.Forms
             {
                 _logger.LogError(ex, "Error loading focus routes");
             }
-        }
-
-        private async void XpLabel_DoubleClick(object sender, EventArgs e)
-        {
-            Random random = new Random();
-            _user.XP = random.Next(xpProgressBar.Minimum, MAX_XP);
-            await _dbService.UpdateUser(_user);
-            SetUser(_user);
-        }
-
-        private async void HpLabel_DoubleClick(object sender, EventArgs e)
-        {
-            Random random = new Random();
-            _user.HP = random.Next(hpProgressBar.Minimum, MAX_HP);
-            await _dbService.UpdateUser(_user);
-            SetUser(_user);
-        }
-
-        private async void LvlLabel_DoubleClick(object sender, EventArgs e)
-        {
-            Random random = new Random();
-            _user.Lvl = random.Next(lvlProgressBar.Minimum, MAX_LVL);
-            await _dbService.UpdateUser(_user);
-            SetUser(_user);
         }
 
         private async Task CreatePomodoroSet()
@@ -537,6 +530,7 @@ namespace ClockinProject.Forms
             _currentTimer = timer;
         }
 
+        /////////////////////////////// Progress System ///////////////////////////////
         private async Task FinishTimerRecord()
         {
             _currentTimer.FinishedAt = DateTime.Now;

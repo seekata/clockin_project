@@ -214,7 +214,6 @@ namespace ClockinProject.Forms
         public void tbxPomodoroSet_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
         {
         }
-
         private void lbNewRoute_Click(object sender, EventArgs e)
         {
         }
