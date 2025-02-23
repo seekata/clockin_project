@@ -386,7 +386,7 @@
             lbTimer.Name = "lbTimer";
             lbTimer.Size = new Size(418, 105);
             lbTimer.TabIndex = 17;
-            lbTimer.Text = "00:05";
+            lbTimer.Text = "25:00";
             // 
             // lbNextCounterName
             // 
