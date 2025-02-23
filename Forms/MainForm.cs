@@ -326,7 +326,6 @@ namespace ClockinProject.Forms
         }
 
         private async void BtnStartStop_Click(object sender, EventArgs e)
-        // Start or stop the timer based on the current state
         {
             if (_timer.Enabled)
             {
@@ -340,6 +339,11 @@ namespace ClockinProject.Forms
                 {
                     _currentPomodoroSet.State = PomodoroSetState.Failed.ToString();
                     await _dbService.UpdatePomodoroSet(_currentPomodoroSet);
+                    // Reset current pomodoro set and force creation of new one on next start
+                    _currentPomodoroSet = null;
+                    _pomodoroFinished = true;
+                    _lap = 1;
+                    lbLapCounter.Text = _lap.ToString();
                 }
 
                 // Decrease HP when stopping timer early
