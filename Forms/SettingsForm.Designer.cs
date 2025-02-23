@@ -239,6 +239,7 @@
             // 
             // tbChrctrName
             // 
+            tbChrctrName.Font = new Font("Silkscreen", 9F);
             tbChrctrName.Location = new Point(145, 23);
             tbChrctrName.Name = "tbChrctrName";
             tbChrctrName.Size = new Size(120, 22);
@@ -414,11 +415,11 @@
             // 
             // tbxLongBreakSet
             // 
-            tbxLongBreakSet.Font = new Font("Silkscreen", 10.8F);
+            tbxLongBreakSet.Font = new Font("Silkscreen", 9F);
             tbxLongBreakSet.Location = new Point(303, 43);
             tbxLongBreakSet.Mask = "00:00";
             tbxLongBreakSet.Name = "tbxLongBreakSet";
-            tbxLongBreakSet.Size = new Size(63, 25);
+            tbxLongBreakSet.Size = new Size(63, 22);
             tbxLongBreakSet.TabIndex = 38;
             tbxLongBreakSet.Text = "1500";
             tbxLongBreakSet.ValidatingType = typeof(DateTime);
@@ -435,11 +436,11 @@
             // 
             // tbxPomodoroSet
             // 
-            tbxPomodoroSet.Font = new Font("Silkscreen", 10.8F);
+            tbxPomodoroSet.Font = new Font("Silkscreen", 9F);
             tbxPomodoroSet.Location = new Point(31, 43);
             tbxPomodoroSet.Mask = "00:00";
             tbxPomodoroSet.Name = "tbxPomodoroSet";
-            tbxPomodoroSet.Size = new Size(63, 25);
+            tbxPomodoroSet.Size = new Size(63, 22);
             tbxPomodoroSet.TabIndex = 36;
             tbxPomodoroSet.Text = "2500";
             tbxPomodoroSet.ValidatingType = typeof(DateTime);
@@ -448,11 +449,11 @@
             // 
             // tbxShortBreakSet
             // 
-            tbxShortBreakSet.Font = new Font("Silkscreen", 10.8F);
+            tbxShortBreakSet.Font = new Font("Silkscreen", 9F);
             tbxShortBreakSet.Location = new Point(165, 43);
             tbxShortBreakSet.Mask = "00:00";
             tbxShortBreakSet.Name = "tbxShortBreakSet";
-            tbxShortBreakSet.Size = new Size(63, 25);
+            tbxShortBreakSet.Size = new Size(63, 22);
             tbxShortBreakSet.TabIndex = 37;
             tbxShortBreakSet.Text = "0500";
             tbxShortBreakSet.ValidatingType = typeof(DateTime);

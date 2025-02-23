@@ -86,21 +86,42 @@ namespace ClockInProject.Models
         public string PomodoroTime
         {
             get => TimeSpan.FromSeconds(PomodoroTimeSeconds).ToString(@"mm\:ss");
-            set => PomodoroTimeSeconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
+            set
+            {
+                if (TimeSpan.TryParseExact(value, @"mm\:ss", null, out TimeSpan result) && 
+                    result.TotalSeconds > 0)
+                {
+                    PomodoroTimeSeconds = (int)result.TotalSeconds;
+                }
+            }
         }
 
         [Ignore]
         public string ShortBreakTime
         {
             get => TimeSpan.FromSeconds(ShortBreakTimeSeconds).ToString(@"mm\:ss");
-            set => ShortBreakTimeSeconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
+            set
+            {
+                if (TimeSpan.TryParseExact(value, @"mm\:ss", null, out TimeSpan result) && 
+                    result.TotalSeconds > 0)
+                {
+                    ShortBreakTimeSeconds = (int)result.TotalSeconds;
+                }
+            }
         }
 
         [Ignore]
         public string LongBreakTime
         {
             get => TimeSpan.FromSeconds(LongBreakTimeSeconds).ToString(@"mm\:ss");
-            set => LongBreakTimeSeconds = (int)TimeSpan.ParseExact(value, @"mm\:ss", null).TotalSeconds;
+            set
+            {
+                if (TimeSpan.TryParseExact(value, @"mm\:ss", null, out TimeSpan result) && 
+                    result.TotalSeconds > 0)
+                {
+                    LongBreakTimeSeconds = (int)result.TotalSeconds;
+                }
+            }
         }
 
         /////////////////////////////// Constructors ///////////////////////////////

@@ -39,6 +39,8 @@
             // 
             // btnLogin
             // 
+            btnLogin.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnLogin.Font = new Font("Silkscreen", 9F);
             btnLogin.Location = new Point(202, 479);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(92, 29);
@@ -49,15 +51,21 @@
             // 
             // tbUsername
             // 
+            tbUsername.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             tbUsername.BorderStyle = BorderStyle.None;
+            tbUsername.Font = new Font("Silkscreen", 12F);
             tbUsername.Location = new Point(162, 443);
+            tbUsername.MaxLength = 12;
             tbUsername.Name = "tbUsername";
             tbUsername.Size = new Size(183, 20);
             tbUsername.TabIndex = 1;
+            tbUsername.Text = "hero";
+            tbUsername.TextAlign = HorizontalAlignment.Center;
             tbUsername.TextChanged += tbUsername_TextChanged;
             // 
             // label1
             // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.Font = new Font("Silkscreen", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.Location = new Point(123, 409);
@@ -68,6 +76,7 @@
             // 
             // pictureBox1
             // 
+            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(110, 58);
             pictureBox1.Name = "pictureBox1";
@@ -78,6 +87,7 @@
             // 
             // label2
             // 
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label2.AutoSize = true;
             label2.Font = new Font("Silkscreen", 19.8000011F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.Location = new Point(162, 370);
